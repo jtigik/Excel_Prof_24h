@@ -153,7 +153,7 @@ dialog .row{display:flex;gap:10px;justify-content:flex-end;margin-top:16px}
 <li>As questões seguem <b>dificuldade crescente</b> (Bloco 1 → 3). A ordem das questões (dentro de cada bloco) e das alternativas é <b>sorteada a cada carregamento</b> da página.</li>
 <li>Ao finalizar, a página mostra a sua pontuação, o conceito e o <b>gabarito comentado</b>. Use “Imprimir / salvar em PDF” para guardar o resultado.</li>
 <li>Fórmulas no Excel em português, com <code>;</code> como separador de argumentos.</li></ul>
-<div class="tw"><table class="esc"><tr><td colspan="4"><b>Conceito = porcentagem de acertos da parte objetiva</b> (escala do Sena cLindóia)</td></tr><tbody id="faixas"></tbody></table></div></div>
+<div class="tw"><table class="esc"><tr><td colspan="4"><b>Conceito = porcentagem de acertos da parte objetiva</b> (escala do Senac Lindóia)</td></tr><tbody id="faixas"></tbody></table></div></div>
 <div class="card"><h3>⏱ Cronômetro (opcional)</h3><div class="timer"><label for="tmin" style="font-size:.9rem">Duração:</label><select id="tmin"><option value="30">30 min</option><option value="45">45 min</option><option value="60" selected>60 min</option><option value="90">90 min</option><option value="120">120 min</option><option value="180">180 min</option></select><div class="tdisp" id="tdisp" aria-live="off">60:00</div><button class="btn small" id="tbtn" type="button">▶ Iniciar cronômetro</button></div>
 <p class="note">Se o tempo acabar, a prova é finalizada automaticamente com as respostas marcadas até então.</p></div>
 <div id="resultado" hidden></div>
@@ -286,10 +286,10 @@ function init(){
   const n = QS.length;
   const lim = p => Math.ceil(n*p/100);
   const nd = lim(40)-1, ed = lim(70)-1, d = lim(90)-1;
-  $('#faixas').innerHTML = `<tr><td><span class="cb c-D">D</span></td><td>Não Aprovado</td><td>abaixo de 40%</td><td>0 a ${nd} acertos</td></tr>
-   <tr><td><span class="cb c-C">C</span></td><td>Aprovado</td><td>40% a 69%</td><td>${nd+1} a ${ed} acertos</td></tr>
-   <tr><td><span class="cb c-B">B</span></td><td>Aprovado</td><td>70% a 89%</td><td>${ed+1} a ${d} acertos</td></tr>
-   <tr><td><span class="cb c-A">A</span></td><td>Aprovado</td><td>90% ou mais</td><td>${d+1} a ${n} acertos</td></tr>`;
+  $('#faixas').innerHTML = `<tr><td><span class="cb c-D">D</span></td><td>Não Aprovado (Abaixo do esperado)</td><td>abaixo de 40%</td><td>0 a ${nd} acertos</td></tr>
+   <tr><td><span class="cb c-C">C</span></td><td>Aprovado (Mínimo esperado)</td><td>40% a 69%</td><td>${nd+1} a ${ed} acertos</td></tr>
+   <tr><td><span class="cb c-B">B</span></td><td>Aprovado (Dentro do esperado)</td><td>70% a 89%</td><td>${ed+1} a ${d} acertos</td></tr>
+   <tr><td><span class="cb c-A">A</span></td><td>Aprovado (Além do esperado)</td><td>90% ou mais</td><td>${d+1} a ${n} acertos</td></tr>`;
 }
 init();
 
