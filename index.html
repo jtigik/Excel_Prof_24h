@@ -286,10 +286,10 @@ function init(){
   const n = QS.length;
   const lim = p => Math.ceil(n*p/100);
   const nd = lim(40)-1, ed = lim(70)-1, d = lim(90)-1;
-  $('#faixas').innerHTML = `<tr><td><span class="cb c-ND">ND</span></td><td>Não Desenvolvido</td><td>abaixo de 40%</td><td>0 a ${nd} acertos</td></tr>
-   <tr><td><span class="cb c-ED">ED</span></td><td>Em Desenvolvimento</td><td>40% a 69%</td><td>${nd+1} a ${ed} acertos</td></tr>
-   <tr><td><span class="cb c-D">D</span></td><td>Desenvolvido</td><td>70% a 89%</td><td>${ed+1} a ${d} acertos</td></tr>
-   <tr><td><span class="cb c-PD">PD</span></td><td>Plenamente Desenvolvido</td><td>90% ou mais</td><td>${d+1} a ${n} acertos</td></tr>`;
+  $('#faixas').innerHTML = `<tr><td><span class="cb c-D">D</span></td><td>Não Desenvolvido</td><td>abaixo de 40%</td><td>0 a ${nd} acertos</td></tr>
+   <tr><td><span class="cb c-C">C</span></td><td>Em Desenvolvimento</td><td>40% a 69%</td><td>${nd+1} a ${ed} acertos</td></tr>
+   <tr><td><span class="cb c-B">B</span></td><td>Desenvolvido</td><td>70% a 89%</td><td>${ed+1} a ${d} acertos</td></tr>
+   <tr><td><span class="cb c-A">A</span></td><td>Plenamente Desenvolvido</td><td>90% ou mais</td><td>${d+1} a ${n} acertos</td></tr>`;
 }
 init();
 
