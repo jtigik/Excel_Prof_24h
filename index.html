@@ -138,7 +138,7 @@ dialog .row{display:flex;gap:10px;justify-content:flex-end;margin-top:16px}
 <body>
 <header class="hero"><div class="in"><div class="logo" aria-hidden="true">X</div><div class="grow">
 <h1>Prova Final · Excel Profissional</h1>
-<p>Turma 7032 · Curso de 24 h · Senac RS — Distrito Criativo, Porto Alegre · Prof. Jeferson Tigik da Silva</p>
+<p>Turma 7032 · Curso de 24 h · Senac Lindóia, Porto Alegre · Prof. Jeferson Tigik</p>
 <div class="chips"><span class="chip">24 questões objetivas</span><span class="chip">3 blocos de dificuldade crescente</span><span class="chip">Parte prática com 3 tarefas</span></div>
 <div class="nav2"><a href="#objetiva">Parte objetiva</a><a href="#pratica">Parte prática</a></div></div></div></header>
 <div class="topbar"><div class="in"><div class="stat" id="st"></div><div class="pbar" role="progressbar" aria-label="Questões respondidas"><i id="bar"></i></div><button class="btn lar small" id="fin1" type="button">Finalizar prova</button></div></div>
@@ -153,8 +153,8 @@ dialog .row{display:flex;gap:10px;justify-content:flex-end;margin-top:16px}
 <li>As questões seguem <b>dificuldade crescente</b> (Bloco 1 → 3). A ordem das questões (dentro de cada bloco) e das alternativas é <b>sorteada a cada carregamento</b> da página.</li>
 <li>Ao finalizar, a página mostra a sua pontuação, o conceito e o <b>gabarito comentado</b>. Use “Imprimir / salvar em PDF” para guardar o resultado.</li>
 <li>Fórmulas no Excel em português, com <code>;</code> como separador de argumentos.</li></ul>
-<div class="tw"><table class="esc"><tr><td colspan="4"><b>Conceito = porcentagem de acertos da parte objetiva</b> (escala do Senac Distrito Criativo)</td></tr><tbody id="faixas"></tbody></table></div></div>
-<div class="card"><h3>⏱ Cronômetro (opcional)</h3><div class="timer"><label for="tmin" style="font-size:.9rem">Duração:</label><select id="tmin"><option value="30">30 min</option><option value="45">45 min</option><option value="60" selected>60 min</option><option value="90">90 min</option></select><div class="tdisp" id="tdisp" aria-live="off">60:00</div><button class="btn small" id="tbtn" type="button">▶ Iniciar cronômetro</button></div>
+<div class="tw"><table class="esc"><tr><td colspan="4"><b>Conceito = porcentagem de acertos da parte objetiva</b> (escala do SenacLindóia)</td></tr><tbody id="faixas"></tbody></table></div></div>
+<div class="card"><h3>⏱ Cronômetro (opcional)</h3><div class="timer"><label for="tmin" style="font-size:.9rem">Duração:</label><select id="tmin"><option value="30">30 min</option><option value="45">45 min</option><option value="60" selected>60 min</option><option value="90">90 min</option><option value="120">120 min</option></select><div class="tdisp" id="tdisp" aria-live="off">60:00</div><button class="btn small" id="tbtn" type="button">▶ Iniciar cronômetro</button></div>
 <p class="note">Se o tempo acabar, a prova é finalizada automaticamente com as respostas marcadas até então.</p></div>
 <div id="resultado" hidden></div>
 <h2 id="objetiva" style="margin:26px 0 0;color:var(--azul2)">Parte objetiva</h2>
@@ -184,8 +184,8 @@ const LET = 'ABCDEFGH';
 const BLOCOS = {1:'Bloco 1 · Básico', 2:'Bloco 2 · Intermediário', 3:'Bloco 3 · Avançado'};
 function rnd(n){ if (window.crypto && crypto.getRandomValues){ const a=new Uint32Array(1); crypto.getRandomValues(a); return a[0]/4294967296*n; } return Math.random()*n; }
 function shuffle(a){ a = a.slice(); for (let i=a.length-1;i>0;i--){ const j=Math.floor(rnd(i+1)); [a[i],a[j]]=[a[j],a[i]]; } return a; }
-function conceito(p){ return p<40?'ND':p<70?'ED':p<90?'D':'PD'; }
-const NOMEC = {ND:'Não Desenvolvido', ED:'Em Desenvolvimento', D:'Desenvolvido', PD:'Plenamente Desenvolvido'};
+function conceito(p){ return p<40?'D':p<70?'C':p<90?'B':'A'; }
+const NOMEC = {D:'Não Desenvolvido', C:'Em Desenvolvimento', B:'Desenvolvido', A:'Plenamente Desenvolvido'};
 
 // ordem: blocos fixos (dificuldade crescente); dentro de cada bloco, questões e alternativas embaralhadas
 const ORDEM = [1,2,3].flatMap(b => shuffle(QS.filter(q=>q.b===b)));
