@@ -1,1816 +1,294 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="pt-BR">
-    <head>
-        <meta charset="utf-8" />
-        <meta name="viewport" content="width=device-width, initial-scale=1" />
-        <title>Prova Final · Excel Profissional · Turma 7032</title>
-        <meta
-            name="description"
-            content="Prova final de Excel Profissional (24 h): parte objetiva e parte prática."
-        />
-        <style>
-            :root {
-                --azul: #004a8d;
-                --azul2: #00366a;
-                --azul3: #e8f0fa;
-                --lar: #f7941d;
-                --lar2: #b96800;
-                --lar3: #fff3e2;
-                --bg: #f3f6fb;
-                --card: #fff;
-                --tx: #1b2a3b;
-                --mut: #5b6b7d;
-                --bd: #dce4ef;
-                --ok: #1e7b46;
-                --okbg: #e6f5ec;
-                --er: #b3261e;
-                --erbg: #fdecea;
-                --sh:
-                    0 1px 2px rgba(0, 40, 90, 0.06),
-                    0 4px 14px rgba(0, 40, 90, 0.06);
-            }
-            * {
-                box-sizing: border-box;
-            }
-            html {
-                scroll-behavior: smooth;
-                scroll-padding-top: 72px;
-            }
-            body {
-                margin: 0;
-                background: var(--bg);
-                color: var(--tx);
-                font:
-                    16px/1.55 system-ui,
-                    -apple-system,
-                    "Segoe UI",
-                    Roboto,
-                    "Helvetica Neue",
-                    Arial,
-                    sans-serif;
-            }
-            code,
-            .mono,
-            pre,
-            .syn,
-            .fill,
-            .opt.code .tx,
-            table.res td:first-child {
-                font-family:
-                    Consolas, "SF Mono", Menlo, "Liberation Mono",
-                    "DejaVu Sans Mono", "Courier New", monospace;
-                font-variant-ligatures: none;
-                font-feature-settings:
-                    "liga" 0,
-                    "calt" 0;
-            }
-            code {
-                background: #eef3fa;
-                border: 1px solid #dce6f3;
-                border-radius: 5px;
-                padding: 0.05em 0.38em;
-                font-size: 0.88em;
-                color: #0b3a6b;
-                word-break: break-word;
-            }
-            button {
-                font: inherit;
-                cursor: pointer;
-            }
-            a {
-                color: var(--azul);
-            }
-            .hero {
-                background: linear-gradient(
-                    135deg,
-                    var(--azul) 0%,
-                    var(--azul2) 100%
-                );
-                color: #fff;
-                border-bottom: 5px solid var(--lar);
-            }
-            .hero .in {
-                max-width: 1180px;
-                margin: 0 auto;
-                padding: 28px 20px 26px;
-                display: flex;
-                gap: 24px;
-                align-items: center;
-                flex-wrap: wrap;
-            }
-            .hero .logo {
-                width: 64px;
-                height: 64px;
-                border-radius: 14px;
-                background: var(--lar);
-                display: grid;
-                place-items: center;
-                font-weight: 800;
-                font-size: 30px;
-                color: #fff;
-                box-shadow: 0 4px 12px rgba(0, 0, 0, 0.25);
-                flex: none;
-                letter-spacing: -1px;
-            }
-            .hero h1 {
-                margin: 0;
-                font-size: clamp(1.45rem, 3.2vw, 2.1rem);
-                line-height: 1.15;
-                letter-spacing: -0.01em;
-            }
-            .hero p {
-                margin: 0.3rem 0 0;
-                color: #cfe0f4;
-                font-size: 0.98rem;
-            }
-            .hero .chips {
-                margin-top: 12px;
-                display: flex;
-                gap: 8px;
-                flex-wrap: wrap;
-            }
-            .chip {
-                background: rgba(255, 255, 255, 0.14);
-                border: 1px solid rgba(255, 255, 255, 0.28);
-                border-radius: 999px;
-                padding: 3px 12px;
-                font-size: 0.84rem;
-                color: #fff;
-            }
-            .hero .grow {
-                flex: 1;
-                min-width: 260px;
-            }
-            .btn {
-                display: inline-flex;
-                align-items: center;
-                gap: 8px;
-                border: 1px solid var(--azul);
-                background: var(--azul);
-                color: #fff;
-                border-radius: 10px;
-                padding: 9px 16px;
-                font-weight: 600;
-                text-decoration: none;
-                transition: 0.15s;
-            }
-            .btn:hover {
-                background: var(--azul2);
-            }
-            .btn.lar {
-                background: var(--lar);
-                border-color: var(--lar);
-                color: #2a1700;
-            }
-            .btn.lar:hover {
-                background: #e8830a;
-            }
-            .btn.ghost {
-                background: #fff;
-                color: var(--azul);
-            }
-            .btn.ghost:hover {
-                background: var(--azul3);
-            }
-            .btn.small {
-                padding: 5px 12px;
-                font-size: 0.88rem;
-                border-radius: 8px;
-            }
-            .btn[disabled] {
-                opacity: 0.5;
-                cursor: not-allowed;
-            }
-            .topbar {
-                position: sticky;
-                top: 0;
-                z-index: 20;
-                background: rgba(255, 255, 255, 0.96);
-                backdrop-filter: blur(6px);
-                border-bottom: 1px solid var(--bd);
-            }
-            .topbar .in {
-                max-width: 1180px;
-                margin: 0 auto;
-                padding: 9px 20px;
-                display: flex;
-                gap: 16px;
-                align-items: center;
-                flex-wrap: wrap;
-            }
-            .pbar {
-                flex: 1;
-                min-width: 160px;
-                height: 10px;
-                background: #e3eaf4;
-                border-radius: 99px;
-                overflow: hidden;
-            }
-            .pbar > i {
-                display: block;
-                height: 100%;
-                width: 0;
-                background: linear-gradient(90deg, var(--lar), #ffb854);
-                border-radius: 99px;
-                transition: width 0.35s;
-            }
-            .stat {
-                font-size: 0.9rem;
-                color: var(--mut);
-                white-space: nowrap;
-            }
-            .stat b {
-                color: var(--azul);
-            }
-            .wrap {
-                max-width: 1180px;
-                margin: 0 auto;
-                padding: 22px 20px 60px;
-            }
-            .layout {
-                display: grid;
-                grid-template-columns: 270px 1fr;
-                gap: 24px;
-                align-items: start;
-            }
-            .nav {
-                position: sticky;
-                top: 64px;
-                background: var(--card);
-                border: 1px solid var(--bd);
-                border-radius: 14px;
-                padding: 8px;
-                box-shadow: var(--sh);
-                max-height: calc(100vh - 84px);
-                overflow: auto;
-            }
-            .nav button {
-                width: 100%;
-                text-align: left;
-                display: flex;
-                gap: 10px;
-                align-items: center;
-                border: 0;
-                background: transparent;
-                border-radius: 10px;
-                padding: 8px 10px;
-                color: var(--tx);
-                font-size: 0.93rem;
-                line-height: 1.25;
-                border-left: 4px solid transparent;
-            }
-            .nav button:hover {
-                background: var(--azul3);
-            }
-            .nav button.on {
-                background: var(--azul3);
-                border-left-color: var(--lar);
-                font-weight: 600;
-            }
-            .nav .n {
-                flex: none;
-                width: 26px;
-                height: 26px;
-                border-radius: 8px;
-                background: var(--azul);
-                color: #fff;
-                display: grid;
-                place-items: center;
-                font-size: 0.8rem;
-                font-weight: 700;
-            }
-            .nav .t {
-                flex: 1;
-            }
-            .nav .sc {
-                flex: none;
-                font-size: 0.78rem;
-                color: var(--mut);
-                background: #eef2f8;
-                border-radius: 99px;
-                padding: 1px 8px;
-            }
-            .nav .sc.full {
-                background: var(--okbg);
-                color: var(--ok);
-                font-weight: 700;
-            }
-            .card {
-                background: var(--card);
-                border: 1px solid var(--bd);
-                border-radius: 14px;
-                box-shadow: var(--sh);
-                padding: 18px 20px;
-                margin-bottom: 18px;
-            }
-            .card h3 {
-                margin: 0 0 8px;
-                font-size: 1.08rem;
-                color: var(--azul);
-            }
-            .mh {
-                display: flex;
-                align-items: center;
-                gap: 14px;
-                flex-wrap: wrap;
-                margin-bottom: 16px;
-            }
-            .mh .num {
-                width: 46px;
-                height: 46px;
-                border-radius: 12px;
-                background: var(--lar);
-                color: #2a1700;
-                font-weight: 800;
-                font-size: 1.2rem;
-                display: grid;
-                place-items: center;
-            }
-            .mh h2 {
-                margin: 0;
-                font-size: 1.45rem;
-                line-height: 1.2;
-                flex: 1;
-                min-width: 200px;
-                color: var(--azul2);
-            }
-            .pill {
-                background: var(--azul3);
-                color: var(--azul);
-                border-radius: 99px;
-                padding: 4px 14px;
-                font-weight: 700;
-                font-size: 0.92rem;
-            }
-            .pill.full {
-                background: var(--okbg);
-                color: var(--ok);
-            }
-            .syn {
-                background: #0f2a47;
-                color: #e6f0ff;
-                border-radius: 10px;
-                padding: 12px 14px;
-                margin: 10px 0 0;
-                font-size: 0.88rem;
-                line-height: 1.75;
-                overflow-x: auto;
-            }
-            .syn div {
-                white-space: pre-wrap;
-            }
-            .syn b {
-                color: #ffc36b;
-            }
-            .ex {
-                display: grid;
-                gap: 14px;
-                grid-template-columns: minmax(0, auto) minmax(0, 1fr);
-                align-items: start;
-            }
-            @media (max-width: 820px) {
-                .ex {
-                    grid-template-columns: 1fr;
-                }
-            }
-            table.xl {
-                border-collapse: collapse;
-                font-size: 0.88rem;
-                background: #fff;
-                border: 1px solid #b9c6d8;
-                max-width: 100%;
-            }
-            table.xl th,
-            table.xl td {
-                border: 1px solid #d5deea;
-                padding: 3px 10px;
-                min-width: 54px;
-                height: 26px;
-                white-space: nowrap;
-            }
-            table.xl thead th {
-                background: #edf1f6;
-                color: #5a6b80;
-                font-weight: 600;
-                font-size: 0.76rem;
-                text-align: center;
-            }
-            table.xl tbody th {
-                background: #edf1f6;
-                color: #5a6b80;
-                font-weight: 600;
-                font-size: 0.76rem;
-                text-align: center;
-                min-width: 28px;
-                padding: 3px 6px;
-            }
-            table.xl td.num {
-                text-align: right;
-                font-variant-numeric: tabular-nums;
-            }
-            table.xl tr.h td {
-                background: #dce8f6;
-                font-weight: 700;
-                color: var(--azul2);
-            }
-            table.xl tr.hl td {
-                background: #fde0de;
-                color: #7a1510;
-            }
-            table.xl td.e {
-                background: #fafafa;
-            }
-            .tw {
-                overflow-x: auto;
-                max-width: 100%;
-                padding-bottom: 2px;
-            }
-            .cap {
-                font-size: 0.8rem;
-                color: var(--mut);
-                margin: 0 0 4px;
-            }
-            table.res {
-                border-collapse: collapse;
-                font-size: 0.88rem;
-                width: 100%;
-            }
-            table.res th {
-                background: var(--azul3);
-                color: var(--azul2);
-                text-align: left;
-                padding: 5px 10px;
-            }
-            table.res td {
-                border-bottom: 1px solid var(--bd);
-                padding: 5px 10px;
-                vertical-align: top;
-            }
-            table.res td:first-child {
-                font-size: 0.84rem;
-                color: #0b3a6b;
-                word-break: break-word;
-            }
-            .note {
-                font-size: 0.9rem;
-                color: var(--mut);
-                margin: 0.7rem 0 0;
-            }
-            .q {
-                border: 1px solid var(--bd);
-                border-radius: 12px;
-                padding: 14px 16px;
-                margin-bottom: 14px;
-                background: #fff;
-            }
-            .q.ok {
-                border-color: #9ad2b0;
-                background: linear-gradient(#fff, #f6fcf8);
-            }
-            .q.er {
-                border-color: #e8a8a3;
-                background: linear-gradient(#fff, #fff8f7);
-            }
-            .qh {
-                display: flex;
-                gap: 8px;
-                align-items: center;
-                margin-bottom: 6px;
-                flex-wrap: wrap;
-            }
-            .qn {
-                font-weight: 800;
-                color: var(--azul);
-            }
-            .tag {
-                font-size: 0.72rem;
-                text-transform: uppercase;
-                letter-spacing: 0.05em;
-                background: #eef2f8;
-                color: var(--mut);
-                border-radius: 6px;
-                padding: 2px 8px;
-                font-weight: 700;
-            }
-            .tag.b1 {
-                background: #e3f4ea;
-                color: #1e7b46;
-            }
-            .tag.b2 {
-                background: #fff1da;
-                color: #9a5b00;
-            }
-            .tag.b3 {
-                background: #fde7e5;
-                color: #a52019;
-            }
-            .qt {
-                margin: 2px 0 10px;
-            }
-            .q .tw {
-                margin: 6px 0 12px;
-            }
-            .opts {
-                display: grid;
-                gap: 8px;
-            }
-            .opt {
-                display: flex;
-                gap: 12px;
-                align-items: flex-start;
-                text-align: left;
-                width: 100%;
-                border: 1.5px solid var(--bd);
-                background: #fff;
-                border-radius: 10px;
-                padding: 9px 12px;
-                color: var(--tx);
-                transition: 0.12s;
-            }
-            .opt:hover:not([disabled]) {
-                border-color: var(--azul);
-                background: var(--azul3);
-            }
-            .opt .l {
-                flex: none;
-                width: 24px;
-                height: 24px;
-                border-radius: 7px;
-                background: #eef2f8;
-                color: var(--azul);
-                font-weight: 800;
-                font-size: 0.82rem;
-                display: grid;
-                place-items: center;
-                margin-top: 1px;
-            }
-            .opt .tx {
-                flex: 1;
-                word-break: break-word;
-            }
-            .opt.code .tx {
-                font-size: 0.88rem;
-            }
-            .opt[disabled] {
-                cursor: default;
-            }
-            .opt.sel {
-                border-color: var(--azul);
-                background: var(--azul3);
-            }
-            .opt.sel .l {
-                background: var(--azul);
-                color: #fff;
-            }
-            .opt.right {
-                border-color: var(--ok);
-                background: var(--okbg);
-            }
-            .opt.right .l {
-                background: var(--ok);
-                color: #fff;
-            }
-            .opt.wrong {
-                border-color: var(--er);
-                background: var(--erbg);
-            }
-            .opt.wrong .l {
-                background: var(--er);
-                color: #fff;
-            }
-            .tfrow {
-                display: flex;
-                gap: 10px;
-                flex-wrap: wrap;
-            }
-            .tfrow .opt {
-                width: auto;
-                min-width: 150px;
-                justify-content: center;
-            }
-            .fill {
-                display: flex;
-                gap: 8px;
-                align-items: center;
-                flex-wrap: wrap;
-                background: #0f2a47;
-                color: #e6f0ff;
-                border-radius: 10px;
-                padding: 12px 14px;
-                font-size: 0.93rem;
-                margin: 6px 0 10px;
-            }
-            .fill input {
-                font: inherit;
-                background: #fff;
-                color: #0b3a6b;
-                border: 2px solid var(--lar);
-                border-radius: 6px;
-                padding: 3px 8px;
-                min-width: 130px;
-                width: 150px;
-            }
-            .fill .blank {
-                display: inline-block;
-                min-width: 110px;
-                text-align: center;
-                border-bottom: 2px solid var(--lar);
-                color: #ffc36b;
-                font-weight: 700;
-                padding: 0 6px;
-            }
-            .fill .blank.right {
-                color: #7be0a6;
-            }
-            .fill .blank.wrong {
-                color: #ff9d96;
-            }
-            .exp {
-                margin-top: 10px;
-                border-left: 4px solid var(--azul);
-                background: var(--azul3);
-                border-radius: 0 10px 10px 0;
-                padding: 9px 14px;
-                font-size: 0.93rem;
-            }
-            .q.ok .exp {
-                border-left-color: var(--ok);
-                background: var(--okbg);
-            }
-            .q.er .exp {
-                border-left-color: var(--er);
-                background: var(--erbg);
-            }
-            .exp b.v {
-                display: block;
-                margin-bottom: 2px;
-            }
-            .desafio {
-                border: 2px solid var(--lar);
-                background: var(--lar3);
-            }
-            .desafio h3 {
-                color: var(--lar2);
-            }
-            .desafio ol {
-                margin: 0.4rem 0 0.8rem;
-                padding-left: 1.3rem;
-            }
-            .desafio li {
-                margin: 0.25rem 0;
-            }
-            .desafio details {
-                background: #fff;
-                border: 1px solid #f0d3a3;
-                border-radius: 10px;
-                padding: 8px 12px;
-                margin-top: 8px;
-            }
-            .desafio summary {
-                cursor: pointer;
-                font-weight: 700;
-                color: var(--azul);
-            }
-            .done {
-                display: flex;
-                gap: 8px;
-                align-items: center;
-                margin-top: 10px;
-                font-weight: 600;
-                color: var(--azul2);
-            }
-            .done input {
-                width: 18px;
-                height: 18px;
-                accent-color: var(--lar);
-            }
-            .pager {
-                display: flex;
-                justify-content: space-between;
-                gap: 10px;
-                margin-top: 6px;
-                flex-wrap: wrap;
-            }
-            .foot {
-                margin-top: 28px;
-                font-size: 0.8rem;
-                color: #74849a;
-                text-align: center;
-            }
-            svg.ch {
-                max-width: 100%;
-                height: auto;
-                background: #fff;
-                border: 1px solid #d5deea;
-                border-radius: 6px;
-            }
-            .legend {
-                display: flex;
-                gap: 10px;
-                flex-wrap: wrap;
-                font-size: 0.8rem;
-                color: var(--mut);
-            }
-            @media (max-width: 900px) {
-                .layout {
-                    grid-template-columns: 1fr;
-                }
-                .nav {
-                    position: static;
-                    display: flex;
-                    overflow-x: auto;
-                    gap: 4px;
-                    padding: 6px;
-                    max-height: none;
-                }
-                .nav button {
-                    flex: none;
-                    width: auto;
-                    white-space: nowrap;
-                }
-                .nav .t {
-                    max-width: 170px;
-                    overflow: hidden;
-                    text-overflow: ellipsis;
-                }
-            }
-            @media (max-width: 560px) {
-                .topbar .in {
-                    flex-wrap: nowrap;
-                    gap: 8px;
-                    padding: 6px 12px;
-                }
-                .pbar {
-                    min-width: 40px;
-                }
-                .stat {
-                    font-size: 0.74rem;
-                }
-                .topbar .btn.small {
-                    padding: 4px 9px;
-                    font-size: 0.78rem;
-                }
-                .card {
-                    padding: 14px;
-                }
-                .hero .logo {
-                    display: none;
-                }
-                .opt {
-                    padding: 8px 10px;
-                }
-            }
-            @media print {
-                .topbar,
-                .nav,
-                .pager,
-                .noprint,
-                .btn {
-                    display: none !important;
-                }
-                body {
-                    background: #fff;
-                }
-                .card,
-                .q {
-                    box-shadow: none;
-                    break-inside: avoid;
-                }
-                .layout {
-                    display: block;
-                }
-                .hero {
-                    background: #fff !important;
-                    color: #000;
-                    border-bottom: 3px solid #f7941d;
-                }
-                .hero p,
-                .chip {
-                    color: #333;
-                }
-            }
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Prova Final · Excel Profissional · Turma 7032</title>
+<meta name="description" content="Prova final de Excel Profissional: 20 questões objetivas, parte prática e duração de 2 horas.">
+<style>
+:root{--azul:#004A8D;--azul2:#00366A;--azul3:#E8F0FA;--lar:#F7941D;--lar2:#B96800;--lar3:#FFF3E2;--bg:#F3F6FB;--card:#fff;--tx:#1B2A3B;--mut:#5B6B7D;--bd:#DCE4EF;
+--ok:#1E7B46;--okbg:#E6F5EC;--er:#B3261E;--erbg:#FDECEA;--sh:0 1px 2px rgba(0,40,90,.06),0 4px 14px rgba(0,40,90,.06)}
+*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--tx);font:16px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif}
+code,.mono,pre,.syn,.fill,.opt.code .tx,table.res td:first-child{font-family:Consolas,"SF Mono",Menlo,"Liberation Mono","DejaVu Sans Mono","Courier New",monospace;font-variant-ligatures:none;font-feature-settings:"liga" 0,"calt" 0}
+code{background:#EEF3FA;border:1px solid #DCE6F3;border-radius:5px;padding:.05em .38em;font-size:.88em;color:#0B3A6B;word-break:break-word}
+button{font:inherit;cursor:pointer}
+a{color:var(--azul)}
+.hero{background:linear-gradient(135deg,var(--azul) 0%,var(--azul2) 100%);color:#fff;border-bottom:5px solid var(--lar)}
+.hero .in{max-width:1180px;margin:0 auto;padding:28px 20px 26px;display:flex;gap:24px;align-items:center;flex-wrap:wrap}
+.hero .logo{width:64px;height:64px;border-radius:14px;background:var(--lar);display:grid;place-items:center;font-weight:800;font-size:30px;color:#fff;box-shadow:0 4px 12px rgba(0,0,0,.25);flex:none;letter-spacing:-1px}
+.hero h1{margin:0;font-size:clamp(1.45rem,3.2vw,2.1rem);line-height:1.15;letter-spacing:-.01em}
+.hero p{margin:.3rem 0 0;color:#CFE0F4;font-size:.98rem}
+.hero .chips{margin-top:12px;display:flex;gap:8px;flex-wrap:wrap}
+.chip{background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.28);border-radius:999px;padding:3px 12px;font-size:.84rem;color:#fff}
+.hero .grow{flex:1;min-width:260px}
+.btn{display:inline-flex;align-items:center;gap:8px;border:1px solid var(--azul);background:var(--azul);color:#fff;border-radius:10px;padding:9px 16px;font-weight:600;text-decoration:none;transition:.15s}
+.btn:hover{background:var(--azul2)}
+.btn.lar{background:var(--lar);border-color:var(--lar);color:#2A1700}.btn.lar:hover{background:#E8830A}
+.btn.ghost{background:#fff;color:var(--azul)}.btn.ghost:hover{background:var(--azul3)}
+.btn.small{padding:5px 12px;font-size:.88rem;border-radius:8px}
+.btn[disabled]{opacity:.5;cursor:not-allowed}
+.topbar{position:sticky;top:0;z-index:20;background:rgba(255,255,255,.96);backdrop-filter:blur(6px);border-bottom:1px solid var(--bd)}
+.topbar .in{max-width:1180px;margin:0 auto;padding:9px 20px;display:flex;gap:16px;align-items:center;flex-wrap:wrap}
+.pbar{flex:1;min-width:160px;height:10px;background:#E3EAF4;border-radius:99px;overflow:hidden}
+.pbar>i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--lar),#FFB854);border-radius:99px;transition:width .35s}
+.stat{font-size:.9rem;color:var(--mut);white-space:nowrap}.stat b{color:var(--azul)}
+.wrap{max-width:1180px;margin:0 auto;padding:22px 20px 60px}
+.layout{display:grid;grid-template-columns:270px 1fr;gap:24px;align-items:start}
+.nav{position:sticky;top:64px;background:var(--card);border:1px solid var(--bd);border-radius:14px;padding:8px;box-shadow:var(--sh);max-height:calc(100vh - 84px);overflow:auto}
+.nav button{width:100%;text-align:left;display:flex;gap:10px;align-items:center;border:0;background:transparent;border-radius:10px;padding:8px 10px;color:var(--tx);font-size:.93rem;line-height:1.25;border-left:4px solid transparent}
+.nav button:hover{background:var(--azul3)}
+.nav button.on{background:var(--azul3);border-left-color:var(--lar);font-weight:600}
+.nav .n{flex:none;width:26px;height:26px;border-radius:8px;background:var(--azul);color:#fff;display:grid;place-items:center;font-size:.8rem;font-weight:700}
+.nav .t{flex:1}.nav .sc{flex:none;font-size:.78rem;color:var(--mut);background:#EEF2F8;border-radius:99px;padding:1px 8px}
+.nav .sc.full{background:var(--okbg);color:var(--ok);font-weight:700}
+.card{background:var(--card);border:1px solid var(--bd);border-radius:14px;box-shadow:var(--sh);padding:18px 20px;margin-bottom:18px}
+.card h3{margin:0 0 8px;font-size:1.08rem;color:var(--azul)}
+.mh{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin-bottom:16px}
+.mh .num{width:46px;height:46px;border-radius:12px;background:var(--lar);color:#2A1700;font-weight:800;font-size:1.2rem;display:grid;place-items:center}
+.mh h2{margin:0;font-size:1.45rem;line-height:1.2;flex:1;min-width:200px;color:var(--azul2)}
+.pill{background:var(--azul3);color:var(--azul);border-radius:99px;padding:4px 14px;font-weight:700;font-size:.92rem}
+.pill.full{background:var(--okbg);color:var(--ok)}
+.syn{background:#0F2A47;color:#E6F0FF;border-radius:10px;padding:12px 14px;margin:10px 0 0;font-size:.88rem;line-height:1.75;overflow-x:auto}
+.syn div{white-space:pre-wrap}
+.syn b{color:#FFC36B}
+.ex{display:grid;gap:14px;grid-template-columns:minmax(0,auto) minmax(0,1fr);align-items:start}
+@media(max-width:820px){.ex{grid-template-columns:1fr}}
+table.xl{border-collapse:collapse;font-size:.88rem;background:#fff;border:1px solid #B9C6D8;max-width:100%}
+table.xl th,table.xl td{border:1px solid #D5DEEA;padding:3px 10px;min-width:54px;height:26px;white-space:nowrap}
+table.xl thead th{background:#EDF1F6;color:#5A6B80;font-weight:600;font-size:.76rem;text-align:center}
+table.xl tbody th{background:#EDF1F6;color:#5A6B80;font-weight:600;font-size:.76rem;text-align:center;min-width:28px;padding:3px 6px}
+table.xl td.num{text-align:right;font-variant-numeric:tabular-nums}
+table.xl tr.h td{background:#DCE8F6;font-weight:700;color:var(--azul2)}
+table.xl tr.hl td{background:#FDE0DE;color:#7A1510}
+table.xl td.e{background:#FAFAFA}
+.tw{overflow-x:auto;max-width:100%;padding-bottom:2px}
+.cap{font-size:.8rem;color:var(--mut);margin:0 0 4px}
+table.res{border-collapse:collapse;font-size:.88rem;width:100%}
+table.res th{background:var(--azul3);color:var(--azul2);text-align:left;padding:5px 10px}
+table.res td{border-bottom:1px solid var(--bd);padding:5px 10px;vertical-align:top}
+table.res td:first-child{font-size:.84rem;color:#0B3A6B;word-break:break-word}
+.note{font-size:.9rem;color:var(--mut);margin:.7rem 0 0}
+.q{border:1px solid var(--bd);border-radius:12px;padding:14px 16px;margin-bottom:14px;background:#fff}
+.q.ok{border-color:#9AD2B0;background:linear-gradient(#fff,#F6FCF8)}.q.er{border-color:#E8A8A3;background:linear-gradient(#fff,#FFF8F7)}
+.qh{display:flex;gap:8px;align-items:center;margin-bottom:6px;flex-wrap:wrap}
+.qn{font-weight:800;color:var(--azul)}.tag{font-size:.72rem;text-transform:uppercase;letter-spacing:.05em;background:#EEF2F8;color:var(--mut);border-radius:6px;padding:2px 8px;font-weight:700}
+.tag.b1{background:#E3F4EA;color:#1E7B46}.tag.b2{background:#FFF1DA;color:#9A5B00}.tag.b3{background:#FDE7E5;color:#A52019}
+.qt{margin:2px 0 10px}.q .tw{margin:6px 0 12px}
+.opts{display:grid;gap:8px}
+.opt{display:flex;gap:12px;align-items:flex-start;text-align:left;width:100%;border:1.5px solid var(--bd);background:#fff;border-radius:10px;padding:9px 12px;color:var(--tx);transition:.12s}
+.opt:hover:not([disabled]){border-color:var(--azul);background:var(--azul3)}
+.opt .l{flex:none;width:24px;height:24px;border-radius:7px;background:#EEF2F8;color:var(--azul);font-weight:800;font-size:.82rem;display:grid;place-items:center;margin-top:1px}
+.opt .tx{flex:1;word-break:break-word}.opt.code .tx{font-size:.88rem}
+.opt[disabled]{cursor:default}
+.opt.sel{border-color:var(--azul);background:var(--azul3)}.opt.sel .l{background:var(--azul);color:#fff}
+.opt.right{border-color:var(--ok);background:var(--okbg)}.opt.right .l{background:var(--ok);color:#fff}
+.opt.wrong{border-color:var(--er);background:var(--erbg)}.opt.wrong .l{background:var(--er);color:#fff}
+.tfrow{display:flex;gap:10px;flex-wrap:wrap}.tfrow .opt{width:auto;min-width:150px;justify-content:center}
+.fill{display:flex;gap:8px;align-items:center;flex-wrap:wrap;background:#0F2A47;color:#E6F0FF;border-radius:10px;padding:12px 14px;font-size:.93rem;margin:6px 0 10px}
+.fill input{font:inherit;background:#fff;color:#0B3A6B;border:2px solid var(--lar);border-radius:6px;padding:3px 8px;min-width:130px;width:150px}
+.fill .blank{display:inline-block;min-width:110px;text-align:center;border-bottom:2px solid var(--lar);color:#FFC36B;font-weight:700;padding:0 6px}
+.fill .blank.right{color:#7BE0A6}.fill .blank.wrong{color:#FF9D96}
+.exp{margin-top:10px;border-left:4px solid var(--azul);background:var(--azul3);border-radius:0 10px 10px 0;padding:9px 14px;font-size:.93rem}
+.q.ok .exp{border-left-color:var(--ok);background:var(--okbg)}.q.er .exp{border-left-color:var(--er);background:var(--erbg)}
+.exp b.v{display:block;margin-bottom:2px}
+.desafio{border:2px solid var(--lar);background:var(--lar3)}
+.desafio h3{color:var(--lar2)}.desafio ol{margin:.4rem 0 .8rem;padding-left:1.3rem}.desafio li{margin:.25rem 0}
+.desafio details{background:#fff;border:1px solid #F0D3A3;border-radius:10px;padding:8px 12px;margin-top:8px}
+.desafio summary{cursor:pointer;font-weight:700;color:var(--azul)}
+.done{display:flex;gap:8px;align-items:center;margin-top:10px;font-weight:600;color:var(--azul2)}
+.done input{width:18px;height:18px;accent-color:var(--lar)}
+.pager{display:flex;justify-content:space-between;gap:10px;margin-top:6px;flex-wrap:wrap}
+.foot{margin-top:28px;font-size:.8rem;color:#74849A;text-align:center}
+svg.ch{max-width:100%;height:auto;background:#fff;border:1px solid #D5DEEA;border-radius:6px}
+.legend{display:flex;gap:10px;flex-wrap:wrap;font-size:.8rem;color:var(--mut)}
+@media(max-width:900px){.layout{grid-template-columns:1fr}.nav{position:static;display:flex;overflow-x:auto;gap:4px;padding:6px;max-height:none}.nav button{flex:none;width:auto;white-space:nowrap}.nav .t{max-width:170px;overflow:hidden;text-overflow:ellipsis}}
+@media(max-width:560px){.topbar .in{flex-wrap:nowrap;gap:8px;padding:6px 12px}.pbar{min-width:40px}.stat{font-size:.74rem}.topbar .btn.small{padding:4px 9px;font-size:.78rem}.card{padding:14px}.hero .logo{display:none}.opt{padding:8px 10px}}
+@media print{.topbar,.nav,.pager,.noprint,.btn{display:none!important}body{background:#fff}.card,.q{box-shadow:none;break-inside:avoid}.layout{display:block}.hero{background:#fff!important;color:#000;border-bottom:3px solid #F7941D}.hero p,.chip{color:#333}}
 
-            .cb {
-                display: inline-block;
-                min-width: 44px;
-                text-align: center;
-                border-radius: 8px;
-                padding: 2px 10px;
-                font-weight: 800;
-                color: #fff;
-            }
-            .c-D {
-                --cc: #c62828;
-            }
-            .c-C {
-                --cc: #e58a00;
-            }
-            .c-B {
-                --cc: #1e6fc0;
-            }
-            .c-A {
-                --cc: #2e7d32;
-            }
-            .cb.c-D,
-            .badge.c-D {
-                background: #c62828;
-            }
-            .cb.c-C,
-            .badge.c-C {
-                background: #e58a00;
-            }
-            .cb.c-B,
-            .badge.c-B {
-                background: #1e6fc0;
-            }
-            .cb.c-A,
-            .badge.c-A {
-                background: #2e7d32;
-            }
-            .res-card {
-                border-top: 6px solid var(--cc, #004a8d);
-            }
-            .rtop {
-                display: flex;
-                justify-content: space-between;
-                gap: 16px;
-                align-items: center;
-                flex-wrap: wrap;
-            }
-            .badge {
-                border-radius: 16px;
-                color: #fff;
-                padding: 10px 22px;
-                text-align: center;
-                min-width: 130px;
-            }
-            .badge span {
-                display: block;
-                font-size: 2.4rem;
-                font-weight: 800;
-                line-height: 1;
-            }
-            .badge small {
-                font-size: 0.78rem;
-            }
-            .score {
-                font-size: 1.25rem;
-                margin-top: 8px;
-            }
-            .mut {
-                color: var(--mut);
-                font-size: 0.9rem;
-            }
-            h3.bloco {
-                margin: 26px 2px 10px;
-                color: var(--azul2);
-                font-size: 1.15rem;
-                border-bottom: 3px solid var(--lar);
-                padding-bottom: 4px;
-            }
-            h3.bloco small {
-                font-weight: 400;
-                color: var(--mut);
-                font-size: 0.82rem;
-            }
-            .form {
-                display: grid;
-                grid-template-columns: 2fr 1fr 1fr;
-                gap: 12px;
-            }
-            @media (max-width: 700px) {
-                .form {
-                    grid-template-columns: 1fr;
-                }
-            }
-            .form label {
-                display: block;
-                font-size: 0.82rem;
-                font-weight: 700;
-                color: var(--azul2);
-                margin-bottom: 3px;
-            }
-            .form input[type="text"],
-            .form .ro,
-            select {
-                width: 100%;
-                font: inherit;
-                border: 1.5px solid #b9c6d8;
-                border-radius: 9px;
-                padding: 8px 10px;
-                background: #fff;
-                color: var(--tx);
-            }
-            .form input:focus,
-            select:focus {
-                outline: 3px solid #ffd9a3;
-                border-color: var(--lar);
-            }
-            .form .ro {
-                background: #f3f6fb;
-            }
-            .err {
-                color: var(--er);
-                font-size: 0.86rem;
-                margin: 6px 0 0;
-                font-weight: 600;
-            }
-            .timer {
-                display: flex;
-                gap: 10px;
-                align-items: center;
-                flex-wrap: wrap;
-            }
-            .tdisp {
-                font-family: ui-monospace, Consolas, monospace;
-                font-size: 1.4rem;
-                font-weight: 700;
-                color: #8695a8;
-                background: #f3f6fb;
-                border: 1.5px solid var(--bd);
-                border-radius: 10px;
-                padding: 2px 14px;
-                min-width: 96px;
-                text-align: center;
-            }
-            .tdisp.on {
-                color: var(--azul2);
-                background: var(--azul3);
-                border-color: var(--azul);
-            }
-            .tdisp.warn {
-                color: #fff;
-                background: var(--er);
-                border-color: var(--er);
-            }
-            .timer select {
-                width: auto;
-            }
-            table.esc {
-                border-collapse: collapse;
-                width: 100%;
-                font-size: 0.93rem;
-            }
-            table.esc td {
-                padding: 7px 10px;
-                border-bottom: 1px solid var(--bd);
-            }
-            dialog {
-                border: 0;
-                border-radius: 14px;
-                padding: 22px 24px;
-                max-width: 420px;
-                box-shadow: 0 10px 40px rgba(0, 30, 70, 0.35);
-            }
-            dialog::backdrop {
-                background: rgba(0, 30, 70, 0.45);
-            }
-            dialog .row {
-                display: flex;
-                gap: 10px;
-                justify-content: flex-end;
-                margin-top: 16px;
-            }
-            .task {
-                border-left: 6px solid var(--lar);
-            }
-            .task h3 {
-                display: flex;
-                gap: 10px;
-                align-items: center;
-                flex-wrap: wrap;
-            }
-            .task .pts {
-                background: var(--lar);
-                color: #2a1700;
-                border-radius: 99px;
-                padding: 1px 12px;
-                font-size: 0.85rem;
-            }
-            .task ol {
-                padding-left: 1.3rem;
-                margin: 0.4rem 0 0.8rem;
-            }
-            .task li {
-                margin: 0.3rem 0;
-            }
-            .aviso {
-                font-size: 0.8rem;
-                color: #74849a;
-                text-align: center;
-                margin: 26px 0 0;
-                padding-top: 12px;
-                border-top: 1px dashed var(--bd);
-            }
-            .nav2 {
-                display: flex;
-                gap: 8px;
-                flex-wrap: wrap;
-                margin-top: 14px;
-            }
-            .nav2 a {
-                color: #fff;
-                text-decoration: none;
-                border: 1px solid rgba(255, 255, 255, 0.4);
-                border-radius: 999px;
-                padding: 3px 14px;
-                font-size: 0.88rem;
-            }
-            .nav2 a:hover {
-                background: rgba(255, 255, 255, 0.15);
-            }
-        </style>
-    </head>
-    <body>
-        <header class="hero">
-            <div class="in">
-                <div class="logo" aria-hidden="true">X</div>
-                <div class="grow">
-                    <h1>Prova Final · Excel Profissional</h1>
-                    <p>
-                        Turma 7032 · Curso de 24 h · Senac Lindóia, Porto Alegre
-                        · Prof. Jeferson Tigik
-                    </p>
-                    <div class="chips">
-                        <span class="chip">24 questões objetivas</span
-                        ><span class="chip"
-                            >3 blocos de dificuldade crescente</span
-                        ><span class="chip">Parte prática com 3 tarefas</span>
-                    </div>
-                    <div class="nav2">
-                        <a href="#objetiva">Parte objetiva</a
-                        ><a href="#pratica">Parte prática</a>
-                    </div>
-                </div>
-            </div>
-        </header>
-        <div class="topbar">
-            <div class="in">
-                <div class="stat" id="st"></div>
-                <div
-                    class="pbar"
-                    role="progressbar"
-                    aria-label="Questões respondidas"
-                >
-                    <i id="bar"></i>
-                </div>
-                <button class="btn lar small" id="fin1" type="button">
-                    Finalizar prova
-                </button>
-            </div>
-        </div>
-        <div class="wrap" style="max-width: 900px">
-            <div class="card">
-                <h3>Identificação</h3>
-                <div class="form">
-                    <div>
-                        <label for="nome">Nome do aluno</label
-                        ><input
-                            type="text"
-                            id="nome"
-                            autocomplete="name"
-                            placeholder="Digite seu nome completo"
-                        />
-                    </div>
-                    <div>
-                        <label for="turma">Turma</label
-                        ><input
-                            type="text"
-                            id="turma"
-                            value="7032"
-                            autocomplete="off"
-                        />
-                    </div>
-                    <div>
-                        <label>Data</label>
-                        <div class="ro" id="data"></div>
-                    </div>
-                </div>
-                <p class="err" id="nomeErr" hidden>
-                    Informe o seu nome para finalizar a prova.
-                </p>
-            </div>
-            <div class="card">
-                <h3>Instruções e escala de conceitos</h3>
-                <ul style="margin: 0 0 10px; padding-left: 1.2rem">
-                    <li>
-                        A parte objetiva tem <b>24 questões</b>, valendo o mesmo
-                        peso cada uma, com <b>uma única alternativa correta</b>.
-                        Você pode mudar sua resposta até clicar em
-                        <b>Finalizar prova</b>.
-                    </li>
-                    <li>
-                        As questões seguem <b>dificuldade crescente</b> (Bloco 1
-                        → 3). A ordem das questões (dentro de cada bloco) e das
-                        alternativas é <b>sorteada a cada carregamento</b> da
-                        página.
-                    </li>
-                    <li>
-                        Ao finalizar, a página mostra a sua pontuação, o
-                        conceito e o <b>gabarito comentado</b>. Use “Imprimir /
-                        salvar em PDF” para guardar o resultado.
-                    </li>
-                    <li>
-                        Fórmulas no Excel em português, com <code>;</code> como
-                        separador de argumentos.
-                    </li>
-                </ul>
-                <div class="tw">
-                    <table class="esc">
-                        <tr>
-                            <td colspan="4">
-                                <b
-                                    >Conceito = porcentagem de acertos da parte
-                                    objetiva</b
-                                >
-                                (escala do Senac Lindóia)
-                            </td>
-                        </tr>
-                        <tbody id="faixas"></tbody>
-                    </table>
-                </div>
-            </div>
-            <div class="card">
-                <h3>⏱ Cronômetro (opcional)</h3>
-                <div class="timer">
-                    <label for="tmin" style="font-size: 0.9rem">Duração:</label
-                    ><select id="tmin">
-                        <option value="30">30 min</option>
-                        <option value="45">45 min</option>
-                        <option value="60" selected>60 min</option>
-                        <option value="90">90 min</option>
-                        <option value="120">120 min</option>
-                        <option value="180">180 min</option>
-                    </select>
-                    <div class="tdisp" id="tdisp" aria-live="off">60:00</div>
-                    <button class="btn small" id="tbtn" type="button">
-                        ▶ Iniciar cronômetro
-                    </button>
-                </div>
-                <p class="note">
-                    Se o tempo acabar, a prova é finalizada automaticamente com
-                    as respostas marcadas até então.
-                </p>
-            </div>
-            <div id="resultado" hidden></div>
-            <h2 id="objetiva" style="margin: 26px 0 0; color: var(--azul2)">
-                Parte objetiva
-            </h2>
-            <div id="questoes"></div>
-            <div class="card" style="text-align: center">
-                <p style="margin: 0 0 10px">
-                    Terminou? Confira suas respostas e finalize.
-                </p>
-                <button class="btn lar" id="fin2" type="button">
-                    Finalizar prova
-                </button>
-            </div>
-            <h2 id="pratica" style="margin: 34px 0 4px; color: var(--azul2)">
-                Parte prática
-            </h2>
-            <div class="card">
-                <p style="margin: 0 0 8px">
-                    Resolva as três tarefas no Excel, usando a planilha de apoio
-                    da prova. Ela contém os dados da
-                    <b>Pampa Tech Distribuidora</b> (pedidos de janeiro a junho
-                    de 2026, vendedores e faixas de comissão). As colunas com
-                    cabeçalho laranja são para você preencher.
-                </p>
-                <a class="btn lar" href="./prova_pratica.xlsx" download
-                    >⬇ Baixar planilha da prova (prova_pratica.xlsx)</a
-                >
-                <p class="note">
-                    Salve como <b>Prova7032_SeuNome.xlsx</b> e entregue ao
-                    professor conforme combinado. A parte prática vale
-                    <b>100 pontos</b> (40 + 30 + 30) e é corrigida pelo
-                    professor com os critérios abaixo; a pontuação pode ser
-                    convertida em conceito pela mesma escala (ND abaixo de 40 ·
-                    ED 40–69 · D 70–89 · PD 90 ou mais).
-                </p>
-            </div>
-            <div class="card task">
-                <h3>
-                    Tarefa 1 — Fórmulas e procura
-                    <span class="pts">40 pontos</span>
-                </h3>
-                <p class="note" style="margin: 0">
-                    Aba(s): <b>Pedidos e Resumo</b>
-                </p>
-                <ol>
-                    <li>
-                        Na aba <b>Pedidos</b>, coluna <b>J (Total)</b>: calcule
-                        quantidade × preço unitário × (1 − desconto), para as 40
-                        linhas.
-                    </li>
-                    <li>
-                        Coluna <b>K (Vendedor)</b>: busque o nome do vendedor na
-                        aba <b>Vendedores</b> pelo código da coluna C. Códigos
-                        que não existem devem exibir <b>“Não cadastrado”</b>.
-                    </li>
-                    <li>
-                        Coluna <b>L (% Comissão)</b>: busque, na aba
-                        <b>Comissões</b>, a faixa correspondente ao
-                        <b>Total</b> do pedido (vale a maior “venda mínima” que
-                        o total alcança).
-                    </li>
-                    <li>Coluna <b>M (Comissão)</b>: Total × % Comissão.</li>
-                    <li>
-                        Na aba <b>Resumo</b>: coluna <b>B</b> = total vendido
-                        por região; coluna <b>C</b> = quantidade de pedidos da
-                        região com Total <b>maior ou igual a R$ 5.000</b>.
-                    </li>
-                </ol>
-                <div class="tw">
-                    <table class="res">
-                        <tr>
-                            <th>Critério de correção</th>
-                            <th>Pontos</th>
-                            <th>O que será observado</th>
-                        </tr>
-                        <tr>
-                            <td style="font-family: inherit; color: inherit">
-                                <b>Total do pedido (J)</b>
-                            </td>
-                            <td>6</td>
-                            <td style="font-family: inherit; color: inherit">
-                                Fórmula correta nas 40 linhas, sem valores
-                                digitados.
-                            </td>
-                        </tr>
-                        <tr>
-                            <td style="font-family: inherit; color: inherit">
-                                <b>Vendedor (K)</b>
-                            </td>
-                            <td>8</td>
-                            <td style="font-family: inherit; color: inherit">
-                                Busca por código (PROCX/PROCV/ÍNDICE+CORRESP)
-                                com tratamento de erro; os códigos inexistentes
-                                mostram “Não cadastrado”.
-                            </td>
-                        </tr>
-                        <tr>
-                            <td style="font-family: inherit; color: inherit">
-                                <b>% Comissão (L)</b>
-                            </td>
-                            <td>8</td>
-                            <td style="font-family: inherit; color: inherit">
-                                Busca aproximada correta (PROCX com modo −1 ou
-                                PROCV aproximado): a faixa certa também para
-                                totais próximos dos limites.
-                            </td>
-                        </tr>
-                        <tr>
-                            <td style="font-family: inherit; color: inherit">
-                                <b>Comissão (M)</b>
-                            </td>
-                            <td>6</td>
-                            <td style="font-family: inherit; color: inherit">
-                                Multiplicação correta, com referências relativas
-                                adequadas.
-                            </td>
-                        </tr>
-                        <tr>
-                            <td style="font-family: inherit; color: inherit">
-                                <b>Resumo — total por região (B)</b>
-                            </td>
-                            <td>6</td>
-                            <td style="font-family: inherit; color: inherit">
-                                SOMASES ou SOMASE, com intervalos travados
-                                (referências absolutas) e critério vindo da
-                                célula da região.
-                            </td>
-                        </tr>
-                        <tr>
-                            <td style="font-family: inherit; color: inherit">
-                                <b>Resumo — pedidos ≥ R$ 5.000 (C)</b>
-                            </td>
-                            <td>6</td>
-                            <td style="font-family: inherit; color: inherit">
-                                CONT.SES com critério de região e critério
-                                numérico “&gt;=5000”.
-                            </td>
-                        </tr>
-                    </table>
-                </div>
-            </div>
-            <div class="card task">
-                <h3>
-                    Tarefa 2 — Texto e datas <span class="pts">30 pontos</span>
-                </h3>
-                <p class="note" style="margin: 0">Aba(s): <b>Vendedores</b></p>
-                <ol>
-                    <li>
-                        Coluna <b>G (Nome padronizado)</b>: a partir do cadastro
-                        antigo (coluna C), remova os espaços extras e deixe as
-                        iniciais maiúsculas.
-                    </li>
-                    <li>
-                        Coluna <b>H (E-mail corporativo)</b>: 3 primeiras letras
-                        do nome padronizado, em minúsculas, + código +
-                        <code>@pampatech.com.br</code> (exemplo:
-                        <code>rob101@pampatech.com.br</code>).
-                    </li>
-                    <li>
-                        Coluna <b>I (Tempo de casa)</b>: texto no formato
-                        <b>“X anos e Y meses”</b>, contados até a data de
-                        referência (célula <b>M1</b>), usando DATADIF.
-                    </li>
-                    <li>
-                        Coluna <b>J (Situação)</b>: “Elegível” se o vendedor tem
-                        <b>3 anos ou mais de casa</b> <u>e</u> meta mensal ≥ R$
-                        30.000; caso contrário, “Não elegível”.
-                    </li>
-                </ol>
-                <div class="tw">
-                    <table class="res">
-                        <tr>
-                            <th>Critério de correção</th>
-                            <th>Pontos</th>
-                            <th>O que será observado</th>
-                        </tr>
-                        <tr>
-                            <td style="font-family: inherit; color: inherit">
-                                <b>Nome padronizado (G)</b>
-                            </td>
-                            <td>6</td>
-                            <td style="font-family: inherit; color: inherit">
-                                Combinação de ARRUMAR e PRI.MAIÚSCULA; resultado
-                                igual ao da coluna B.
-                            </td>
-                        </tr>
-                        <tr>
-                            <td style="font-family: inherit; color: inherit">
-                                <b>E-mail (H)</b>
-                            </td>
-                            <td>7</td>
-                            <td style="font-family: inherit; color: inherit">
-                                ESQUERDA + MINÚSCULA + concatenação com o código
-                                e o domínio.
-                            </td>
-                        </tr>
-                        <tr>
-                            <td style="font-family: inherit; color: inherit">
-                                <b>Tempo de casa (I)</b>
-                            </td>
-                            <td>8</td>
-                            <td style="font-family: inherit; color: inherit">
-                                DATADIF com “Y” e “YM”, concatenados com os
-                                textos “anos e” / “meses”; usa M1 (travada), sem
-                                datas digitadas.
-                            </td>
-                        </tr>
-                        <tr>
-                            <td style="font-family: inherit; color: inherit">
-                                <b>Situação (J)</b>
-                            </td>
-                            <td>9</td>
-                            <td style="font-family: inherit; color: inherit">
-                                SE com E; usa DATADIF (direto ou por coluna
-                                auxiliar); resultado correto nas 6 linhas.
-                            </td>
-                        </tr>
-                    </table>
-                </div>
-            </div>
-            <div class="card task">
-                <h3>
-                    Tarefa 3 — Análise e apresentação
-                    <span class="pts">30 pontos</span>
-                </h3>
-                <p class="note" style="margin: 0">
-                    Aba(s): <b>Pedidos, Resumo e nova aba “Análise”</b>
-                </p>
-                <ol>
-                    <li>
-                        Crie uma <b>Tabela Dinâmica</b> em uma nova aba chamada
-                        <b>Análise</b>: <b>Região</b> em Linhas,
-                        <b>Data agrupada por Mês</b> em Colunas e
-                        <b>Soma de Total</b> em Valores.
-                    </li>
-                    <li>
-                        Insira um <b>Gráfico Dinâmico</b> de colunas a partir
-                        dela, com título e legenda.
-                    </li>
-                    <li>
-                        Na aba Pedidos, aplique <b>formatação condicional</b> na
-                        coluna J: Total ≥ 10.000 com preenchimento verde-claro.
-                    </li>
-                    <li>
-                        Na coluna <b>E (Região)</b> de Pedidos, aplique
-                        <b>validação de dados</b> do tipo Lista com as quatro
-                        regiões e uma mensagem de erro personalizada.
-                    </li>
-                    <li>
-                        Configure a <b>impressão</b> da aba Pedidos: orientação
-                        paisagem, ajustar a 1 página de largura e repetir a
-                        linha 1 em todas as páginas.
-                    </li>
-                    <li>
-                        <b>Proteja</b> a aba Resumo (sem senha), mantendo
-                        bloqueadas as células com fórmulas.
-                    </li>
-                </ol>
-                <div class="tw">
-                    <table class="res">
-                        <tr>
-                            <th>Critério de correção</th>
-                            <th>Pontos</th>
-                            <th>O que será observado</th>
-                        </tr>
-                        <tr>
-                            <td style="font-family: inherit; color: inherit">
-                                <b>Tabela Dinâmica</b>
-                            </td>
-                            <td>8</td>
-                            <td style="font-family: inherit; color: inherit">
-                                Campos nas áreas corretas, datas agrupadas por
-                                mês e totais iguais aos do Resumo.
-                            </td>
-                        </tr>
-                        <tr>
-                            <td style="font-family: inherit; color: inherit">
-                                <b>Gráfico Dinâmico</b>
-                            </td>
-                            <td>5</td>
-                            <td style="font-family: inherit; color: inherit">
-                                Gráfico de colunas vinculado à Tabela Dinâmica,
-                                com título e legenda.
-                            </td>
-                        </tr>
-                        <tr>
-                            <td style="font-family: inherit; color: inherit">
-                                <b>Formatação condicional</b>
-                            </td>
-                            <td>5</td>
-                            <td style="font-family: inherit; color: inherit">
-                                Regra aplicada a J2:J41 destacando Total ≥
-                                10.000.
-                            </td>
-                        </tr>
-                        <tr>
-                            <td style="font-family: inherit; color: inherit">
-                                <b>Validação de dados</b>
-                            </td>
-                            <td>5</td>
-                            <td style="font-family: inherit; color: inherit">
-                                Lista com as 4 regiões em E2:E41 e alerta de
-                                erro configurado.
-                            </td>
-                        </tr>
-                        <tr>
-                            <td style="font-family: inherit; color: inherit">
-                                <b>Impressão</b>
-                            </td>
-                            <td>4</td>
-                            <td style="font-family: inherit; color: inherit">
-                                Paisagem, 1 página de largura e título repetido
-                                (linha 1).
-                            </td>
-                        </tr>
-                        <tr>
-                            <td style="font-family: inherit; color: inherit">
-                                <b>Proteção da aba Resumo</b>
-                            </td>
-                            <td>3</td>
-                            <td style="font-family: inherit; color: inherit">
-                                Aba protegida com as células de fórmula
-                                bloqueadas.
-                            </td>
-                        </tr>
-                    </table>
-                </div>
-            </div>
-            <p class="aviso">
-                A correção da parte objetiva é feita no seu navegador: as
-                respostas não são enviadas nem armazenadas. Para fins de
-                avaliação, imprima ou salve o resultado em PDF e entregue ao
-                professor.
-            </p>
-        </div>
-        <dialog id="dlg">
-            <b>Existem questões sem resposta.</b>
-            <p style="margin: 0.5rem 0 0">
-                Faltam <b id="faltam"></b> questões. Deseja finalizar assim
-                mesmo? Elas serão contadas como erradas.
-            </p>
-            <div class="row">
-                <button class="btn ghost small" id="dlgNo" type="button">
-                    Voltar à prova</button
-                ><button class="btn lar small" id="dlgYes" type="button">
-                    Finalizar
-                </button>
-            </div>
-        </dialog>
-        <script>
-            const QS = JSON.parse(
-                new TextDecoder().decode(
-                    Uint8Array.from(
-                        atob(
-                            "W3siaWQiOiAiUDAxIiwgImIiOiAxLCAidGVtYSI6ICJJbnRlcmZhY2UgZSBib2FzIHByw6F0aWNhcyIsICJ0IjogIm1jIiwgInEiOiAiUXVhbCBjYXJhY3RlcsOtc3RpY2EgZGVpeGEgdW1hIGJhc2UgZGUgZGFkb3MgPGI+bWFpcyBkaWbDrWNpbDxcL2I+IGRlIGZpbHRyYXIgZSByZXN1bWlyPyIsICJlIjogIkZpbHRyb3MsIFRhYmVsYXMgZSBUYWJlbGFzIERpbsOibWljYXMgcHJlY2lzYW0gZGUgdW1hIHJlZ2nDo28gY29udMOtbnVhIGUgcmVndWxhci4gQ8OpbHVsYXMgbWVzY2xhZGFzIGUgbGluaGFzIHZhemlhcyBmcmFnbWVudGFtIG9zIGRhZG9zLiIsICJjb2RlIjogZmFsc2UsICJvcHRzIjogWyJDw6lsdWxhcyBtZXNjbGFkYXMgZSBsaW5oYXMgZW0gYnJhbmNvIG5vIG1laW8gZG9zIHJlZ2lzdHJvcyIsICJDYWJlw6dhbGhvIMO6bmljbyBuYSBsaW5oYSAxIiwgIlVtYSBpbmZvcm1hw6fDo28gcG9yIGNvbHVuYSIsICJEYWRvcyBjb252ZXJ0aWRvcyBlbSBUYWJlbGEgKEN0cmwrVCkiXSwgImEiOiAwfSwgeyJpZCI6ICJQMDIiLCAiYiI6IDEsICJ0ZW1hIjogIlJlZmVyw6puY2lhcyIsICJ0IjogIm1jIiwgInEiOiAiRW0gPGI+RTI8XC9iPiBlc3TDoSBhIGbDs3JtdWxhIDxjb2RlPj1DMipFJDErJEEyPFwvY29kZT4uIEFvIGNvcGnDoS1sYSBwYXJhIDxiPkYzPFwvYj4sIGEgZsOzcm11bGEgcmVzdWx0YW50ZSDDqToiLCAiZSI6ICJEZSBFMiBwYXJhIEYzIGjDoSArMSBjb2x1bmEgZSArMSBsaW5oYS4gPGNvZGU+QzI8XC9jb2RlPiAocmVsYXRpdmEpIOKGkiA8Y29kZT5EMzxcL2NvZGU+OyA8Y29kZT5FJDE8XC9jb2RlPiAobGluaGEgdHJhdmFkYSkg4oaSIDxjb2RlPkYkMTxcL2NvZGU+OyA8Y29kZT4kQTI8XC9jb2RlPiAoY29sdW5hIHRyYXZhZGEpIOKGkiA8Y29kZT4kQTM8XC9jb2RlPi4iLCAiY29kZSI6IHRydWUsICJvcHRzIjogWyI9RDMqRiQxKyRBMyIsICI9RDMqRiQxKyRBMiIsICI9RDIqRSQxKyRBMyIsICI9RDMqRiQyKyRBMyJdLCAiYSI6IDB9LCB7ImlkIjogIlAwMyIsICJiIjogMSwgInRlbWEiOiAiUHJvdGXDp8OjbyBlIGltcHJlc3PDo28iLCAidCI6ICJ0ZiIsICJxIjogIuKAnENvbmdlbGFyIFBhaW7DqWlz4oCdIGZheiBhIGxpbmhhIGRlIGNhYmXDp2FsaG8gc2UgcmVwZXRpciBubyB0b3BvIGRlIHRvZGFzIGFzIHDDoWdpbmFzIG5hIDxiPmltcHJlc3PDo288XC9iPi4iLCAiZSI6ICJGYWxzby4gQ29uZ2VsYXIgUGFpbsOpaXMgc8OzIG1hbnTDqW0gbyBjYWJlw6dhbGhvIHZpc8OtdmVsIG5hIDxiPnRlbGE8XC9iPi4gUGFyYSByZXBldGktbG8gbm8gcGFwZWwgdXNlIDxpPkxheW91dCBkYSBQw6FnaW5hIOKAuiBJbXByaW1pciBUw610dWxvcyDigLogTGluaGFzIGEgcmVwZXRpciBuYSBwYXJ0ZSBzdXBlcmlvcjxcL2k+LiIsICJjb2RlIjogZmFsc2UsICJvcHRzIjogWyJWZXJkYWRlaXJvIiwgIkZhbHNvIl0sICJhIjogMSwgImZpeG8iOiB0cnVlfSwgeyJpZCI6ICJQMDQiLCAiYiI6IDEsICJ0ZW1hIjogIkZ1bsOnw7VlcyBiw6FzaWNhcyIsICJ0IjogImZ4IiwgInEiOiAiQ29tIG9zIGRhZG9zIGRhIGNvbHVuYSBBLCBxdWFsIGbDs3JtdWxhIHJldG9ybmEgPGI+NzxcL2I+IChhIG3DqWRpYSBkYXMgbm90YXMgbnVtw6lyaWNhcyk/IiwgImUiOiAiTcOJRElBIGlnbm9yYSBhIGPDqWx1bGEgdmF6aWEgZSBvIHRleHRvIOKAnE5E4oCdOiAoOCs2KzcpLzMgPSA3LiBBIDLCqiBvcMOnw6NvIGRpdmlkZSBwb3IgNCAoY29udGEgbyDigJxOROKAnSkgZSBkw6EgNSwyNTsgYSAzwqogZGl2aWRlIHBvciA1ICg0LDIpOyBhIDTCqiBkZXZvbHZlIG8gbWFpb3IgdmFsb3IgKDgpLiIsICJjb2RlIjogdHJ1ZSwgInRibCI6ICI8ZGl2IGNsYXNzPVwidHdcIj48dGFibGUgY2xhc3M9XCJ4bFwiPjx0aGVhZD48dHI+PHRoPjxcL3RoPjx0aD5BPFwvdGg+PFwvdHI+PFwvdGhlYWQ+PHRib2R5Pjx0cj48dGg+MTxcL3RoPjx0ZCBjbGFzcz1cIm51bVwiPjg8XC90ZD48XC90cj48dHI+PHRoPjI8XC90aD48dGQgY2xhc3M9XCJudW1cIj42PFwvdGQ+PFwvdHI+PHRyPjx0aD4zPFwvdGg+PHRkIGNsYXNzPVwiZVwiPjxcL3RkPjxcL3RyPjx0cj48dGg+NDxcL3RoPjx0ZCBjbGFzcz1cIm51bVwiPjc8XC90ZD48XC90cj48dHI+PHRoPjU8XC90aD48dGQ+TkQ8XC90ZD48XC90cj48XC90Ym9keT48XC90YWJsZT48XC9kaXY+IiwgIm9wdHMiOiBbIj1Nw4lESUEoQTE6QTUpIiwgIj1TT01BKEExOkE1KS9DT05ULlZBTE9SRVMoQTE6QTUpIiwgIj1TT01BKEExOkE1KS81IiwgIj1Nw4FYSU1PKEExOkE1KSJdLCAiYSI6IDB9LCB7ImlkIjogIlAwNSIsICJiIjogMSwgInRlbWEiOiAiRnVuw6fDtWVzIGzDs2dpY2FzIiwgInQiOiAiZngiLCAicSI6ICJSZWdyYTogbyB2ZW5kZWRvciByZWNlYmUgPGI+XCJCw7RudXNcIjxcL2I+IHNlIHZlbmRldSA8Yj7iiaUgMTAuMDAwIE9VPFwvYj4gYmF0ZXUgYSBtZXRhICjigJxTaW3igJ0pLiBDb20gPGI+QTIgPSA4LjUwMDxcL2I+IGUgPGI+QjIgPSBcIlNpbVwiPFwvYj4sIHF1YWwgZsOzcm11bGEgcmV0b3JuYSA8Yj5cIkLDtG51c1wiPFwvYj4gYXBsaWNhbmRvIGEgcmVncmEgY29ycmV0YW1lbnRlPyIsICJlIjogIsOJIHByZWNpc28gT1UgKGJhc3RhIHVtYSBjb25kacOnw6NvKS4gQ29tIEUsIGFzIGR1YXMgc2VyaWFtIGV4aWdpZGFzIGUgbyByZXN1bHRhZG8gc2VyaWEg4oCcLeKAnTsgbmEgM8KqIG9ww6fDo28gZmFsdGEgYXNwYXMgZW0g4oCcU2lt4oCdICgjTk9NRT8pOyBhIDTCqiBkZXZvbHZlIFZFUkRBREVJUk8gZW0gdmV6IGRlIHRleHRvLiIsICJjb2RlIjogdHJ1ZSwgInRibCI6ICI8ZGl2IGNsYXNzPVwidHdcIj48dGFibGUgY2xhc3M9XCJ4bFwiPjx0aGVhZD48dHI+PHRoPjxcL3RoPjx0aD5BPFwvdGg+PHRoPkI8XC90aD48XC90cj48XC90aGVhZD48dGJvZHk+PHRyIGNsYXNzPVwiaFwiPjx0aD4xPFwvdGg+PHRkPlZlbmRhPFwvdGQ+PHRkPk1ldGEgYmF0aWRhPzxcL3RkPjxcL3RyPjx0cj48dGg+MjxcL3RoPjx0ZCBjbGFzcz1cIm51bVwiPjg1MDA8XC90ZD48dGQ+U2ltPFwvdGQ+PFwvdHI+PFwvdGJvZHk+PFwvdGFibGU+PFwvZGl2PiIsICJvcHRzIjogWyI9U0UoT1UoQTI+PTEwMDAwO0IyPVwiU2ltXCIpO1wiQsO0bnVzXCI7XCItXCIpIiwgIj1TRShFKEEyPj0xMDAwMDtCMj1cIlNpbVwiKTtcIkLDtG51c1wiO1wiLVwiKSIsICI9U0UoT1UoQTI+PTEwMDAwO0IyPVNpbSk7XCJCw7RudXNcIjtcIi1cIikiLCAiPVNFKEEyPj0xMDAwMDtcIkLDtG51c1wiO0IyPVwiU2ltXCIpIl0sICJhIjogMH0sIHsiaWQiOiAiUDA2IiwgImIiOiAxLCAidGVtYSI6ICJGdW7Dp8O1ZXMgZGUgdGV4dG8iLCAidCI6ICJmaWxsIiwgInEiOiAiUGFyYSA8Yj5yZW1vdmVyIG9zIGVzcGHDp29zIGV4dHJhczxcL2I+IChpbsOtY2lvLCBmaW0gZSBkdXBsaWNhZG9zKSBkbyB0ZXh0byBlbSBBMiwgY29tcGxldGUgYSBmw7NybXVsYToiLCAiZSI6ICJBUlJVTUFSKHRleHRvKSBlbGltaW5hIG9zIGVzcGHDp29zIGV4dHJhcy4gTElNUEFSIHJlbW92ZSBjYXJhY3RlcmVzIG7Do28gaW1wcmltw612ZWlzOyBFU1FVRVJEQSBleHRyYWkgbyBpbsOtY2lvIGRvIHRleHRvOyBTVUJTVElUVUlSIHRyb2NhIHVtIHRyZWNobyBwb3Igb3V0cm8uIiwgImNvZGUiOiBmYWxzZSwgIm9wdHMiOiBbIkFSUlVNQVIiLCAiTElNUEFSIiwgIkVTUVVFUkRBIiwgIlNVQlNUSVRVSVIiXSwgImEiOiAwLCAicHJlIjogIj0iLCAicG9zdCI6ICIoQTIpIn0sIHsiaWQiOiAiUDA3IiwgImIiOiAxLCAidGVtYSI6ICJGdW7Dp8O1ZXMgZGUgZGF0YSIsICJ0IjogInRmIiwgInEiOiAiTm8gRXhjZWwsIHVtYSBkYXRhIMOpIGFybWF6ZW5hZGEgY29tbyB1bSA8Yj5uw7ptZXJvIHNlcmlhbDxcL2I+IChkaWFzIGNvbnRhZG9zIGRlc2RlIDE5MDApIGUgbyBob3LDoXJpbywgY29tbyB1bWEgPGI+ZnJhw6fDo288XC9iPiBkbyBkaWEuIiwgImUiOiAiVmVyZGFkZWlyby4gUG9yIGlzc28gw6kgcG9zc8OtdmVsIHNvbWFyIGUgc3VidHJhaXIgZGF0YXMsIGUgMTI6MDAgZXF1aXZhbGUgYSAwLDUuIiwgImNvZGUiOiBmYWxzZSwgIm9wdHMiOiBbIlZlcmRhZGVpcm8iLCAiRmFsc28iXSwgImEiOiAwLCAiZml4byI6IHRydWV9LCB7ImlkIjogIlAwOCIsICJiIjogMSwgInRlbWEiOiAiRnVuw6fDtWVzIGNvbmRpY2lvbmFpcyIsICJ0IjogImZ4IiwgInEiOiAiUXVhbCBmw7NybXVsYSByZXRvcm5hIG8gPGI+dG90YWwgZGFzIENhbmV0YXM8XC9iPiAoNDUpPyIsICJlIjogIlNPTUFTRShpbnRlcnZhbG9fZG9fY3JpdMOpcmlvOyBjcml0w6lyaW87IGludGVydmFsb19hX3NvbWFyKS4gQSAywqogaW52ZXJ0ZSBvcyBpbnRlcnZhbG9zICgwKTsgYSAzwqogY29udGEgYXMgQ2FuZXRhcyAoMyk7IGEgNMKqIHNvbWEgdHVkbyAoNTMpLiIsICJjb2RlIjogdHJ1ZSwgInRibCI6ICI8ZGl2IGNsYXNzPVwidHdcIj48dGFibGUgY2xhc3M9XCJ4bFwiPjx0aGVhZD48dHI+PHRoPjxcL3RoPjx0aD5BPFwvdGg+PHRoPkI8XC90aD48XC90cj48XC90aGVhZD48dGJvZHk+PHRyIGNsYXNzPVwiaFwiPjx0aD4xPFwvdGg+PHRkPlByb2R1dG88XC90ZD48dGQ+VmFsb3I8XC90ZD48XC90cj48dHI+PHRoPjI8XC90aD48dGQ+Q2FuZXRhPFwvdGQ+PHRkIGNsYXNzPVwibnVtXCI+MTA8XC90ZD48XC90cj48dHI+PHRoPjM8XC90aD48dGQ+TMOhcGlzPFwvdGQ+PHRkIGNsYXNzPVwibnVtXCI+NTxcL3RkPjxcL3RyPjx0cj48dGg+NDxcL3RoPjx0ZD5DYW5ldGE8XC90ZD48dGQgY2xhc3M9XCJudW1cIj4yMDxcL3RkPjxcL3RyPjx0cj48dGg+NTxcL3RoPjx0ZD5Cb3JyYWNoYTxcL3RkPjx0ZCBjbGFzcz1cIm51bVwiPjM8XC90ZD48XC90cj48dHI+PHRoPjY8XC90aD48dGQ+Q2FuZXRhPFwvdGQ+PHRkIGNsYXNzPVwibnVtXCI+MTU8XC90ZD48XC90cj48XC90Ym9keT48XC90YWJsZT48XC9kaXY+IiwgIm9wdHMiOiBbIj1TT01BU0UoQTI6QTY7XCJDYW5ldGFcIjtCMjpCNikiLCAiPVNPTUFTRShCMjpCNjtcIkNhbmV0YVwiO0EyOkE2KSIsICI9Q09OVC5TRShBMjpBNjtcIkNhbmV0YVwiKSIsICI9U09NQShCMjpCNikiXSwgImEiOiAwfSwgeyJpZCI6ICJQMDkiLCAiYiI6IDIsICJ0ZW1hIjogIkZ1bsOnw7VlcyBkZSBwcm9jdXJhIiwgInQiOiAiZngiLCAicSI6ICJRdWFsIGbDs3JtdWxhIHJldG9ybmEgbyB0ZXh0byA8Yj5cIk7Do28gZW5jb250cmFkb1wiPFwvYj4gYW8gcHJvY3VyYXIgYSBtYXRyw61jdWxhIDxiPjk5OTxcL2I+LCBxdWUgbsOjbyBleGlzdGU/IiwgImUiOiAiTyA0wrogYXJndW1lbnRvIGRvIFBST0NYIMOpIG8gcXVlIGFwYXJlY2UgcXVhbmRvIG7Do28gaMOhIGNvcnJlc3BvbmTDqm5jaWEuIFNlbSBlbGUgKDLCqikgb3UgY29tIFBST0NWICgzwqopIG8gcmVzdWx0YWRvIMOpICNOL0Q7IGEgNMKqIGRldm9sdmUgdGV4dG8gdmF6aW8uIiwgImNvZGUiOiB0cnVlLCAidGJsIjogIjxkaXYgY2xhc3M9XCJ0d1wiPjx0YWJsZSBjbGFzcz1cInhsXCI+PHRoZWFkPjx0cj48dGg+PFwvdGg+PHRoPkE8XC90aD48dGg+QjxcL3RoPjx0aD5DPFwvdGg+PFwvdHI+PFwvdGhlYWQ+PHRib2R5Pjx0ciBjbGFzcz1cImhcIj48dGg+MTxcL3RoPjx0ZD5NYXRyw61jdWxhPFwvdGQ+PHRkPk5vbWU8XC90ZD48dGQ+U2V0b3I8XC90ZD48XC90cj48dHI+PHRoPjI8XC90aD48dGQgY2xhc3M9XCJudW1cIj4xMDE8XC90ZD48dGQ+QW5hPFwvdGQ+PHRkPlRJPFwvdGQ+PFwvdHI+PHRyPjx0aD4zPFwvdGg+PHRkIGNsYXNzPVwibnVtXCI+MTAyPFwvdGQ+PHRkPkJydW5vPFwvdGQ+PHRkPlJIPFwvdGQ+PFwvdHI+PHRyPjx0aD40PFwvdGg+PHRkIGNsYXNzPVwibnVtXCI+MTAzPFwvdGQ+PHRkPkNhcmxhPFwvdGQ+PHRkPlZlbmRhczxcL3RkPjxcL3RyPjx0cj48dGg+NTxcL3RoPjx0ZCBjbGFzcz1cIm51bVwiPjEwNDxcL3RkPjx0ZD5EYXZpPFwvdGQ+PHRkPlRJPFwvdGQ+PFwvdHI+PFwvdGJvZHk+PFwvdGFibGU+PFwvZGl2PiIsICJvcHRzIjogWyI9UFJPQ1goOTk5O0EyOkE1O0IyOkI1O1wiTsOjbyBlbmNvbnRyYWRvXCIpIiwgIj1QUk9DWCg5OTk7QTI6QTU7QjI6QjUpIiwgIj1QUk9DVig5OTk7QTI6QzU7MjswKSIsICI9U0VFUlJPKFBST0NYKDk5OTtBMjpBNTtCMjpCNSk7XCJcIikiXSwgImEiOiAwfSwgeyJpZCI6ICJQMTAiLCAiYiI6IDIsICJ0ZW1hIjogIkZ1bsOnw7VlcyBkZSBwcm9jdXJhIiwgInQiOiAiZngiLCAicSI6ICJPIHByZcOnbyBlc3TDoSDDoCA8dT5lc3F1ZXJkYTxcL3U+IGRvIG5vbWUgZG8gcHJvZHV0by4gUXVhbCBmw7NybXVsYSByZXRvcm5hIG8gPGI+cHJlw6dvIGRvIFwiVGVjbGFkb1wiPFwvYj4gKDg5LDkpPyIsICJlIjogIkNPUlJFU1AgYWNoYSBhIHBvc2nDp8OjbyBkbyDigJxUZWNsYWRv4oCdIG5hIGNvbHVuYSBCICgyKSBlIMONTkRJQ0UgZGV2b2x2ZSBvIGl0ZW0gMiBkYSBjb2x1bmEgQS4gQXMgb3DDp8O1ZXMgMiBlIDMgcHJvY3VyYW0gbmEgY29sdW5hIGVycmFkYSAoI04vRCkgZSBhIDTCqiByZXRvcm5hIHPDsyBhIHBvc2nDp8OjbyAoMikuIiwgImNvZGUiOiB0cnVlLCAidGJsIjogIjxkaXYgY2xhc3M9XCJ0d1wiPjx0YWJsZSBjbGFzcz1cInhsXCI+PHRoZWFkPjx0cj48dGg+PFwvdGg+PHRoPkE8XC90aD48dGg+QjxcL3RoPjxcL3RyPjxcL3RoZWFkPjx0Ym9keT48dHIgY2xhc3M9XCJoXCI+PHRoPjE8XC90aD48dGQ+UHJlw6dvPFwvdGQ+PHRkPlByb2R1dG88XC90ZD48XC90cj48dHI+PHRoPjI8XC90aD48dGQgY2xhc3M9XCJudW1cIj4xOTksOTxcL3RkPjx0ZD5Nb25pdG9yPFwvdGQ+PFwvdHI+PHRyPjx0aD4zPFwvdGg+PHRkIGNsYXNzPVwibnVtXCI+ODksOTxcL3RkPjx0ZD5UZWNsYWRvPFwvdGQ+PFwvdHI+PHRyPjx0aD40PFwvdGg+PHRkIGNsYXNzPVwibnVtXCI+NDU8XC90ZD48dGQ+TW91c2U8XC90ZD48XC90cj48dHI+PHRoPjU8XC90aD48dGQgY2xhc3M9XCJudW1cIj4zMTA8XC90ZD48dGQ+Q2FkZWlyYTxcL3RkPjxcL3RyPjxcL3Rib2R5PjxcL3RhYmxlPjxcL2Rpdj4iLCAib3B0cyI6IFsiPcONTkRJQ0UoQTI6QTU7Q09SUkVTUChcIlRlY2xhZG9cIjtCMjpCNTswKSkiLCAiPcONTkRJQ0UoQjI6QjU7Q09SUkVTUChcIlRlY2xhZG9cIjtBMjpBNTswKSkiLCAiPVBST0NWKFwiVGVjbGFkb1wiO0EyOkI1OzE7MCkiLCAiPUNPUlJFU1AoXCJUZWNsYWRvXCI7QjI6QjU7MCkiXSwgImEiOiAwfSwgeyJpZCI6ICJQMTEiLCAiYiI6IDIsICJ0ZW1hIjogIkZ1bsOnw7VlcyBjb25kaWNpb25haXMiLCAidCI6ICJmeCIsICJxIjogIlF1YW50YXMgdmVuZGFzIGRhIHJlZ2nDo28gPGI+U3VsPFwvYj4gdMOqbSB2YWxvciA8Yj5hY2ltYSBkZSA1MDA8XC9iPiAoZXN0cml0YW1lbnRlKT8iLCAiZSI6ICJObyBTdWwsIHPDsyA3MDAgZSA1MjAgcGFzc2FtIGRlIDUwMCAo4oaSIDIpLiBDb20g4oCcPj01MDDigJ0sIG8gNTAwIHRhbWLDqW0gY29udGEgKDMpOyBzZW0gb3BlcmFkb3IgY29udGEgc8OzIHZhbG9yZXMgaWd1YWlzIGEgNTAwICgxKTsgU09NQVNFUyBzb21hIG9zIHZhbG9yZXMgKDEuMjIwKS4iLCAiY29kZSI6IHRydWUsICJ0YmwiOiAiPGRpdiBjbGFzcz1cInR3XCI+PHRhYmxlIGNsYXNzPVwieGxcIj48dGhlYWQ+PHRyPjx0aD48XC90aD48dGg+QTxcL3RoPjx0aD5CPFwvdGg+PHRoPkM8XC90aD48XC90cj48XC90aGVhZD48dGJvZHk+PHRyIGNsYXNzPVwiaFwiPjx0aD4xPFwvdGg+PHRkPlZlbmRlZG9yPFwvdGQ+PHRkPlJlZ2nDo288XC90ZD48dGQ+VmFsb3I8XC90ZD48XC90cj48dHI+PHRoPjI8XC90aD48dGQ+QW5hPFwvdGQ+PHRkPlN1bDxcL3RkPjx0ZCBjbGFzcz1cIm51bVwiPjcwMDxcL3RkPjxcL3RyPjx0cj48dGg+MzxcL3RoPjx0ZD5CcnVubzxcL3RkPjx0ZD5TdWw8XC90ZD48dGQgY2xhc3M9XCJudW1cIj40NTA8XC90ZD48XC90cj48dHI+PHRoPjQ8XC90aD48dGQ+Q2FybGE8XC90ZD48dGQ+Tm9ydGU8XC90ZD48dGQgY2xhc3M9XCJudW1cIj45MDA8XC90ZD48XC90cj48dHI+PHRoPjU8XC90aD48dGQ+RGF2aTxcL3RkPjx0ZD5TdWw8XC90ZD48dGQgY2xhc3M9XCJudW1cIj41MjA8XC90ZD48XC90cj48dHI+PHRoPjY8XC90aD48dGQ+RXZhPFwvdGQ+PHRkPlN1bDxcL3RkPjx0ZCBjbGFzcz1cIm51bVwiPjUwMDxcL3RkPjxcL3RyPjx0cj48dGg+NzxcL3RoPjx0ZD5Gw6FiaW88XC90ZD48dGQ+Tm9ydGU8XC90ZD48dGQgY2xhc3M9XCJudW1cIj4zMDA8XC90ZD48XC90cj48XC90Ym9keT48XC90YWJsZT48XC9kaXY+IiwgIm9wdHMiOiBbIj1DT05ULlNFUyhCMjpCNztcIlN1bFwiO0MyOkM3O1wiPjUwMFwiKSIsICI9Q09OVC5TRVMoQjI6Qjc7XCJTdWxcIjtDMjpDNztcIj49NTAwXCIpIiwgIj1DT05ULlNFUyhCMjpCNztcIlN1bFwiO0MyOkM3OzUwMCkiLCAiPVNPTUFTRVMoQzI6Qzc7QjI6Qjc7XCJTdWxcIjtDMjpDNztcIj41MDBcIikiXSwgImEiOiAwfSwgeyJpZCI6ICJQMTIiLCAiYiI6IDIsICJ0ZW1hIjogIkZ1bsOnw7VlcyBkZSBkYXRhIiwgInQiOiAiZmlsbCIsICJxIjogIlBhcmEgY2FsY3VsYXIgbyA8Yj50ZW1wbyBkZSBjYXNhIGVtIG1lc2VzIGNvbXBsZXRvczxcL2I+ICh0b3RhbCBkZSBtZXNlcyBkZXNkZSBhIGFkbWlzc8OjbyBlbSBBMiksIGNvbXBsZXRlIG8gw7psdGltbyBhcmd1bWVudG86IiwgImUiOiAiQSB1bmlkYWRlIDxjb2RlPlwiTVwiPFwvY29kZT4gZGV2b2x2ZSBvIHRvdGFsIGRlIG1lc2VzIGNvbXBsZXRvcy4gPGNvZGU+XCJZXCI8XC9jb2RlPiByZXRvcm5hIGFub3MsIDxjb2RlPlwiRFwiPFwvY29kZT4gZGlhcyBlIDxjb2RlPlwiWU1cIjxcL2NvZGU+IG9zIG1lc2VzIHF1ZSBzb2JyYW0gZGVwb2lzIGRlIGRlc2NvbnRhciBvcyBhbm9zIGNvbXBsZXRvcy4iLCAiY29kZSI6IGZhbHNlLCAib3B0cyI6IFsiXCJNXCIiLCAiXCJZXCIiLCAiXCJEXCIiLCAiXCJZTVwiIl0sICJhIjogMCwgInByZSI6ICI9REFUQURJRihBMjsgSE9KRSgpOyAiLCAicG9zdCI6ICIpIn0sIHsiaWQiOiAiUDEzIiwgImIiOiAyLCAidGVtYSI6ICJUcmF0YW1lbnRvIGRlIGVycm9zIiwgInQiOiAibWMiLCAicSI6ICJRdWFsIGVycm8gYXBhcmVjZSBxdWFuZG8gdW1hIGbDs3JtdWxhIGZheiByZWZlcsOqbmNpYSBhIHVtYSBjw6lsdWxhIG91IGNvbHVuYSBxdWUgZm9pIDxiPmV4Y2x1w61kYTxcL2I+PyIsICJlIjogIiNSRUYhIGluZGljYSByZWZlcsOqbmNpYSBpbnbDoWxpZGEgKGPDqWx1bGEgZXhjbHXDrWRhKS4gI05PTUU/IMOpIGZ1bsOnw6NvL25vbWUgZGVzY29uaGVjaWRvOyAjRElWLzAhIMOpIGRpdmlzw6NvIHBvciB6ZXJvOyAjTsOaTSEgw6kgbsO6bWVybyBpbnbDoWxpZG8uIiwgImNvZGUiOiBmYWxzZSwgIm9wdHMiOiBbIiNSRUYhIiwgIiNOT01FPyIsICIjRElWLzAhIiwgIiNOw5pNISJdLCAiYSI6IDB9LCB7ImlkIjogIlAxNCIsICJiIjogMiwgInRlbWEiOiAiRm9ybWF0YcOnw6NvIGNvbmRpY2lvbmFsIiwgInQiOiAibWMiLCAicSI6ICJQYXJhIHBpbnRhciBhIDxiPmxpbmhhIGludGVpcmE8XC9iPiBkZSA8Y29kZT5BMjpGNTA8XC9jb2RlPiBxdWFuZG8gYSBjb2x1bmEgRiBjb250aXZlciDigJxBdHJhc2Fkb+KAnSwgYSBmw7NybXVsYSBkYSByZWdyYSBkZXZlIHNlcjoiLCAiZSI6ICJDb20gPGNvZGU+JEYyPFwvY29kZT4gYSBjb2x1bmEgZmljYSBmaXhhIGUgYSBsaW5oYSBzZSBhanVzdGEuIFNlbSBvICQgKDLCqiksIGEgcmVncmEgZGVzbG9jYSBhIGNvbHVuYTsgY29tIDxjb2RlPiRGJDI8XC9jb2RlPiAoM8KqKSB0b2RhcyBhcyBsaW5oYXMgZGVwZW5kZXJpYW0gZGEgRjIuIiwgImNvZGUiOiB0cnVlLCAib3B0cyI6IFsiPSRGMj1cIkF0cmFzYWRvXCIiLCAiPUYyPVwiQXRyYXNhZG9cIiIsICI9JEYkMj1cIkF0cmFzYWRvXCIiLCAiPVNFKCRGMj1cIkF0cmFzYWRvXCI7MTswKSJdLCAiYSI6IDB9LCB7ImlkIjogIlAxNSIsICJiIjogMiwgInRlbWEiOiAiVmFsaWRhw6fDo28gZGUgZGFkb3MiLCAidCI6ICJtYyIsICJxIjogIlF1YWwgdGlwbyBkZSB2YWxpZGHDp8OjbyBpbXBlZGUgcXVlIHVtIGPDs2RpZ28gZGlnaXRhZG8gdGVuaGEgPGI+bWFpcyBkZSA1IGNhcmFjdGVyZXM8XC9iPj8iLCAiZSI6ICJBIHZhbGlkYcOnw6NvIOKAnENvbXByaW1lbnRvIGRvIHRleHRv4oCdIGxpbWl0YSBhIHF1YW50aWRhZGUgZGUgY2FyYWN0ZXJlcy4gTGlzdGEgcmVzdHJpbmdlIGEgb3DDp8O1ZXMsIE7Dum1lcm8gaW50ZWlybyB2YWxpZGEgbyB2YWxvciBudW3DqXJpY28gZSBEYXRhIGV4aWdlIGRhdGFzLiIsICJjb2RlIjogZmFsc2UsICJvcHRzIjogWyJDb21wcmltZW50byBkbyB0ZXh0byIsICJMaXN0YSIsICJOw7ptZXJvIGludGVpcm8iLCAiRGF0YSJdLCAiYSI6IDB9LCB7ImlkIjogIlAxNiIsICJiIjogMiwgInRlbWEiOiAiQ2xhc3NpZmljYcOnw6NvLCBmaWx0cm8gZSBUYWJlbGFzIiwgInQiOiAibWMiLCAicSI6ICJFbSB1bWEgPGI+VGFiZWxhPFwvYj4gZG8gRXhjZWwsIGEgcmVmZXLDqm5jaWEgZXN0cnV0dXJhZGEgPGNvZGU+W0BRdGRdPFwvY29kZT4gc2lnbmlmaWNhOiIsICJlIjogIk8gc8OtbWJvbG8gQCBpbmRpY2Eg4oCcZXN0YSBsaW5oYeKAnS4gPGNvZGU+PVtAUXRkXSpbQFByZcOnb108XC9jb2RlPiBtdWx0aXBsaWNhIFF0ZCBlIFByZcOnbyBkYSBwcsOzcHJpYSBsaW5oYSwgZSBhIGbDs3JtdWxhIHNlIGVzdGVuZGUgYSB0b2RhIGEgY29sdW5hLiIsICJjb2RlIjogZmFsc2UsICJvcHRzIjogWyJvIHZhbG9yIGRhIGNvbHVuYSBRdGQgbmEgbGluaGEgYXR1YWwiLCAiYSBzb21hIGRlIHRvZGEgYSBjb2x1bmEgUXRkIiwgImEgY8OpbHVsYSBRdGQgZG8gY2FiZcOnYWxobyIsICJvIG5vbWUgZGEgcGxhbmlsaGEgcXVlIGNvbnTDqW0gYSBUYWJlbGEiXSwgImEiOiAwfSwgeyJpZCI6ICJQMTciLCAiYiI6IDIsICJ0ZW1hIjogIkdyw6FmaWNvcyIsICJ0IjogIm1jIiwgInEiOiAiUXVhbCBncsOhZmljbyDDqSBvIG1haXMgYWRlcXVhZG8gcGFyYSBtb3N0cmFyIGEgPGI+cmVsYcOnw6NvIGVudHJlIGhvcmFzIGRlIGVzdHVkbyBlIG5vdGE8XC9iPiBkZSAzMCBhbHVub3MgKGR1YXMgdmFyacOhdmVpcyBudW3DqXJpY2FzKT8iLCAiZSI6ICJPIGdyw6FmaWNvIGRlIGRpc3BlcnPDo28gcG9zaWNpb25hIGNhZGEgYWx1bm8gcG9yIChob3Jhcywgbm90YSkgZSByZXZlbGEgY29ycmVsYcOnw7Vlcy4gUGl6emEgZSByb3NjYSBtb3N0cmFtIHBhcnRlcyBkZSB1bSB0b2RvLiIsICJjb2RlIjogZmFsc2UsICJvcHRzIjogWyJEaXNwZXJzw6NvIiwgIlBpenphIiwgIlJvc2NhIiwgIkNvbHVuYXMgZW1waWxoYWRhcyJdLCAiYSI6IDB9LCB7ImlkIjogIlAxOCIsICJiIjogMywgInRlbWEiOiAiRnVuw6fDtWVzIGzDs2dpY2FzIiwgInQiOiAiZngiLCAicSI6ICJSZWdyYSBkZSBjb25jZWl0bzogPGI+4omlIDkwIOKGkiBQRDxcL2I+OyA8Yj43MCBhIDg5IOKGkiBEPFwvYj47IDxiPjQwIGEgNjkg4oaSIEVEPFwvYj47IDxiPmFiYWl4byBkZSA0MCDihpIgTkQ8XC9iPi4gQ29tIDxiPkEyID0gOTU8XC9iPiwgcXVhbCBmw7NybXVsYSBhcGxpY2EgYSByZWdyYSBjb3JyZXRhbWVudGUgKHJldG9ybmEgPGI+XCJQRFwiPFwvYj4pPyIsICJlIjogIk9zIHRlc3RlcyBwcmVjaXNhbSBpciBkbyBjcml0w6lyaW8gbWFpcyBleGlnZW50ZSAo4omlIDkwKSBwYXJhIG8gbWVub3MgZXhpZ2VudGUuIE5hIDLCqiBvcMOnw6NvLCA5NSBqw6EgYXRlbmRlIOKAnOKJpSA0MOKAnSBlIHZpcmEg4oCcRUTigJ07IG5hIDPCqiwgYXRlbmRlIOKAnOKJpSA3MOKAnSBlIHZpcmEg4oCcROKAnTsgYSA0wqogc8OzIHJlY29uaGVjZSBFRCBlIE5ELiIsICJjb2RlIjogdHJ1ZSwgInRibCI6ICI8ZGl2IGNsYXNzPVwidHdcIj48dGFibGUgY2xhc3M9XCJ4bFwiPjx0aGVhZD48dHI+PHRoPjxcL3RoPjx0aD5BPFwvdGg+PFwvdHI+PFwvdGhlYWQ+PHRib2R5Pjx0ciBjbGFzcz1cImhcIj48dGg+MTxcL3RoPjx0ZD5Qb250dWHDp8OjbyAoJSk8XC90ZD48XC90cj48dHI+PHRoPjI8XC90aD48dGQgY2xhc3M9XCJudW1cIj45NTxcL3RkPjxcL3RyPjxcL3Rib2R5PjxcL3RhYmxlPjxcL2Rpdj4iLCAib3B0cyI6IFsiPVNFKEEyPj05MDtcIlBEXCI7U0UoQTI+PTcwO1wiRFwiO1NFKEEyPj00MDtcIkVEXCI7XCJORFwiKSkpIiwgIj1TRVMoQTI+PTQwO1wiRURcIjtBMj49NzA7XCJEXCI7QTI+PTkwO1wiUERcIjtWRVJEQURFSVJPO1wiTkRcIikiLCAiPVNFKEEyPj03MDtcIkRcIjtTRShBMj49OTA7XCJQRFwiO1wiTkRcIikpIiwgIj1TRShFKEEyPj00MDtBMjw3MCk7XCJFRFwiO1wiTkRcIikiXSwgImEiOiAwfSwgeyJpZCI6ICJQMTkiLCAiYiI6IDMsICJ0ZW1hIjogIkZ1bsOnw7VlcyBkZSBwcm9jdXJhIiwgInQiOiAiZngiLCAicSI6ICJBIGNvbWlzc8OjbyBkZXBlbmRlIGRlIGZhaXhhcyBkZSB2ZW5kYS4gUGFyYSB1bWEgdmVuZGEgZGUgPGI+Ny41MDA8XC9iPiwgcXVhbCBmw7NybXVsYSBkZXZvbHZlIGEgY29taXNzw6NvIGRhIGZhaXhhIGNvcnJldGEgKDxiPjIlPFwvYj4sIHBvaXMgNy41MDAgZXN0w6EgbmEgZmFpeGEgcXVlIGNvbWXDp2EgZW0gNS4wMDApPyIsICJlIjogIkNvbSBtb2RvIGRlIGNvcnJlc3BvbmTDqm5jaWEgPGNvZGU+LTE8XC9jb2RlPiwgbyBQUk9DWCBkZXZvbHZlIG8gdmFsb3IgZXhhdG8gb3UgbyA8Yj5wcsOzeGltbyBtZW5vcjxcL2I+ICg1LjAwMCDihpIgMiUpLiBPIG1vZG8gMSBwZWdhIG8gcHLDs3hpbW8gbWFpb3IgKDMlKTsgYSBleGF0YSAob21pc3PDo28gb3UgUFJPQ1YgY29tIDApIGTDoSAjTi9ELiIsICJjb2RlIjogdHJ1ZSwgInRibCI6ICI8ZGl2IGNsYXNzPVwidHdcIj48dGFibGUgY2xhc3M9XCJ4bFwiPjx0aGVhZD48dHI+PHRoPjxcL3RoPjx0aD5BPFwvdGg+PHRoPkI8XC90aD48XC90cj48XC90aGVhZD48dGJvZHk+PHRyIGNsYXNzPVwiaFwiPjx0aD4xPFwvdGg+PHRkPlZlbmRhIG3DrW5pbWE8XC90ZD48dGQ+Q29taXNzw6NvPFwvdGQ+PFwvdHI+PHRyPjx0aD4yPFwvdGg+PHRkIGNsYXNzPVwibnVtXCI+MDxcL3RkPjx0ZCBjbGFzcz1cIm51bVwiPjAsMDE8XC90ZD48XC90cj48dHI+PHRoPjM8XC90aD48dGQgY2xhc3M9XCJudW1cIj41MDAwPFwvdGQ+PHRkIGNsYXNzPVwibnVtXCI+MCwwMjxcL3RkPjxcL3RyPjx0cj48dGg+NDxcL3RoPjx0ZCBjbGFzcz1cIm51bVwiPjEwMDAwPFwvdGQ+PHRkIGNsYXNzPVwibnVtXCI+MCwwMzxcL3RkPjxcL3RyPjxcL3Rib2R5PjxcL3RhYmxlPjxcL2Rpdj4iLCAib3B0cyI6IFsiPVBST0NYKDc1MDA7QTI6QTQ7QjI6QjQ7Oy0xKSIsICI9UFJPQ1goNzUwMDtBMjpBNDtCMjpCNCkiLCAiPVBST0NYKDc1MDA7QTI6QTQ7QjI6QjQ7OzEpIiwgIj1QUk9DVig3NTAwO0EyOkI0OzI7MCkiXSwgImEiOiAwfSwgeyJpZCI6ICJQMjAiLCAiYiI6IDMsICJ0ZW1hIjogIkZ1bsOnw7VlcyBjb25kaWNpb25haXMiLCAidCI6ICJmeCIsICJxIjogIlF1YWwgZsOzcm11bGEgc29tYSBhcyB2ZW5kYXMgZGEgcmVnacOjbyA8Yj5TdWwgZW0gZmV2ZXJlaXJvIGRlIDIwMjY8XC9iPiAoZGUgMDEvMDIgYXTDqSAyOC8wMik/IiwgImUiOiAiw4kgcHJlY2lzbyBsaW1pdGFyIGEgZGF0YSBkb3MgZG9pcyBsYWRvczog4omlIDAxLzAyIGUgJmx0OyAwMS8wMy4gQ29tIOKAnCZsdDs94oCdIG8gZGlhIDAxLzAzIGVudHJhICgxLjIwMCk7IHNlbSBsaW1pdGUgc3VwZXJpb3IgZW50cmFtIG1hcsOnbyBlIGRlcG9pcyAoMS4yMDApOyBTT01BU0UgaWdub3JhIGRhdGFzICgxLjYwMCkuIiwgImNvZGUiOiB0cnVlLCAidGJsIjogIjxkaXYgY2xhc3M9XCJ0d1wiPjx0YWJsZSBjbGFzcz1cInhsXCI+PHRoZWFkPjx0cj48dGg+PFwvdGg+PHRoPkE8XC90aD48dGg+QjxcL3RoPjx0aD5DPFwvdGg+PFwvdHI+PFwvdGhlYWQ+PHRib2R5Pjx0ciBjbGFzcz1cImhcIj48dGg+MTxcL3RoPjx0ZD5EYXRhPFwvdGQ+PHRkPlJlZ2nDo288XC90ZD48dGQ+VmFsb3I8XC90ZD48XC90cj48dHI+PHRoPjI8XC90aD48dGQgY2xhc3M9XCJudW1cIj4yOC8wMS8yMDI2PFwvdGQ+PHRkPlN1bDxcL3RkPjx0ZCBjbGFzcz1cIm51bVwiPjQwMDxcL3RkPjxcL3RyPjx0cj48dGg+MzxcL3RoPjx0ZCBjbGFzcz1cIm51bVwiPjAzLzAyLzIwMjY8XC90ZD48dGQ+U3VsPFwvdGQ+PHRkIGNsYXNzPVwibnVtXCI+MzAwPFwvdGQ+PFwvdHI+PHRyPjx0aD40PFwvdGg+PHRkIGNsYXNzPVwibnVtXCI+MTcvMDIvMjAyNjxcL3RkPjx0ZD5Ob3J0ZTxcL3RkPjx0ZCBjbGFzcz1cIm51bVwiPjUwMDxcL3RkPjxcL3RyPjx0cj48dGg+NTxcL3RoPjx0ZCBjbGFzcz1cIm51bVwiPjI1LzAyLzIwMjY8XC90ZD48dGQ+U3VsPFwvdGQ+PHRkIGNsYXNzPVwibnVtXCI+MjAwPFwvdGQ+PFwvdHI+PHRyPjx0aD42PFwvdGg+PHRkIGNsYXNzPVwibnVtXCI+MDEvMDMvMjAyNjxcL3RkPjx0ZD5TdWw8XC90ZD48dGQgY2xhc3M9XCJudW1cIj42MDA8XC90ZD48XC90cj48dHI+PHRoPjc8XC90aD48dGQgY2xhc3M9XCJudW1cIj4xMC8wMi8yMDI2PFwvdGQ+PHRkPlN1bDxcL3RkPjx0ZCBjbGFzcz1cIm51bVwiPjEwMDxcL3RkPjxcL3RyPjxcL3Rib2R5PjxcL3RhYmxlPjxcL2Rpdj4iLCAib3B0cyI6IFsiPVNPTUFTRVMoQzI6Qzc7QjI6Qjc7XCJTdWxcIjtBMjpBNztcIj49XCImREFUQSgyMDI2OzI7MSk7QTI6QTc7XCI8XCImREFUQSgyMDI2OzM7MSkpIiwgIj1TT01BU0VTKEMyOkM3O0IyOkI3O1wiU3VsXCI7QTI6QTc7XCI+PVwiJkRBVEEoMjAyNjsyOzEpO0EyOkE3O1wiPD1cIiZEQVRBKDIwMjY7MzsxKSkiLCAiPVNPTUFTRVMoQzI6Qzc7QjI6Qjc7XCJTdWxcIjtBMjpBNztcIj49XCImREFUQSgyMDI2OzI7MSkpIiwgIj1TT01BU0UoQjI6Qjc7XCJTdWxcIjtDMjpDNykiXSwgImEiOiAwfSwgeyJpZCI6ICJQMjEiLCAiYiI6IDMsICJ0ZW1hIjogIlRleHRvIGUgZGF0YSBjb21iaW5hZG9zIiwgInQiOiAiZngiLCAicSI6ICJDb20gPGI+QTIgPSAwNS8wMy8yMDI2PFwvYj4sIHF1YWwgZsOzcm11bGEgcmV0b3JuYSBvIHRleHRvIDxiPlBlZGlkbyAwMy8yMDI2PFwvYj4gKG3DqnMgY29tIDIgZMOtZ2l0b3MpPyIsICJlIjogIlRFWFRPIGNvbnZlcnRlIGEgZGF0YSBjb20gbyBmb3JtYXRvIGRlc2VqYWRvICjigJxtbS9hYWFh4oCdKS4gQ29uY2F0ZW5hciBhIGRhdGEgZGlyZXRhbWVudGUgbW9zdHJhIG8gbsO6bWVybyBzZXJpYWw7IE3DilMoKSZcIi9cIiZBTk8oKSBkw6Eg4oCcMy8yMDI24oCdLCBzZW0gbyB6ZXJvOyBlIOKAnGRkL21t4oCdIG1vc3RyYSBkaWEgZSBtw6pzLiIsICJjb2RlIjogdHJ1ZSwgInRibCI6ICI8ZGl2IGNsYXNzPVwidHdcIj48dGFibGUgY2xhc3M9XCJ4bFwiPjx0aGVhZD48dHI+PHRoPjxcL3RoPjx0aD5BPFwvdGg+PFwvdHI+PFwvdGhlYWQ+PHRib2R5Pjx0ciBjbGFzcz1cImhcIj48dGg+MTxcL3RoPjx0ZD5EYXRhPFwvdGQ+PFwvdHI+PHRyPjx0aD4yPFwvdGg+PHRkIGNsYXNzPVwibnVtXCI+MDUvMDMvMjAyNjxcL3RkPjxcL3RyPjxcL3Rib2R5PjxcL3RhYmxlPjxcL2Rpdj4iLCAib3B0cyI6IFsiPVwiUGVkaWRvIFwiJlRFWFRPKEEyO1wibW0vYWFhYVwiKSIsICI9XCJQZWRpZG8gXCImQTIiLCAiPVwiUGVkaWRvIFwiJk3DilMoQTIpJlwiL1wiJkFOTyhBMikiLCAiPVwiUGVkaWRvIFwiJlRFWFRPKEEyO1wiZGQvbW1cIikiXSwgImEiOiAwfSwgeyJpZCI6ICJQMjIiLCAiYiI6IDMsICJ0ZW1hIjogIlRhYmVsYSBEaW7Dom1pY2EiLCAidCI6ICJtYyIsICJxIjogIkVtIHVtYSBUYWJlbGEgRGluw6JtaWNhLCBvIGNhbXBvIGRlIHZhbG9yZXMgYXBhcmVjZSBjb21vIDxiPkNvbnRhZ2VtPFwvYj4gZW0gdmV6IGRlIDxiPlNvbWE8XC9iPiwgbWVzbW8gc2VuZG8gdmFsb3JlcyBlbSByZWFpcy4gQSBjYXVzYSA8Yj5tYWlzIHByb3bDoXZlbDxcL2I+IMOpOiIsICJlIjogIk8gRXhjZWwgc8OzIHN1Z2VyZSBTb21hIHF1YW5kbyB0b2RhIGEgY29sdW5hIMOpIG51bcOpcmljYS4gVmF6aW9zIG91IG7Dum1lcm9zIGNvbW8gdGV4dG8gKOKAnDEuMjAw4oCdIGFsaW5oYWRvIMOgIGVzcXVlcmRhKSBmYXplbSBvIHBhZHLDo28gdmlyYXIgQ29udGFnZW0uIENvcnJpamEgYSBiYXNlIG91IG11ZGUgbyByZXN1bW8gZG8gY2FtcG8gcGFyYSBTb21hLiIsICJjb2RlIjogZmFsc2UsICJvcHRzIjogWyJBIGNvbHVuYSBjb250w6ltIGPDqWx1bGFzIHZhemlhcyBvdSBuw7ptZXJvcyBhcm1hemVuYWRvcyBjb21vIHRleHRvIiwgIk8gR3LDoWZpY28gRGluw6JtaWNvIGVzdMOhIGRlc2F0aXZhZG8iLCAiQSBwbGFuaWxoYSBlc3TDoSBwcm90ZWdpZGEiLCAiQSB0YWJlbGEgZXN0w6EgY29tIGZpbHRybyBhdGl2byJdLCAiYSI6IDB9LCB7ImlkIjogIlAyMyIsICJiIjogMywgInRlbWEiOiAiVGFiZWxhIERpbsOibWljYSIsICJ0IjogIm1jIiwgInEiOiAiQ29tbyBleGliaXIgY2FkYSByZWdpw6NvIGNvbW8gPGI+cGVyY2VudHVhbCBkbyB0b3RhbCBnZXJhbDxcL2I+IGVtIHVtYSBUYWJlbGEgRGluw6JtaWNhPyIsICJlIjogIkVtIDxpPk1vc3RyYXIgdmFsb3JlcyBjb21vPFwvaT4gaMOhIG9ww6fDtWVzIGNvbW8gJSBkbyBUb3RhbCBHZXJhbCwgJSBkbyBUb3RhbCBkYSBDb2x1bmEvTGluaGEgZSAlIGVtIHJlbGHDp8OjbyBhbyBwYWkuIEFzIGRlbWFpcyBhbHRlcm5hdGl2YXMgbsOjbyByZWNhbGN1bGFtIG8gY2FtcG8gZGVudHJvIGRhIHByw7NwcmlhIFRhYmVsYSBEaW7Dom1pY2EuIiwgImNvZGUiOiBmYWxzZSwgIm9wdHMiOiBbIkNvbmZpZ3VyYcOnw7VlcyBkbyBDYW1wbyBkZSBWYWxvciDigLogTW9zdHJhciB2YWxvcmVzIGNvbW8g4oC6ICUgZG8gVG90YWwgR2VyYWwiLCAiQXBsaWNhciBGb3JtYXRhw6fDo28gQ29uZGljaW9uYWwgY29tIGJhcnJhcyBkZSBkYWRvcyIsICJJbnNlcmlyIHVtYSBjb2x1bmEgY29tIGEgZsOzcm11bGEgPUIyL0IkMSBmb3JhIGRhIHRhYmVsYSIsICJNb3ZlciBvIGNhbXBvIFJlZ2nDo28gcGFyYSBhIMOhcmVhIEZpbHRyb3MiXSwgImEiOiAwfSwgeyJpZCI6ICJQMjQiLCAiYiI6IDMsICJ0ZW1hIjogIlByb3Rlw6fDo28gZGUgcGxhbmlsaGEiLCAidCI6ICJtYyIsICJxIjogIkEgcGxhbmlsaGEgdGVtIGbDs3JtdWxhcyBlIHVtYSBjb2x1bmEgZGUgZW50cmFkYSAoPGI+UXRkLCBEMjpENTA8XC9iPikuIFF1YWwgc2VxdcOqbmNpYSBwZXJtaXRlIHF1ZSBvIHVzdcOhcmlvIGVkaXRlIDxiPnNvbWVudGUgYSBRdGQ8XC9iPiwgbWFudGVuZG8gYXMgZsOzcm11bGFzIHByb3RlZ2lkYXM/IiwgImUiOiAiVG9kYXMgYXMgY8OpbHVsYXMgbmFzY2VtIGJsb3F1ZWFkYXMsIG1hcyBvIGJsb3F1ZWlvIHPDsyB2YWxlIGFww7NzIHByb3RlZ2VyLiBBIG9yZGVtIGNvcnJldGEgw6kgZGVzYmxvcXVlYXIgYXMgY8OpbHVsYXMgZGUgZW50cmFkYSA8dT5wcmltZWlybzxcL3U+IGUgcHJvdGVnZXIgZGVwb2lzLiBQcm90ZWdlciBhbnRlcyBpbXBlZGUgYSBhbHRlcmHDp8OjbyBkbyBibG9xdWVpbzsgZGVzYmxvcXVlYXIgdHVkbyBkZWl4YXJpYSBhcyBmw7NybXVsYXMgbGl2cmVzLiIsICJjb2RlIjogZmFsc2UsICJvcHRzIjogWyJTZWxlY2lvbmFyIEQyOkQ1MCDihpIgZGVzbWFyY2FyIOKAnEJsb3F1ZWFkYeKAnSBlbSBGb3JtYXRhciBDw6lsdWxhcyDigLogUHJvdGXDp8OjbyDihpIgUmV2aXPDo28g4oC6IFByb3RlZ2VyIFBsYW5pbGhhIiwgIlJldmlzw6NvIOKAuiBQcm90ZWdlciBQbGFuaWxoYSDihpIgc2VsZWNpb25hciBEMjpENTAg4oaSIGRlc21hcmNhciDigJxCbG9xdWVhZGHigJ0iLCAiU2VsZWNpb25hciBhIHBsYW5pbGhhIGludGVpcmEg4oaSIGRlc21hcmNhciDigJxCbG9xdWVhZGHigJ0g4oaSIFByb3RlZ2VyIFBsYW5pbGhhIiwgIlByb3RlZ2VyIGEgRXN0cnV0dXJhIGRhIFBhc3RhIGRlIFRyYWJhbGhvIOKGkiBvY3VsdGFyIGEgY29sdW5hIEQiXSwgImEiOiAwfV0=",
-                        ),
-                        (c) => c.charCodeAt(0),
-                    ),
-                ),
-            );
-            const $ = (s, r = document) => r.querySelector(s);
-            const h = (tag, cls, html) => {
-                const e = document.createElement(tag);
-                if (cls) e.className = cls;
-                if (html != null) e.innerHTML = html;
-                return e;
-            };
-            const esc = (s) =>
-                String(s)
-                    .replace(/&/g, "&amp;")
-                    .replace(/</g, "&lt;")
-                    .replace(/>/g, "&gt;");
-            const LET = "ABCDEFGH";
-            const BLOCOS = {
-                1: "Bloco 1 · Básico",
-                2: "Bloco 2 · Intermediário",
-                3: "Bloco 3 · Avançado",
-            };
-            function rnd(n) {
-                if (window.crypto && crypto.getRandomValues) {
-                    const a = new Uint32Array(1);
-                    crypto.getRandomValues(a);
-                    return (a[0] / 4294967296) * n;
-                }
-                return Math.random() * n;
-            }
-            function shuffle(a) {
-                a = a.slice();
-                for (let i = a.length - 1; i > 0; i--) {
-                    const j = Math.floor(rnd(i + 1));
-                    [a[i], a[j]] = [a[j], a[i]];
-                }
-                return a;
-            }
-            function conceito(p) {
-                return p < 40 ? "D" : p < 70 ? "C" : p < 90 ? "B" : "A";
-            }
-            const NOMEC = {
-                D: "Não Desenvolvido",
-                C: "Em Desenvolvimento",
-                B: "Desenvolvido",
-                A: "Plenamente Desenvolvido",
-            };
+.cb{display:inline-block;min-width:44px;text-align:center;border-radius:8px;padding:2px 10px;font-weight:800;color:#fff}
+.c-D{--cc:#C62828}.c-C{--cc:#E58A00}.c-B{--cc:#1E6FC0}.c-A{--cc:#2E7D32}
+.cb.c-D,.badge.c-D{background:#C62828}.cb.c-C,.badge.c-C{background:#E58A00}.cb.c-B,.badge.c-B{background:#1E6FC0}.cb.c-A,.badge.c-A{background:#2E7D32}
+.res-card{border-top:6px solid var(--cc,#004A8D)}
+.rtop{display:flex;justify-content:space-between;gap:16px;align-items:center;flex-wrap:wrap}
+.badge{border-radius:16px;color:#fff;padding:10px 22px;text-align:center;min-width:130px}.badge span{display:block;font-size:2.4rem;font-weight:800;line-height:1}.badge small{font-size:.78rem}
+.score{font-size:1.25rem;margin-top:8px}.mut{color:var(--mut);font-size:.9rem}
+h3.bloco{margin:26px 2px 10px;color:var(--azul2);font-size:1.15rem;border-bottom:3px solid var(--lar);padding-bottom:4px}h3.bloco small{font-weight:400;color:var(--mut);font-size:.82rem}
+.form{display:grid;grid-template-columns:2fr 1fr 1fr;gap:12px}
+@media(max-width:700px){.form{grid-template-columns:1fr}}
+.form label{display:block;font-size:.82rem;font-weight:700;color:var(--azul2);margin-bottom:3px}
+.form input[type=text],.form .ro,select{width:100%;font:inherit;border:1.5px solid #B9C6D8;border-radius:9px;padding:8px 10px;background:#fff;color:var(--tx)}
+.form input:focus,select:focus{outline:3px solid #FFD9A3;border-color:var(--lar)}
+.form .ro{background:#F3F6FB}
+.err{color:var(--er);font-size:.86rem;margin:6px 0 0;font-weight:600}
+.timer{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.tdisp{font-family:ui-monospace,Consolas,monospace;font-size:1.4rem;font-weight:700;color:#8695A8;background:#F3F6FB;border:1.5px solid var(--bd);border-radius:10px;padding:2px 14px;min-width:96px;text-align:center}
+.tdisp.on{color:var(--azul2);background:var(--azul3);border-color:var(--azul)}.tdisp.warn{color:#fff;background:var(--er);border-color:var(--er)}
+.timer select{width:auto}
+table.esc{border-collapse:collapse;width:100%;font-size:.93rem}table.esc td{padding:7px 10px;border-bottom:1px solid var(--bd)}
+dialog{border:0;border-radius:14px;padding:22px 24px;max-width:420px;box-shadow:0 10px 40px rgba(0,30,70,.35)}dialog::backdrop{background:rgba(0,30,70,.45)}
+dialog .row{display:flex;gap:10px;justify-content:flex-end;margin-top:16px}
+.task{border-left:6px solid var(--lar)}.task h3{display:flex;gap:10px;align-items:center;flex-wrap:wrap}.task .pts{background:var(--lar);color:#2A1700;border-radius:99px;padding:1px 12px;font-size:.85rem}
+.task ol{padding-left:1.3rem;margin:.4rem 0 .8rem}.task li{margin:.3rem 0}
+.aviso{font-size:.8rem;color:#74849A;text-align:center;margin:26px 0 0;padding-top:12px;border-top:1px dashed var(--bd)}
+.nav2{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
+.nav2 a{color:#fff;text-decoration:none;border:1px solid rgba(255,255,255,.4);border-radius:999px;padding:3px 14px;font-size:.88rem}.nav2 a:hover{background:rgba(255,255,255,.15)}
+</style>
+</head>
+<body>
+<header class="hero"><div class="in"><div class="logo" aria-hidden="true">X</div><div class="grow">
+<h1>Prova Final · Excel Profissional</h1>
+<p>Turma 7032 · Curso de 24 h · Senac Lindóia, Porto Alegre · Prof. Jeferson Tigik</p>
+<div class="chips"><span class="chip">20 questões objetivas</span><span class="chip">Duração: 2 horas</span><span class="chip">3 blocos de dificuldade crescente</span><span class="chip">Parte prática: 1 tarefa (100 pts)</span></div>
+<div class="nav2"><a href="#objetiva">Parte objetiva</a><a href="#pratica">Parte prática</a></div></div></div></header>
+<div class="topbar"><div class="in"><div class="stat" id="st"></div><div class="pbar" role="progressbar" aria-label="Questões respondidas"><i id="bar"></i></div><button class="btn lar small" id="fin1" type="button">Finalizar prova</button></div></div>
+<div class="wrap" style="max-width:900px">
+<div class="card"><h3>Identificação</h3><div class="form">
+<div><label for="nome">Nome do aluno</label><input type="text" id="nome" autocomplete="name" placeholder="Digite seu nome completo"></div>
+<div><label for="turma">Turma</label><input type="text" id="turma" value="7032" autocomplete="off"></div>
+<div><label>Data</label><div class="ro" id="data"></div></div></div>
+<p class="err" id="nomeErr" hidden>Informe o seu nome para finalizar a prova.</p></div>
+<div class="card"><h3>Instruções e escala de conceitos</h3>
+<ul style="margin:0 0 10px;padding-left:1.2rem"><li>A parte objetiva tem <b>20 questões</b>, valendo o mesmo peso cada uma, com <b>uma única alternativa correta</b>. Você pode mudar sua resposta até clicar em <b>Finalizar prova</b>.</li>
+<li>As questões seguem <b>dificuldade crescente</b> (Bloco 1 → 3). A ordem das questões (dentro de cada bloco) e das alternativas é <b>sorteada a cada carregamento</b> da página.</li>
+<li>Ao finalizar, a página mostra a sua pontuação, o conceito e o <b>gabarito comentado</b>. Use “Imprimir / salvar em PDF” para guardar o resultado.</li>
+<li>Fórmulas no Excel em português, com <code>;</code> como separador de argumentos.</li></ul>
+<div class="tw"><table class="esc"><tr><td colspan="4"><b>Conceito = porcentagem de acertos da parte objetiva</b> (escala do Senac Lindóia)</td></tr><tbody id="faixas"></tbody></table></div></div>
+<div class="card"><h3>⏱ Cronômetro (opcional)</h3><div class="timer"><label for="tmin" style="font-size:.9rem">Duração:</label><select id="tmin"><option value="30">30 min</option><option value="45">45 min</option><option value="60">60 min</option><option value="90">90 min</option><option value="120" selected>120 min</option><option value="180">180 min</option></select><div class="tdisp" id="tdisp" aria-live="off">120:00</div><button class="btn small" id="tbtn" type="button">▶ Iniciar cronômetro</button></div>
+<p class="note">Se o tempo acabar, a prova é finalizada automaticamente com as respostas marcadas até então.</p></div>
+<div id="resultado" hidden></div>
+<h2 id="objetiva" style="margin:26px 0 0;color:var(--azul2)">Parte objetiva</h2>
+<div id="questoes"></div>
+<div class="card" style="text-align:center"><p style="margin:0 0 10px">Terminou? Confira suas respostas e finalize.</p><button class="btn lar" id="fin2" type="button">Finalizar prova</button></div>
+<h2 id="pratica" style="margin:34px 0 4px;color:var(--azul2)">Parte prática</h2>
+<div class="card"><p style="margin:0 0 8px">Resolva a tarefa prática no Excel, usando a planilha de apoio da prova (<b>uma única tarefa</b>, que reúne os mesmos conteúdos da parte objetiva). Ela contém os dados da <b>Pampa Tech Distribuidora</b> (pedidos de janeiro a junho de 2026 na aba Tarefa e cadastro de vendedores na aba Vendedores). As colunas com cabeçalho laranja são para você preencher.</p>
+<a class="btn lar" href="prova_pratica.xlsx" download>⬇ Baixar planilha da prova (prova_pratica.xlsx)</a>
+<p class="note">Salve como <b>Prova7032_SeuNome.xlsx</b> e entregue ao professor conforme combinado. A parte prática vale <b>100 pontos</b> (tarefa única, dividida em 14 itens de correção) e é corrigida pelo professor com os critérios abaixo; a pontuação pode ser convertida em conceito pela mesma escala (D abaixo de 40 · C 40–69 · B 70–89 · A 90 ou mais).</p></div>
+<div class="card task"><h3>Tarefa única — Fechamento de vendas da Pampa Tech Distribuidora <span class="pts">100 pontos</span></h3>
+<p class="note" style="margin:0">Aba(s): <b>Tarefa (preencher) e Vendedores (consulta)</b></p><ol><li><b>Total (J):</b> quantidade × preço unitário × (1 − desconto), nas 40 linhas.</li><li><b>Vendedor (K):</b> com <b>PROCV</b> (busca exata), traga o nome do vendedor da aba <b>Vendedores</b> pelo código da coluna C; como o cadastro está bagunçado, use <b>ARRUMAR</b> e <b>PRI.MAIÚSCULA</b> para deixar “Roberta Lima”, e não “  ROBERTA   lima ”.</li><li><b>Comissão (L):</b> Total × taxa de comissão da célula <b>S1</b>, de modo que a fórmula possa ser copiada para baixo (referência absoluta).</li><li><b>Faixa (M):</b> pelo Total — <b>“Alta”</b> (10.000 ou mais), <b>“Média”</b> (3.000 ou mais) ou <b>“Baixa”</b> (abaixo de 3.000), com <b>SE</b> aninhado.</li><li><b>Vencimento (N):</b> data do pedido + <b>30 dias</b>.</li><li><b>Anos de casa do vendedor (O):</b> anos <b>completos</b> entre a admissão do vendedor (3ª coluna da aba Vendedores, via <b>PROCV</b>) e a data de referência em <b>S2</b>, com <b>DATADIF</b>.</li><li><b>Bônus (P):</b> “Sim” se a faixa for <b>“Alta”</b> <u>ou</u> se o vendedor tiver <b>5 anos ou mais de casa</b> <u>e</u> o Total for ≥ 3.000 (use <b>SE</b>, <b>OU</b> e <b>E</b>); caso contrário, “Não”.</li><li><b>Resumo por região (S5:T8):</b> coluna S = total vendido (<b>SOMASE</b>); coluna T = quantidade de pedidos da região com Total <b>maior ou igual a R$ 5.000</b> (<b>CONT.SES</b>).</li><li><b>Estatísticas (S11:S14)</b>, sobre a coluna Total: total geral (<b>SOMA</b>), ticket médio (<b>MÉDIA</b>), maior pedido (<b>MÁXIMO</b>) e menor pedido (<b>MÍNIMO</b>).</li><li><b>Simulação de comissão (S18:V21):</b> total vendido de cada região (S5:S8) × cada taxa da linha 17, com <b>uma única fórmula</b> em S18 copiada para todo o quadro (referências <b>mistas</b>: <code>$</code> na coluna dos totais e na linha das taxas).</li><li><b>Formatos de número:</b> <b>Moeda (R$)</b> em J, L, S5:S8, S11:S14 e S18:V21; <b>Porcentagem</b> em I (Desconto), S1 e S17:V17; <b>Data (dd/mm/aaaa)</b> em B, N e S2.</li><li><b>Dica de atalhos</b> (não pontuada): Ctrl+D preenche para baixo, Ctrl+Shift+$ aplica Moeda, Ctrl+Shift+% aplica Porcentagem e F4 alterna as referências ($).</li></ol>
+<div class="tw"><table class="res"><tr><th>Critério de correção</th><th>Pontos</th><th>O que será observado</th></tr><tr><td style="font-family:inherit;color:inherit"><b>Total (J)</b></td><td>6</td><td style="font-family:inherit;color:inherit">Fórmula com referências <b>relativas</b> correta nas 40 linhas, sem valores digitados.</td></tr><tr><td style="font-family:inherit;color:inherit"><b>Vendedor (K)</b></td><td>10</td><td style="font-family:inherit;color:inherit">PROCV com busca exata, tabela travada ($A$2:$E$7) e coluna 2; ARRUMAR + PRI.MAIÚSCULA aplicados (nome idêntico ao padrão, sem espaços extras).</td></tr><tr><td style="font-family:inherit;color:inherit"><b>Comissão (L)</b></td><td>6</td><td style="font-family:inherit;color:inherit">Total × <b>$S$1</b> (referência <b>absoluta</b>); a fórmula funciona ao ser copiada para baixo.</td></tr><tr><td style="font-family:inherit;color:inherit"><b>Faixa (M)</b></td><td>8</td><td style="font-family:inherit;color:inherit">SE aninhado com os limites corretos e na ordem correta; resultado certo nas 40 linhas.</td></tr><tr><td style="font-family:inherit;color:inherit"><b>Vencimento (N)</b></td><td>6</td><td style="font-family:inherit;color:inherit">Data do pedido + 30 (soma de dias); sem datas digitadas.</td></tr><tr><td style="font-family:inherit;color:inherit"><b>Anos de casa (O)</b></td><td>8</td><td style="font-family:inherit;color:inherit">DATADIF com unidade “Y”, admissão obtida por PROCV (coluna 3) e data de referência travada ($S$2).</td></tr><tr><td style="font-family:inherit;color:inherit"><b>Bônus (P)</b></td><td>10</td><td style="font-family:inherit;color:inherit">SE com OU e E combinados na regra correta; resultado certo nas 40 linhas.</td></tr><tr><td style="font-family:inherit;color:inherit"><b>Total vendido por região (S5:S8)</b></td><td>6</td><td style="font-family:inherit;color:inherit">SOMASE com intervalos travados e critério vindo da célula da região.</td></tr><tr><td style="font-family:inherit;color:inherit"><b>Pedidos ≥ R$ 5.000 por região (T5:T8)</b></td><td>6</td><td style="font-family:inherit;color:inherit">CONT.SES com critério de região e critério numérico “>=5000”.</td></tr><tr><td style="font-family:inherit;color:inherit"><b>SOMA, MÉDIA, MÁXIMO e MÍNIMO (S11:S14)</b></td><td>12</td><td style="font-family:inherit;color:inherit">3 pontos por função, cada uma com o intervalo correto (J2:J41).</td></tr><tr><td style="font-family:inherit;color:inherit"><b>Simulação com referências mistas (S18:V21)</b></td><td>8</td><td style="font-family:inherit;color:inherit">Uma única fórmula (<code>=$S5*S$17</code> ou equivalente) copiada para os 16 resultados; sem fórmulas digitadas uma a uma.</td></tr><tr><td style="font-family:inherit;color:inherit"><b>Formato Moeda</b></td><td>5</td><td style="font-family:inherit;color:inherit">R$ com 2 casas nas colunas/células indicadas (o valor armazenado não muda).</td></tr><tr><td style="font-family:inherit;color:inherit"><b>Formato Porcentagem</b></td><td>4</td><td style="font-family:inherit;color:inherit">Desconto, taxa e taxas da simulação exibidos como %.</td></tr><tr><td style="font-family:inherit;color:inherit"><b>Formato Data</b></td><td>5</td><td style="font-family:inherit;color:inherit">dd/mm/aaaa em Data (B), Vencimento (N) e Data de referência (S2).</td></tr></table></div></div>
+<p class="aviso">A correção da parte objetiva é feita no seu navegador: as respostas não são enviadas nem armazenadas. Para fins de avaliação, imprima ou salve o resultado em PDF e entregue ao professor.</p>
+</div>
+<dialog id="dlg"><b>Existem questões sem resposta.</b><p style="margin:.5rem 0 0">Faltam <b id="faltam"></b> questões. Deseja finalizar assim mesmo? Elas serão contadas como erradas.</p><div class="row"><button class="btn ghost small" id="dlgNo" type="button">Voltar à prova</button><button class="btn lar small" id="dlgYes" type="button">Finalizar</button></div></dialog>
+<script>
 
-            // ordem: blocos fixos (dificuldade crescente); dentro de cada bloco, questões e alternativas embaralhadas
-            const ORDEM = [1, 2, 3].flatMap((b) =>
-                shuffle(QS.filter((q) => q.b === b)),
-            );
-            ORDEM.forEach((q) => {
-                q.ord = q.fixo
-                    ? q.opts.map((_, i) => i)
-                    : shuffle(q.opts.map((_, i) => i));
-            });
-            const ANS = {}; // id -> índice original escolhido
-            let FINAL = false,
-                TIMER = null,
-                LEFT = 0,
-                USED0 = null;
+const QS = JSON.parse(new TextDecoder().decode(Uint8Array.from(atob("W3siaWQiOiAiUDAxIiwgImIiOiAxLCAidGVtYSI6ICJTT01BIiwgInQiOiAiZngiLCAicSI6ICJBIGNvbHVuYSBBIHRlbSBuw7ptZXJvcywgdW1hIGPDqWx1bGEgdmF6aWEgZSB1bSB0ZXh0by4gUXVhbCBmw7NybXVsYSByZXRvcm5hIDxiPjUwMDxcL2I+IChhIHNvbWEgZG9zIG7Dum1lcm9zKT8iLCAiZSI6ICJTT01BIGlnbm9yYSBhIGPDqWx1bGEgdmF6aWEgZSBvIHRleHRvIOKAnG4vZOKAnTogMTIwKzgwKzUwKzI1MCA9IDUwMC4gQSAywqogc29tYSBzw7MgYXMgMyBwcmltZWlyYXMgY8OpbHVsYXMgKDIwMCk7IGEgM8KqIDxpPmNvbnRhPFwvaT4gYXMgY8OpbHVsYXMgcHJlZW5jaGlkYXMgKDUpOyBhIDTCqiBkaXZpZGUgYSBzb21hIHBlbGEgcXVhbnRpZGFkZSBkZSBuw7ptZXJvcyAoMTI1LCBhIG3DqWRpYSkuIiwgImNvZGUiOiB0cnVlLCAidGJsIjogIjxkaXYgY2xhc3M9XCJ0d1wiPjx0YWJsZSBjbGFzcz1cInhsXCI+PHRoZWFkPjx0cj48dGg+PFwvdGg+PHRoPkE8XC90aD48XC90cj48XC90aGVhZD48dGJvZHk+PHRyPjx0aD4xPFwvdGg+PHRkIGNsYXNzPVwibnVtXCI+MTIwPFwvdGQ+PFwvdHI+PHRyPjx0aD4yPFwvdGg+PHRkIGNsYXNzPVwibnVtXCI+ODA8XC90ZD48XC90cj48dHI+PHRoPjM8XC90aD48dGQgY2xhc3M9XCJlXCI+PFwvdGQ+PFwvdHI+PHRyPjx0aD40PFwvdGg+PHRkPm4vZDxcL3RkPjxcL3RyPjx0cj48dGg+NTxcL3RoPjx0ZCBjbGFzcz1cIm51bVwiPjUwPFwvdGQ+PFwvdHI+PHRyPjx0aD42PFwvdGg+PHRkIGNsYXNzPVwibnVtXCI+MjUwPFwvdGQ+PFwvdHI+PFwvdGJvZHk+PFwvdGFibGU+PFwvZGl2PiIsICJvcHRzIjogWyI9U09NQShBMTpBNikiLCAiPVNPTUEoQTE6QTMpIiwgIj1DT05ULlZBTE9SRVMoQTE6QTYpIiwgIj1TT01BKEExOkE2KS9DT05ULk7Dmk0oQTE6QTYpIl0sICJhIjogMH0sIHsiaWQiOiAiUDAyIiwgImIiOiAxLCAidGVtYSI6ICJNw4lESUEiLCAidCI6ICJmeCIsICJxIjogIkNhcmxhIGZhbHRvdSDDoCBwcm92YSAoY8OpbHVsYSB2YXppYSwgc2VtIG5vdGEpLiBRdWFsIGbDs3JtdWxhIHJldG9ybmEgYSA8Yj5tw6lkaWEgZGEgdHVybWE8XC9iPiAoOCksIGNvbnNpZGVyYW5kbyBzw7MgYXMgbm90YXMgbGFuw6dhZGFzPyIsICJlIjogIk3DiURJQSBpZ25vcmEgYSBjw6lsdWxhIHZhemlhOiAoOCs2KzEwKS8zID0gOC4gRGl2aWRpciBwb3IgNCBjb250YSBhIGZhbHRhIGNvbW8gemVybyAoNik7IDxjb2RlPk3DiURJQShCMjpCNTswKTxcL2NvZGU+IGluY2x1aSB1bSB6ZXJvIGV4dHJhICg2KTsgZSA8Y29kZT4oQjIrQjUpLzI8XC9jb2RlPiB1c2Egc8OzIGR1YXMgbm90YXMgKDkpLiIsICJjb2RlIjogdHJ1ZSwgInRibCI6ICI8ZGl2IGNsYXNzPVwidHdcIj48dGFibGUgY2xhc3M9XCJ4bFwiPjx0aGVhZD48dHI+PHRoPjxcL3RoPjx0aD5BPFwvdGg+PHRoPkI8XC90aD48XC90cj48XC90aGVhZD48dGJvZHk+PHRyIGNsYXNzPVwiaFwiPjx0aD4xPFwvdGg+PHRkPkFsdW5vPFwvdGQ+PHRkPk5vdGE8XC90ZD48XC90cj48dHI+PHRoPjI8XC90aD48dGQ+QW5hPFwvdGQ+PHRkIGNsYXNzPVwibnVtXCI+ODxcL3RkPjxcL3RyPjx0cj48dGg+MzxcL3RoPjx0ZD5CcnVubzxcL3RkPjx0ZCBjbGFzcz1cIm51bVwiPjY8XC90ZD48XC90cj48dHI+PHRoPjQ8XC90aD48dGQ+Q2FybGE8XC90ZD48dGQgY2xhc3M9XCJlXCI+PFwvdGQ+PFwvdHI+PHRyPjx0aD41PFwvdGg+PHRkPkRhdmk8XC90ZD48dGQgY2xhc3M9XCJudW1cIj4xMDxcL3RkPjxcL3RyPjxcL3Rib2R5PjxcL3RhYmxlPjxcL2Rpdj4iLCAib3B0cyI6IFsiPU3DiURJQShCMjpCNSkiLCAiPVNPTUEoQjI6QjUpLzQiLCAiPU3DiURJQShCMjpCNTswKSIsICI9KEIyK0I1KS8yIl0sICJhIjogMH0sIHsiaWQiOiAiUDAzIiwgImIiOiAxLCAidGVtYSI6ICJNw4FYSU1PIiwgInQiOiAiZngiLCAicSI6ICJRdWFsIGbDs3JtdWxhIHJldG9ybmEgbyA8Yj5tYWlvciBwcmXDp288XC9iPiBkYSBsaXN0YSAoODk5KT8iLCAiZSI6ICJNw4FYSU1PKEIyOkI1KSBleGFtaW5hIG9zIHF1YXRybyBwcmXDp29zLiBBIDLCqiBvbGhhIHPDsyBNb3VzZSBlIFRlY2xhZG8gKDg5LDkpOyBhIDPCqiBkZXZvbHZlIG8gbWVub3IgKDQ1KTsgYSA0wqosIGEgbcOpZGlhICgzMDgsMjI1KS4iLCAiY29kZSI6IHRydWUsICJ0YmwiOiAiPGRpdiBjbGFzcz1cInR3XCI+PHRhYmxlIGNsYXNzPVwieGxcIj48dGhlYWQ+PHRyPjx0aD48XC90aD48dGg+QTxcL3RoPjx0aD5CPFwvdGg+PFwvdHI+PFwvdGhlYWQ+PHRib2R5Pjx0ciBjbGFzcz1cImhcIj48dGg+MTxcL3RoPjx0ZD5Qcm9kdXRvPFwvdGQ+PHRkPlByZcOnbzxcL3RkPjxcL3RyPjx0cj48dGg+MjxcL3RoPjx0ZD5Nb3VzZTxcL3RkPjx0ZCBjbGFzcz1cIm51bVwiPjQ1PFwvdGQ+PFwvdHI+PHRyPjx0aD4zPFwvdGg+PHRkPlRlY2xhZG88XC90ZD48dGQgY2xhc3M9XCJudW1cIj44OSw5PFwvdGQ+PFwvdHI+PHRyPjx0aD40PFwvdGg+PHRkPk1vbml0b3I8XC90ZD48dGQgY2xhc3M9XCJudW1cIj44OTk8XC90ZD48XC90cj48dHI+PHRoPjU8XC90aD48dGQ+V2ViY2FtPFwvdGQ+PHRkIGNsYXNzPVwibnVtXCI+MTk5PFwvdGQ+PFwvdHI+PFwvdGJvZHk+PFwvdGFibGU+PFwvZGl2PiIsICJvcHRzIjogWyI9TcOBWElNTyhCMjpCNSkiLCAiPU3DgVhJTU8oQjI6QjMpIiwgIj1Nw41OSU1PKEIyOkI1KSIsICI9TcOJRElBKEIyOkI1KSJdLCAiYSI6IDB9LCB7ImlkIjogIlAwNCIsICJiIjogMSwgInRlbWEiOiAiTcONTklNTyIsICJ0IjogImZ4IiwgInEiOiAiQSBjb2x1bmEgdGVtIG5vdGFzLCB1bWEgY8OpbHVsYSB2YXppYSBlIG8gdGV4dG8g4oCcRmFsdGHigJ0uIFF1YWwgZsOzcm11bGEgcmV0b3JuYSBhIDxiPm1lbm9yIG5vdGE8XC9iPiAoNCw1KT8iLCAiZSI6ICJNw41OSU1PIGlnbm9yYSB2YXppb3MgZSB0ZXh0b3MgZW0gaW50ZXJ2YWxvcy4gQWNyZXNjZW50YXIgbyBhcmd1bWVudG8gMCAoMsKqIG9ww6fDo28pIGZhcmlhIG8gbcOtbmltbyBzZXIgMDsgU09NQSAoMjEpIGUgTcOBWElNTyAoOSkgc8OjbyBvdXRyYXMgZXN0YXTDrXN0aWNhcy4iLCAiY29kZSI6IHRydWUsICJ0YmwiOiAiPGRpdiBjbGFzcz1cInR3XCI+PHRhYmxlIGNsYXNzPVwieGxcIj48dGhlYWQ+PHRyPjx0aD48XC90aD48dGg+QTxcL3RoPjxcL3RyPjxcL3RoZWFkPjx0Ym9keT48dHI+PHRoPjE8XC90aD48dGQgY2xhc3M9XCJudW1cIj43LDU8XC90ZD48XC90cj48dHI+PHRoPjI8XC90aD48dGQgY2xhc3M9XCJlXCI+PFwvdGQ+PFwvdHI+PHRyPjx0aD4zPFwvdGg+PHRkPkZhbHRhPFwvdGQ+PFwvdHI+PHRyPjx0aD40PFwvdGg+PHRkIGNsYXNzPVwibnVtXCI+NCw1PFwvdGQ+PFwvdHI+PHRyPjx0aD41PFwvdGg+PHRkIGNsYXNzPVwibnVtXCI+OTxcL3RkPjxcL3RyPjxcL3Rib2R5PjxcL3RhYmxlPjxcL2Rpdj4iLCAib3B0cyI6IFsiPU3DjU5JTU8oQTE6QTUpIiwgIj1Nw41OSU1PKEExOkE1OzApIiwgIj1TT01BKEExOkE1KSIsICI9TcOBWElNTyhBMTpBNSkiXSwgImEiOiAwfSwgeyJpZCI6ICJQMDUiLCAiYiI6IDEsICJ0ZW1hIjogIlJlZmVyw6puY2lhIHJlbGF0aXZhIiwgInQiOiAidGYiLCAicSI6ICJBIGbDs3JtdWxhIDxjb2RlPj1BMipCMjxcL2NvZGU+IGVzdMOhIGVtIDxiPkMyPFwvYj4uIEFvIGNvcGnDoS1sYSBwYXJhIDxiPkM1PFwvYj4sIGVsYSB2aXJhIDxjb2RlPj1BNSpCNTxcL2NvZGU+LiIsICJlIjogIlZlcmRhZGVpcm8uIFNlbSBvIDxjb2RlPiQ8XC9jb2RlPiwgYXMgcmVmZXLDqm5jaWFzIHPDo28gPGI+cmVsYXRpdmFzPFwvYj46IGFvIGRlc2NlciAzIGxpbmhhcywgQTIgdmlyYSBBNSBlIEIyIHZpcmEgQjUuIiwgImNvZGUiOiBmYWxzZSwgIm9wdHMiOiBbIlZlcmRhZGVpcm8iLCAiRmFsc28iXSwgImEiOiAwLCAiZml4byI6IHRydWV9LCB7ImlkIjogIlAwNiIsICJiIjogMSwgInRlbWEiOiAiRm9ybWF0byBQb3JjZW50YWdlbSIsICJ0IjogIm1jIiwgInEiOiAiQSBjw6lsdWxhIEEyIGNvbnTDqW0gPGI+MCwxNTxcL2I+LiBDb21vIGV4aWJpciA8Yj4xNSU8XC9iPiA8dT5zZW0gYWx0ZXJhciBvIHZhbG9yPFwvdT4gYXJtYXplbmFkbz8iLCAiZSI6ICJPIGZvcm1hdG8gUG9yY2VudGFnZW0gbXVsdGlwbGljYSBwb3IgMTAwIGFwZW5hcyBuYSBleGliacOnw6NvOiBvIHZhbG9yIGNvbnRpbnVhIDAsMTUgZSBwb2RlIHNlciB1c2FkbyBub3MgY8OhbGN1bG9zLiBGb3JtYXRhciBjb21vIFRleHRvIG91IHVzYXIgPTAsMTUqMTAwIG11ZGFyaWEgbyBjb250ZcO6ZG8uIiwgImNvZGUiOiBmYWxzZSwgIm9wdHMiOiBbIkFwbGljYXIgbyBmb3JtYXRvIGRlIG7Dum1lcm8gUG9yY2VudGFnZW0gKEN0cmwrU2hpZnQrJSkiLCAiRGlnaXRhciAxNSBubyBsdWdhciBlIGRlcG9pcyBvIHPDrW1ib2xvICUiLCAiRm9ybWF0YXIgYSBjw6lsdWxhIGNvbW8gVGV4dG8iLCAiU3Vic3RpdHVpciBvIHZhbG9yIHBvciA9MCwxNSoxMDAiXSwgImEiOiAwfSwgeyJpZCI6ICJQMDciLCAiYiI6IDEsICJ0ZW1hIjogIkF0YWxob3MiLCAidCI6ICJtYyIsICJxIjogIlF1YWwgYXRhbGhvIHByZWVuY2hlIGEgY8OpbHVsYSBzZWxlY2lvbmFkYSBjb20gbyBjb250ZcO6ZG8gKG91IGEgZsOzcm11bGEpIGRhIGPDqWx1bGEgPGI+aW1lZGlhdGFtZW50ZSBhY2ltYTxcL2I+PyIsICJlIjogIjxiPkN0cmwrRDxcL2I+IHByZWVuY2hlIHBhcmEgYmFpeG8gKGNvcGlhIGEgY8OpbHVsYSBkZSBjaW1hLCBhanVzdGFuZG8gYXMgcmVmZXLDqm5jaWFzIHJlbGF0aXZhcykuIEN0cmwrUiBwcmVlbmNoZSBwYXJhIGEgZGlyZWl0YTsgQ3RybCs7IGluc2VyZSBhIGRhdGEgZGUgaG9qZTsgRjIgZWRpdGEgYSBjw6lsdWxhLiIsICJjb2RlIjogZmFsc2UsICJvcHRzIjogWyJDdHJsICsgRCIsICJDdHJsICsgUiIsICJDdHJsICsgOyIsICJGMiJdLCAiYSI6IDB9LCB7ImlkIjogIlAwOCIsICJiIjogMiwgInRlbWEiOiAiUmVmZXLDqm5jaWEgYWJzb2x1dGEiLCAidCI6ICJmaWxsIiwgInEiOiAiTyBwcmXDp28gZXN0w6EgbmEgY29sdW5hIEIgZSBhIDxiPnRheGEgZml4YTxcL2I+IGVzdMOhIGVtIDxiPkYxPFwvYj4uIFBhcmEgcXVlIGEgZsOzcm11bGEgZGUgRDIgcG9zc2Egc2VyIDxiPmFycmFzdGFkYSBwYXJhIGJhaXhvPFwvYj4gZSBzZW1wcmUgdXNlIGEgdGF4YSBkZSBGMSwgY29tcGxldGU6IiwgImUiOiAiQSByZWZlcsOqbmNpYSBhYnNvbHV0YSA8Y29kZT4kRiQxPFwvY29kZT4gdHJhdmEgY29sdW5hIGUgbGluaGEuIENvbSA8Y29kZT5GMTxcL2NvZGU+IG91IDxjb2RlPiRGMTxcL2NvZGU+IGEgbGluaGEgYXZhbsOnYXJpYSAoRjIsIEYz4oCmKSwgYXBvbnRhbmRvIHBhcmEgY8OpbHVsYXMgdmF6aWFzOyA8Y29kZT4kRiQyPFwvY29kZT4gdHJhdmEgYSBjw6lsdWxhIGVycmFkYS4iLCAiY29kZSI6IGZhbHNlLCAib3B0cyI6IFsiJEYkMSIsICJGMSIsICIkRjEiLCAiJEYkMiJdLCAiYSI6IDAsICJwcmUiOiAiPUIyKiIsICJwb3N0IjogIiJ9LCB7ImlkIjogIlAwOSIsICJiIjogMiwgInRlbWEiOiAiUmVmZXLDqm5jaWEgbWlzdGEiLCAidCI6ICJtYyIsICJxIjogIk9zIHByZcOnb3MgZXN0w6NvIGVtIDxiPkEyOkE0PFwvYj4gKGNvbHVuYSBBKSBlIGFzIHRheGFzIGVtIDxiPkIxOkQxPFwvYj4gKGxpbmhhIDEpLiBRdWFsIGbDs3JtdWxhLCBkaWdpdGFkYSBlbSA8Yj5CMjxcL2I+IGUgY29waWFkYSBwYXJhIDxiPkIyOkQ0PFwvYj4sIG11bHRpcGxpY2EgY2FkYSBwcmXDp28gcG9yIGNhZGEgdGF4YT8iLCAiZSI6ICJSZWZlcsOqbmNpYXMgPGI+bWlzdGFzPFwvYj46IDxjb2RlPiRBMjxcL2NvZGU+IHRyYXZhIGEgY29sdW5hIGRvcyBwcmXDp29zIChhIGxpbmhhIHZhcmlhKSBlIDxjb2RlPkIkMTxcL2NvZGU+IHRyYXZhIGEgbGluaGEgZGFzIHRheGFzIChhIGNvbHVuYSB2YXJpYSkuIEFzIGRlbWFpcyBvcMOnw7VlcyBkZXNsb2NhbSBvdSB0cmF2YW0gbyBxdWUgbsOjbyBkZXZlcmlhbS4iLCAiY29kZSI6IHRydWUsICJvcHRzIjogWyI9JEEyKkIkMSIsICI9QTIqQjEiLCAiPSRBJDIqJEIkMSIsICI9QSQyKiRCMSJdLCAiYSI6IDB9LCB7ImlkIjogIlAxMCIsICJiIjogMiwgInRlbWEiOiAiU0UgY29tIEUiLCAidCI6ICJmeCIsICJxIjogIlJlZ3JhOiA8Yj5hcHJvdmFkbzxcL2I+ID0gbm90YSDiiaUgNyA8dT5lPFwvdT4gZmFsdGFzIOKJpCA1LiBDb20gPGI+bm90YSA4PFwvYj4gZSA8Yj45IGZhbHRhczxcL2I+LCBxdWFsIGbDs3JtdWxhIGFwbGljYSBhIHJlZ3JhIGNvcnJldGFtZW50ZSBlIHJldG9ybmEgPGI+XCJSZXByb3ZhZG9cIjxcL2I+PyIsICJlIjogIkUgZXhpZ2UgYXMgZHVhcyBjb25kacOnw7VlczogYSBub3RhIHBhc3NhLCBtYXMgYXMgOSBmYWx0YXMgbsOjbyAo4omkIDUgw6kgZmFsc28pIOKGkiDigJxSZXByb3ZhZG/igJ0uIENvbSBPVSBiYXN0YXJpYSB1bWEgY29uZGnDp8OjbyAo4oCcQXByb3ZhZG/igJ0pOyBhIDPCqiB1c2EgbyBzaW5hbCBlcnJhZG8gbmFzIGZhbHRhczsgYSA0wqogaW52ZXJ0ZSBvcyByZXN1bHRhZG9zLiIsICJjb2RlIjogdHJ1ZSwgInRibCI6ICI8ZGl2IGNsYXNzPVwidHdcIj48dGFibGUgY2xhc3M9XCJ4bFwiPjx0aGVhZD48dHI+PHRoPjxcL3RoPjx0aD5BPFwvdGg+PHRoPkI8XC90aD48XC90cj48XC90aGVhZD48dGJvZHk+PHRyIGNsYXNzPVwiaFwiPjx0aD4xPFwvdGg+PHRkPk5vdGE8XC90ZD48dGQ+RmFsdGFzPFwvdGQ+PFwvdHI+PHRyPjx0aD4yPFwvdGg+PHRkIGNsYXNzPVwibnVtXCI+ODxcL3RkPjx0ZCBjbGFzcz1cIm51bVwiPjk8XC90ZD48XC90cj48XC90Ym9keT48XC90YWJsZT48XC9kaXY+IiwgIm9wdHMiOiBbIj1TRShFKEEyPj03O0IyPD01KTtcIkFwcm92YWRvXCI7XCJSZXByb3ZhZG9cIikiLCAiPVNFKE9VKEEyPj03O0IyPD01KTtcIkFwcm92YWRvXCI7XCJSZXByb3ZhZG9cIikiLCAiPVNFKEUoQTI+PTc7QjI+PTUpO1wiQXByb3ZhZG9cIjtcIlJlcHJvdmFkb1wiKSIsICI9U0UoRShBMj49NztCMjw9NSk7XCJSZXByb3ZhZG9cIjtcIkFwcm92YWRvXCIpIl0sICJhIjogMH0sIHsiaWQiOiAiUDExIiwgImIiOiAyLCAidGVtYSI6ICJTRSBjb20gT1UiLCAidCI6ICJmeCIsICJxIjogIlJlZ3JhOiBvIGNsaWVudGUgZ2FuaGEgPGI+ZGVzY29udG88XC9iPiBzZSBmb3IgPGI+VklQPFwvYj4gPHU+b3U8XC91PiBjb21wcmFyIDxiPuKJpSAxLjAwMDxcL2I+LiBDb20gY2xpZW50ZSDigJxQYWRyw6Nv4oCdIGUgY29tcHJhIGRlIDEuMjAwLCBxdWFsIGbDs3JtdWxhIHJldG9ybmEgPGI+XCJEZXNjb250b1wiPFwvYj4/IiwgImUiOiAiT1Ugw6kgdmVyZGFkZWlybyBzZSA8aT5xdWFscXVlcjxcL2k+IGNvbmRpw6fDo28gZm9yIChhIGNvbXByYSBwYXNzYSBkZSAxLjAwMCkuIENvbSBFIHNlcmlhIHByZWNpc28gc2VyIFZJUCA8dT5lPFwvdT4gY29tcHJhciDiiaUgMS4wMDA7IGEgM8KqIGlnbm9yYSBvIHZhbG9yIGRhIGNvbXByYTsgbmEgNMKqIGZhbHRhbSBhc3BhcyBlbSDigJxEZXNjb250b+KAnSAoI05PTUU/KS4iLCAiY29kZSI6IHRydWUsICJ0YmwiOiAiPGRpdiBjbGFzcz1cInR3XCI+PHRhYmxlIGNsYXNzPVwieGxcIj48dGhlYWQ+PHRyPjx0aD48XC90aD48dGg+QTxcL3RoPjx0aD5CPFwvdGg+PFwvdHI+PFwvdGhlYWQ+PHRib2R5Pjx0ciBjbGFzcz1cImhcIj48dGg+MTxcL3RoPjx0ZD5DbGllbnRlPFwvdGQ+PHRkPkNvbXByYTxcL3RkPjxcL3RyPjx0cj48dGg+MjxcL3RoPjx0ZD5QYWRyw6NvPFwvdGQ+PHRkIGNsYXNzPVwibnVtXCI+MTIwMDxcL3RkPjxcL3RyPjxcL3Rib2R5PjxcL3RhYmxlPjxcL2Rpdj4iLCAib3B0cyI6IFsiPVNFKE9VKEEyPVwiVklQXCI7QjI+PTEwMDApO1wiRGVzY29udG9cIjtcIlNlbSBkZXNjb250b1wiKSIsICI9U0UoRShBMj1cIlZJUFwiO0IyPj0xMDAwKTtcIkRlc2NvbnRvXCI7XCJTZW0gZGVzY29udG9cIikiLCAiPVNFKEEyPVwiVklQXCI7XCJEZXNjb250b1wiO1wiU2VtIGRlc2NvbnRvXCIpIiwgIj1TRShPVShBMj1cIlZJUFwiO0IyPj0xMDAwKTtEZXNjb250bztcIlNlbSBkZXNjb250b1wiKSJdLCAiYSI6IDB9LCB7ImlkIjogIlAxMiIsICJiIjogMiwgInRlbWEiOiAiU09NQVNFIiwgInQiOiAiZngiLCAicSI6ICJRdWFsIGbDs3JtdWxhIHJldG9ybmEgbyA8Yj50b3RhbCB2ZW5kaWRvIHBvciBBbmE8XC9iPiAoNjAwKT8iLCAiZSI6ICJTT01BU0UoaW50ZXJ2YWxvX2RvX2NyaXTDqXJpbzsgY3JpdMOpcmlvOyBpbnRlcnZhbG9fYV9zb21hcikuIEEgMsKqIGludmVydGUgb3MgaW50ZXJ2YWxvcyAoMCk7IGEgM8KqIHPDsyBjb250YSBhcyB2ZW5kYXMgZGEgQW5hICgzKTsgYSA0wqosIHNlbSBvIGludGVydmFsbyBkZSBzb21hLCB0ZW50YSBzb21hciBvcyBwcsOzcHJpb3Mgbm9tZXMgKDApLiIsICJjb2RlIjogdHJ1ZSwgInRibCI6ICI8ZGl2IGNsYXNzPVwidHdcIj48dGFibGUgY2xhc3M9XCJ4bFwiPjx0aGVhZD48dHI+PHRoPjxcL3RoPjx0aD5BPFwvdGg+PHRoPkI8XC90aD48XC90cj48XC90aGVhZD48dGJvZHk+PHRyIGNsYXNzPVwiaFwiPjx0aD4xPFwvdGg+PHRkPlZlbmRlZG9yPFwvdGQ+PHRkPlZhbG9yPFwvdGQ+PFwvdHI+PHRyPjx0aD4yPFwvdGg+PHRkPkFuYTxcL3RkPjx0ZCBjbGFzcz1cIm51bVwiPjMwMDxcL3RkPjxcL3RyPjx0cj48dGg+MzxcL3RoPjx0ZD5CcnVubzxcL3RkPjx0ZCBjbGFzcz1cIm51bVwiPjE1MDxcL3RkPjxcL3RyPjx0cj48dGg+NDxcL3RoPjx0ZD5BbmE8XC90ZD48dGQgY2xhc3M9XCJudW1cIj4yMDA8XC90ZD48XC90cj48dHI+PHRoPjU8XC90aD48dGQ+Q2FybGE8XC90ZD48dGQgY2xhc3M9XCJudW1cIj40MDA8XC90ZD48XC90cj48dHI+PHRoPjY8XC90aD48dGQ+QW5hPFwvdGQ+PHRkIGNsYXNzPVwibnVtXCI+MTAwPFwvdGQ+PFwvdHI+PFwvdGJvZHk+PFwvdGFibGU+PFwvZGl2PiIsICJvcHRzIjogWyI9U09NQVNFKEEyOkE2O1wiQW5hXCI7QjI6QjYpIiwgIj1TT01BU0UoQjI6QjY7XCJBbmFcIjtBMjpBNikiLCAiPUNPTlQuU0UoQTI6QTY7XCJBbmFcIikiLCAiPVNPTUFTRShBMjpBNjtcIkFuYVwiKSJdLCAiYSI6IDB9LCB7ImlkIjogIlAxMyIsICJiIjogMiwgInRlbWEiOiAiRnVuw6fDtWVzIGRlIHRleHRvIiwgInQiOiAiZngiLCAicSI6ICJPIGPDs2RpZ28gPGI+U1VMLTAwNDItUlM8XC9iPiBlc3TDoSBlbSBBMi4gUXVhbCBmw7NybXVsYSByZXRvcm5hIGFwZW5hcyBhIDxiPlVGIFwiUlNcIjxcL2I+PyIsICJlIjogIkRJUkVJVEEodGV4dG87IDIpIHBlZ2Egb3MgMiDDumx0aW1vcyBjYXJhY3RlcmVzLiBFU1FVRVJEQSBwZWdhIOKAnFNV4oCdOyBFWFQuVEVYVE8oQTI7NTs0KSBleHRyYWkg4oCcMDA0MuKAnTsgRElSRUlUQShBMjszKSBkZXZvbHZlIOKAnC1SU+KAnSwgY29tIG8gaMOtZmVuLiIsICJjb2RlIjogdHJ1ZSwgInRibCI6ICI8ZGl2IGNsYXNzPVwidHdcIj48dGFibGUgY2xhc3M9XCJ4bFwiPjx0aGVhZD48dHI+PHRoPjxcL3RoPjx0aD5BPFwvdGg+PFwvdHI+PFwvdGhlYWQ+PHRib2R5Pjx0ciBjbGFzcz1cImhcIj48dGg+MTxcL3RoPjx0ZD5Dw7NkaWdvPFwvdGQ+PFwvdHI+PHRyPjx0aD4yPFwvdGg+PHRkPlNVTC0wMDQyLVJTPFwvdGQ+PFwvdHI+PFwvdGJvZHk+PFwvdGFibGU+PFwvZGl2PiIsICJvcHRzIjogWyI9RElSRUlUQShBMjsyKSIsICI9RVNRVUVSREEoQTI7MikiLCAiPUVYVC5URVhUTyhBMjs1OzQpIiwgIj1ESVJFSVRBKEEyOzMpIl0sICJhIjogMH0sIHsiaWQiOiAiUDE0IiwgImIiOiAyLCAidGVtYSI6ICJGdW7Dp8O1ZXMgZGUgZGF0YSIsICJ0IjogImZ4IiwgInEiOiAiQ29tIDxiPkEyID0gMTUvMDMvMjAyNjxcL2I+LCBxdWFsIGbDs3JtdWxhIHJldG9ybmEgYSBkYXRhIDxiPjMwIGRpYXMgZGVwb2lzPFwvYj4gKDE0LzA0LzIwMjYpPyIsICJlIjogIkRhdGFzIHPDo28gbsO6bWVyb3Mgc2VyaWFpczogc29tYXIgMzAgYXZhbsOnYSAzMCBkaWFzLiBESUEoQTIpKzMwIGTDoSA0NSwgTcOKUyhBMikrMzAgZMOhIDMzIGUgQU5PKEEyKSszMCBkw6EgMjA1NiDigJQgbsO6bWVyb3MsIG7Do28gZGF0YXMuIiwgImNvZGUiOiB0cnVlLCAidGJsIjogIjxkaXYgY2xhc3M9XCJ0d1wiPjx0YWJsZSBjbGFzcz1cInhsXCI+PHRoZWFkPjx0cj48dGg+PFwvdGg+PHRoPkE8XC90aD48XC90cj48XC90aGVhZD48dGJvZHk+PHRyIGNsYXNzPVwiaFwiPjx0aD4xPFwvdGg+PHRkPkRhdGE8XC90ZD48XC90cj48dHI+PHRoPjI8XC90aD48dGQgY2xhc3M9XCJudW1cIj4xNS8wMy8yMDI2PFwvdGQ+PFwvdHI+PFwvdGJvZHk+PFwvdGFibGU+PFwvZGl2PiIsICJvcHRzIjogWyI9QTIrMzAiLCAiPURJQShBMikrMzAiLCAiPU3DilMoQTIpKzMwIiwgIj1BTk8oQTIpKzMwIl0sICJhIjogMH0sIHsiaWQiOiAiUDE1IiwgImIiOiAzLCAidGVtYSI6ICJTRSBhbmluaGFkbyIsICJ0IjogImZ4IiwgInEiOiAiUmVncmE6IG5vdGEg4omlIDkg4oaSIDxiPlwiw5N0aW1vXCI8XC9iPjsgbm90YSDiiaUgNyDihpIgPGI+XCJCb21cIjxcL2I+OyBhYmFpeG8gZGlzc28g4oaSIDxiPlwiUmVndWxhclwiPFwvYj4uIENvbSA8Yj5BMiA9IDksNTxcL2I+LCBxdWFsIGbDs3JtdWxhIGFwbGljYSBhIHJlZ3JhIGNvcnJldGFtZW50ZSAocmV0b3JuYSBcIsOTdGltb1wiKT8iLCAiZSI6ICJFbSBTRSBhbmluaGFkbywgdGVzdGUgcHJpbWVpcm8gbyBjcml0w6lyaW8gbWFpcyBleGlnZW50ZS4gTmEgMsKqIG9ww6fDo28sIDksNSBqw6EgYXRlbmRlIOKAnOKJpSA34oCdIGUgdmlyYSDigJxCb23igJ07IGEgM8KqIHRlbSA0IGFyZ3VtZW50b3MgKG8gU0UgYWNlaXRhIDMpOyBhIDTCqiBuw6NvIHRlbSBjb21vIGRldm9sdmVyIOKAnMOTdGltb+KAnS4iLCAiY29kZSI6IHRydWUsICJ0YmwiOiAiPGRpdiBjbGFzcz1cInR3XCI+PHRhYmxlIGNsYXNzPVwieGxcIj48dGhlYWQ+PHRyPjx0aD48XC90aD48dGg+QTxcL3RoPjxcL3RyPjxcL3RoZWFkPjx0Ym9keT48dHIgY2xhc3M9XCJoXCI+PHRoPjE8XC90aD48dGQ+Tm90YTxcL3RkPjxcL3RyPjx0cj48dGg+MjxcL3RoPjx0ZCBjbGFzcz1cIm51bVwiPjksNTxcL3RkPjxcL3RyPjxcL3Rib2R5PjxcL3RhYmxlPjxcL2Rpdj4iLCAib3B0cyI6IFsiPVNFKEEyPj05O1wiw5N0aW1vXCI7U0UoQTI+PTc7XCJCb21cIjtcIlJlZ3VsYXJcIikpIiwgIj1TRShBMj49NztcIkJvbVwiO1NFKEEyPj05O1wiw5N0aW1vXCI7XCJSZWd1bGFyXCIpKSIsICI9U0UoQTI+PTk7XCLDk3RpbW9cIjtcIkJvbVwiO1wiUmVndWxhclwiKSIsICI9U0UoT1UoQTI+PTk7QTI+PTcpO1wiQm9tXCI7XCJSZWd1bGFyXCIpIl0sICJhIjogMH0sIHsiaWQiOiAiUDE2IiwgImIiOiAzLCAidGVtYSI6ICJDT05ULlNFUyIsICJ0IjogImZ4IiwgInEiOiAiUXVhbnRvcyBwZWRpZG9zIGRhIHJlZ2nDo28gPGI+U3VsPFwvYj4gdMOqbSB2YWxvciA8Yj5tYWlvciBvdSBpZ3VhbCBhIDUwMDxcL2I+PyIsICJlIjogIk5vIFN1bCwgNzAwLCA1MjAgZSA1MDAgYXRlbmRlbSDigJziiaUgNTAw4oCdICjihpIgMykuIENvbSDigJwmZ3Q7NTAw4oCdIG8gNTAwIHNhaSAoMik7IHNlbSBvcGVyYWRvciBjb250YSBzw7MgdmFsb3JlcyBpZ3VhaXMgYSA1MDAgKDEpOyBTT01BU0Ugc29tYSBvcyB2YWxvcmVzICgxLjcyMCkgZW0gdmV6IGRlIGNvbnRhci4iLCAiY29kZSI6IHRydWUsICJ0YmwiOiAiPGRpdiBjbGFzcz1cInR3XCI+PHRhYmxlIGNsYXNzPVwieGxcIj48dGhlYWQ+PHRyPjx0aD48XC90aD48dGg+QTxcL3RoPjx0aD5CPFwvdGg+PFwvdHI+PFwvdGhlYWQ+PHRib2R5Pjx0ciBjbGFzcz1cImhcIj48dGg+MTxcL3RoPjx0ZD5SZWdpw6NvPFwvdGQ+PHRkPlZhbG9yPFwvdGQ+PFwvdHI+PHRyPjx0aD4yPFwvdGg+PHRkPlN1bDxcL3RkPjx0ZCBjbGFzcz1cIm51bVwiPjcwMDxcL3RkPjxcL3RyPjx0cj48dGg+MzxcL3RoPjx0ZD5Ob3J0ZTxcL3RkPjx0ZCBjbGFzcz1cIm51bVwiPjQ1MDxcL3RkPjxcL3RyPjx0cj48dGg+NDxcL3RoPjx0ZD5TdWw8XC90ZD48dGQgY2xhc3M9XCJudW1cIj41MjA8XC90ZD48XC90cj48dHI+PHRoPjU8XC90aD48dGQ+U3VsPFwvdGQ+PHRkIGNsYXNzPVwibnVtXCI+NTAwPFwvdGQ+PFwvdHI+PHRyPjx0aD42PFwvdGg+PHRkPk5vcnRlPFwvdGQ+PHRkIGNsYXNzPVwibnVtXCI+OTAwPFwvdGQ+PFwvdHI+PFwvdGJvZHk+PFwvdGFibGU+PFwvZGl2PiIsICJvcHRzIjogWyI9Q09OVC5TRVMoQTI6QTY7XCJTdWxcIjtCMjpCNjtcIj49NTAwXCIpIiwgIj1DT05ULlNFUyhBMjpBNjtcIlN1bFwiO0IyOkI2O1wiPjUwMFwiKSIsICI9Q09OVC5TRVMoQTI6QTY7XCJTdWxcIjtCMjpCNjs1MDApIiwgIj1TT01BU0UoQTI6QTY7XCJTdWxcIjtCMjpCNikiXSwgImEiOiAwfSwgeyJpZCI6ICJQMTciLCAiYiI6IDMsICJ0ZW1hIjogIlBST0NWIiwgInQiOiAiZngiLCAicSI6ICJRdWFsIGbDs3JtdWxhIHJldG9ybmEgbyA8Yj5zYWzDoXJpbyBkYSBDYXJsYTxcL2I+IChtYXRyw61jdWxhIDIyMDMpLCBjb20gYnVzY2EgZXhhdGE/IiwgImUiOiAiTyBzYWzDoXJpbyDDqSBhIDPCqiBjb2x1bmEgZGUgQTI6QzUuIEEgMsKqIG9ww6fDo28gZGV2b2x2ZXJpYSDigJxDYXJsYeKAnTsgYSAzwqogcHJvY3VyYSAyMjAzIG5hIGNvbHVuYSBOb21lICgjTi9EKTsgYSA0wqogcGVkZSB1bWEgY29sdW5hIHF1ZSBuw6NvIGV4aXN0ZSAoI1JFRiEpLiBPIMO6bHRpbW8gYXJndW1lbnRvIDAgZ2FyYW50ZSBidXNjYSBleGF0YS4iLCAiY29kZSI6IHRydWUsICJ0YmwiOiAiPGRpdiBjbGFzcz1cInR3XCI+PHRhYmxlIGNsYXNzPVwieGxcIj48dGhlYWQ+PHRyPjx0aD48XC90aD48dGg+QTxcL3RoPjx0aD5CPFwvdGg+PHRoPkM8XC90aD48XC90cj48XC90aGVhZD48dGJvZHk+PHRyIGNsYXNzPVwiaFwiPjx0aD4xPFwvdGg+PHRkPk1hdHLDrWN1bGE8XC90ZD48dGQ+Tm9tZTxcL3RkPjx0ZD5TYWzDoXJpbzxcL3RkPjxcL3RyPjx0cj48dGg+MjxcL3RoPjx0ZCBjbGFzcz1cIm51bVwiPjIyMDE8XC90ZD48dGQ+QW5hPFwvdGQ+PHRkIGNsYXNzPVwibnVtXCI+MzUwMDxcL3RkPjxcL3RyPjx0cj48dGg+MzxcL3RoPjx0ZCBjbGFzcz1cIm51bVwiPjIyMDI8XC90ZD48dGQ+QnJ1bm88XC90ZD48dGQgY2xhc3M9XCJudW1cIj40MjAwPFwvdGQ+PFwvdHI+PHRyPjx0aD40PFwvdGg+PHRkIGNsYXNzPVwibnVtXCI+MjIwMzxcL3RkPjx0ZD5DYXJsYTxcL3RkPjx0ZCBjbGFzcz1cIm51bVwiPjUxMDA8XC90ZD48XC90cj48dHI+PHRoPjU8XC90aD48dGQgY2xhc3M9XCJudW1cIj4yMjA0PFwvdGQ+PHRkPkRhdmk8XC90ZD48dGQgY2xhc3M9XCJudW1cIj4yOTAwPFwvdGQ+PFwvdHI+PFwvdGJvZHk+PFwvdGFibGU+PFwvZGl2PiIsICJvcHRzIjogWyI9UFJPQ1YoMjIwMztBMjpDNTszOzApIiwgIj1QUk9DVigyMjAzO0EyOkM1OzI7MCkiLCAiPVBST0NWKDIyMDM7QjI6QzU7MjswKSIsICI9UFJPQ1YoMjIwMztBMjpDNTs0OzApIl0sICJhIjogMH0sIHsiaWQiOiAiUDE4IiwgImIiOiAzLCAidGVtYSI6ICJGdW7Dp8O1ZXMgZGUgdGV4dG8iLCAidCI6ICJmeCIsICJxIjogIkEgY8OpbHVsYSBBMiBjb250w6ltIDxiPlwiICBtYXJpYSBTT1VaQSBcIjxcL2I+IChjb20gZXNwYcOnb3MgZXh0cmFzKS4gUXVhbCBmw7NybXVsYSByZXRvcm5hIDxiPlwiTWFyaWEgU291emFcIjxcL2I+PyIsICJlIjogIkFSUlVNQVIgcmVtb3ZlIG9zIGVzcGHDp29zIGV4dHJhcyBlIFBSSS5NQUnDmlNDVUxBIGNvbG9jYSBhIGluaWNpYWwgZGUgY2FkYSBwYWxhdnJhIGVtIG1hacO6c2N1bGEuIFNvemluaGEsIFBSSS5NQUnDmlNDVUxBIG1hbnTDqW0gb3MgZXNwYcOnb3M7IE1BScOaU0NVTEEgZGFyaWEg4oCcTUFSSUEgU09VWkHigJ07IEFSUlVNQVIgc296aW5oYSBtYW50w6ltIOKAnG1hcmlhIFNPVVpB4oCdLiIsICJjb2RlIjogdHJ1ZSwgInRibCI6ICI8ZGl2IGNsYXNzPVwidHdcIj48dGFibGUgY2xhc3M9XCJ4bFwiPjx0aGVhZD48dHI+PHRoPjxcL3RoPjx0aD5BPFwvdGg+PFwvdHI+PFwvdGhlYWQ+PHRib2R5Pjx0ciBjbGFzcz1cImhcIj48dGg+MTxcL3RoPjx0ZD5Ob21lPFwvdGQ+PFwvdHI+PHRyPjx0aD4yPFwvdGg+PHRkPiAgbWFyaWEgU09VWkEgPFwvdGQ+PFwvdHI+PFwvdGJvZHk+PFwvdGFibGU+PFwvZGl2PiIsICJvcHRzIjogWyI9UFJJLk1BScOaU0NVTEEoQVJSVU1BUihBMikpIiwgIj1QUkkuTUFJw5pTQ1VMQShBMikiLCAiPU1BScOaU0NVTEEoQVJSVU1BUihBMikpIiwgIj1BUlJVTUFSKEEyKSJdLCAiYSI6IDB9LCB7ImlkIjogIlAxOSIsICJiIjogMywgInRlbWEiOiAiRnVuw6fDtWVzIGRlIGRhdGEiLCAidCI6ICJmeCIsICJxIjogIkEyID0gMjAvMTIvMjAyMiAoYWRtaXNzw6NvKSBlIEIyID0gMDEvMTIvMjAyNiAocmVmZXLDqm5jaWEpLiBRdWFsIGbDs3JtdWxhIHJldG9ybmEgb3MgPGI+YW5vcyBjb21wbGV0b3M8XC9iPiBkZSBjYXNhICgzKT8iLCAiZSI6ICJGYWx0YW0gMTkgZGlhcyBwYXJhIGNvbXBsZXRhciA0IGFub3MsIGVudMOjbyBzw6NvIDMgYW5vcyBjb21wbGV0b3MuIFN1YnRyYWlyIG9zIGFub3MgZMOhIDQ7IChCMuKIkkEyKS8zNjUgZMOhIDMsOTUgKGRlY2ltYWwpOyBlIGludmVydGVyIGEgb3JkZW0gbm8gREFUQURJRiBjYXVzYSAjTsOaTSEuIiwgImNvZGUiOiB0cnVlLCAidGJsIjogIjxkaXYgY2xhc3M9XCJ0d1wiPjx0YWJsZSBjbGFzcz1cInhsXCI+PHRoZWFkPjx0cj48dGg+PFwvdGg+PHRoPkE8XC90aD48dGg+QjxcL3RoPjxcL3RyPjxcL3RoZWFkPjx0Ym9keT48dHIgY2xhc3M9XCJoXCI+PHRoPjE8XC90aD48dGQ+QWRtaXNzw6NvPFwvdGQ+PHRkPlJlZmVyw6puY2lhPFwvdGQ+PFwvdHI+PHRyPjx0aD4yPFwvdGg+PHRkIGNsYXNzPVwibnVtXCI+MjAvMTIvMjAyMjxcL3RkPjx0ZCBjbGFzcz1cIm51bVwiPjAxLzEyLzIwMjY8XC90ZD48XC90cj48XC90Ym9keT48XC90YWJsZT48XC9kaXY+IiwgIm9wdHMiOiBbIj1EQVRBRElGKEEyO0IyO1wiWVwiKSIsICI9QU5PKEIyKS1BTk8oQTIpIiwgIj0oQjItQTIpLzM2NSIsICI9REFUQURJRihCMjtBMjtcIllcIikiXSwgImEiOiAwfSwgeyJpZCI6ICJQMjAiLCAiYiI6IDMsICJ0ZW1hIjogIkZvcm1hdG8gcGVyc29uYWxpemFkbyIsICJ0IjogIm1jIiwgInEiOiAiT3MgY8OzZGlnb3MgZGUgcHJvZHV0byBmb3JhbSBkaWdpdGFkb3MgY29tbyBuw7ptZXJvcyAoNywgNDIsIDEwNSkuIFF1YWwgPGI+Zm9ybWF0byBwZXJzb25hbGl6YWRvPFwvYj4gb3MgZXhpYmUgY29tbyA8Yj4wMDcsIDA0MiBlIDEwNTxcL2I+IHNlbSBhbHRlcmFyIG9zIHZhbG9yZXM/IiwgImUiOiAiQ2FkYSA8Y29kZT4wPFwvY29kZT4gZG8gZm9ybWF0byByZXNlcnZhIHVtIGTDrWdpdG8sIGNvbXBsZXRhbmRvIGNvbSB6ZXJvcyDDoCBlc3F1ZXJkYS4gPGNvZGU+MCwwMDxcL2NvZGU+IG1vc3RyYXJpYSA3LDAwOyA8Y29kZT4jLiMjMDxcL2NvZGU+IHVzYSBzZXBhcmFkb3IgZGUgbWlsaGFyOyA8Y29kZT5APFwvY29kZT4gw6kgbyBmb3JtYXRvIFRleHRvIChuw6NvIGFsdGVyYSBhIGV4aWJpw6fDo28gZGUgbsO6bWVyb3MgasOhIGRpZ2l0YWRvcykuIiwgImNvZGUiOiBmYWxzZSwgIm9wdHMiOiBbIjAwMCIsICIwLDAwIiwgIiMuIyMwIiwgIkAiXSwgImEiOiAwfV0="), c => c.charCodeAt(0))));
+const $ = (s, r=document) => r.querySelector(s);
+const h = (tag, cls, html) => { const e = document.createElement(tag); if (cls) e.className = cls; if (html != null) e.innerHTML = html; return e; };
+const esc = s => String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+const LET = 'ABCDEFGH';
+const BLOCOS = {1:'Bloco 1 · Básico', 2:'Bloco 2 · Intermediário', 3:'Bloco 3 · Avançado'};
+function rnd(n){ if (window.crypto && crypto.getRandomValues){ const a=new Uint32Array(1); crypto.getRandomValues(a); return a[0]/4294967296*n; } return Math.random()*n; }
+function shuffle(a){ a = a.slice(); for (let i=a.length-1;i>0;i--){ const j=Math.floor(rnd(i+1)); [a[i],a[j]]=[a[j],a[i]]; } return a; }
+function conceito(p){ return p<40?'D':p<70?'C':p<90?'B':'A'; }
+const NOMEC = {D:'Não Aprovado (Abaixo do esperado)', C:'Aprovado (Mínimo esperado)', B:'Aprovado (Dentro do esperado)', A:'Aprovado (Além do esperado)'};
 
-            function updateProgress() {
-                const n = Object.keys(ANS).length;
-                $("#bar").style.width = (100 * n) / QS.length + "%";
-                $("#st").innerHTML = `Respondidas <b>${n}/${QS.length}</b>`;
-            }
+// ordem: blocos fixos (dificuldade crescente); dentro de cada bloco, questões e alternativas embaralhadas
+const ORDEM = [1,2,3].flatMap(b => shuffle(QS.filter(q=>q.b===b)));
+ORDEM.forEach(q => { q.ord = q.fixo ? q.opts.map((_,i)=>i) : shuffle(q.opts.map((_,i)=>i)); });
+const ANS = {};       // id -> índice original escolhido
+let FINAL = false, TIMER = null, LEFT = 0, USED0 = null;
 
-            function buildCard(q, num) {
-                const card = h("div", "q");
-                card.dataset.q = q.id;
-                const tagTxt = {
-                    mc: "Múltipla escolha",
-                    fx: "Qual fórmula?",
-                    fill: "Complete a fórmula",
-                    tf: "Verdadeiro ou falso",
-                }[q.t];
-                card.innerHTML = `<div class="qh"><span class="qn">Questão ${num}</span><span class="tag b${q.b}">${BLOCOS[q.b].split(" · ")[1]}</span><span class="tag">${tagTxt}</span></div><div class="qt">${q.q}</div>${q.tbl || ""}`;
-                let blank = null;
-                if (q.t === "fill") {
-                    const f = h("div", "fill");
-                    f.append(document.createTextNode(q.pre));
-                    blank = h(
-                        "span",
-                        "blank",
-                        "&nbsp;&nbsp;&nbsp;&nbsp;?&nbsp;&nbsp;&nbsp;&nbsp;",
-                    );
-                    f.appendChild(blank);
-                    f.append(document.createTextNode(q.post));
-                    card.appendChild(f);
-                }
-                const box = h("div", q.t === "tf" ? "tfrow" : "opts");
-                card.appendChild(box);
-                q.ord.forEach((oi, pos) => {
-                    const b = h(
-                        "button",
-                        "opt" + (q.code ? " code" : ""),
-                        (q.t === "tf"
-                            ? ""
-                            : `<span class="l">${LET[pos]}</span>`) +
-                            '<span class="tx"></span>',
-                    );
-                    b.querySelector(".tx").textContent = q.opts[oi];
-                    b.type = "button";
-                    b.dataset.oi = oi;
-                    b.onclick = () => {
-                        if (FINAL) return;
-                        ANS[q.id] = oi;
-                        box.querySelectorAll(".opt").forEach((x) =>
-                            x.classList.toggle("sel", x === b),
-                        );
-                        if (blank) blank.textContent = q.opts[oi];
-                        updateProgress();
-                    };
-                    box.appendChild(b);
-                });
-                return card;
-            }
+function updateProgress(){
+  const n = Object.keys(ANS).length;
+  $('#bar').style.width = (100*n/QS.length)+'%';
+  $('#st').innerHTML = `Respondidas <b>${n}/${QS.length}</b>`;
+}
 
-            function buildAll() {
-                const host = $("#questoes");
-                let n = 0,
-                    lastB = 0;
-                ORDEM.forEach((q) => {
-                    if (q.b !== lastB) {
-                        lastB = q.b;
-                        const cnt = QS.filter((x) => x.b === q.b).length;
-                        host.appendChild(
-                            h(
-                                "h3",
-                                "bloco",
-                                `${BLOCOS[q.b]} <small>(${cnt} questões)</small>`,
-                            ),
-                        );
-                    }
-                    host.appendChild(buildCard(q, ++n));
-                });
-            }
+function buildCard(q, num){
+  const card = h('div','q'); card.dataset.q = q.id;
+  const tagTxt = {mc:'Múltipla escolha', fx:'Qual fórmula?', fill:'Complete a fórmula', tf:'Verdadeiro ou falso'}[q.t];
+  card.innerHTML = `<div class="qh"><span class="qn">Questão ${num}</span><span class="tag b${q.b}">${BLOCOS[q.b].split(' · ')[1]}</span><span class="tag">${tagTxt}</span></div><div class="qt">${q.q}</div>${q.tbl||''}`;
+  let blank = null;
+  if (q.t==='fill'){ const f = h('div','fill'); f.append(document.createTextNode(q.pre)); blank = h('span','blank','&nbsp;&nbsp;&nbsp;&nbsp;?&nbsp;&nbsp;&nbsp;&nbsp;'); f.appendChild(blank); f.append(document.createTextNode(q.post)); card.appendChild(f); }
+  const box = h('div', q.t==='tf'?'tfrow':'opts'); card.appendChild(box);
+  q.ord.forEach((oi, pos) => {
+    const b = h('button','opt'+(q.code?' code':''), (q.t==='tf'?'':`<span class="l">${LET[pos]}</span>`)+'<span class="tx"></span>');
+    b.querySelector('.tx').textContent = q.opts[oi]; b.type='button'; b.dataset.oi = oi;
+    b.onclick = () => { if (FINAL) return; ANS[q.id] = oi; box.querySelectorAll('.opt').forEach(x=>x.classList.toggle('sel', x===b)); if (blank) blank.textContent = q.opts[oi]; updateProgress(); };
+    box.appendChild(b);
+  });
+  return card;
+}
 
-            function finalizar(auto) {
-                const nome = $("#nome").value.trim();
-                if (!nome) {
-                    $("#nome").focus();
-                    $("#nome").scrollIntoView({ block: "center" });
-                    $("#nomeErr").hidden = false;
-                    return;
-                }
-                $("#nomeErr").hidden = true;
-                const faltam = QS.length - Object.keys(ANS).length;
-                if (faltam > 0 && !auto) {
-                    $("#faltam").textContent = faltam;
-                    $("#dlg").showModal();
-                    return;
-                }
-                doFinal(auto);
-            }
+function buildAll(){
+  const host = $('#questoes'); let n = 0, lastB = 0;
+  ORDEM.forEach(q => {
+    if (q.b !== lastB){ lastB = q.b; const cnt = QS.filter(x=>x.b===q.b).length; host.appendChild(h('h3','bloco', `${BLOCOS[q.b]} <small>(${cnt} questões)</small>`)); }
+    host.appendChild(buildCard(q, ++n));
+  });
+}
 
-            function doFinal(auto) {
-                FINAL = true;
-                if (TIMER) {
-                    clearInterval(TIMER);
-                    TIMER = null;
-                }
-                $("#nome").disabled = true;
-                $("#turma").disabled = true;
-                $("#fin1").disabled = true;
-                $("#fin2").disabled = true;
-                let ok = 0;
-                const blocos = { 1: [0, 0], 2: [0, 0], 3: [0, 0] };
-                const rev = new Set();
-                ORDEM.forEach((q) => {
-                    const card = $(`[data-q="${q.id}"]`);
-                    const my = ANS[q.id];
-                    const right = my === q.a;
-                    blocos[q.b][1]++;
-                    if (right) {
-                        ok++;
-                        blocos[q.b][0]++;
-                    } else rev.add(q.tema);
-                    card.classList.add(right ? "ok" : "er");
-                    card.querySelectorAll(".opt").forEach((b) => {
-                        b.disabled = true;
-                        b.classList.remove("sel");
-                        const oi = +b.dataset.oi;
-                        if (oi === q.a) b.classList.add("right");
-                        else if (oi === my) b.classList.add("wrong");
-                    });
-                    const blank = $(".blank", card);
-                    if (blank) {
-                        blank.textContent = q.opts[q.a];
-                        blank.classList.add(right ? "right" : "wrong");
-                    }
-                    const head =
-                        my === undefined
-                            ? "✘ Sem resposta."
-                            : right
-                              ? "✔ Correto!"
-                              : "✘ Incorreta.";
-                    card.appendChild(
-                        h(
-                            "div",
-                            "exp",
-                            `<b class="v">${head} Gabarito: ${esc(q.opts[q.a])}</b>${q.e}`,
-                        ),
-                    );
-                });
-                const pct = (100 * ok) / QS.length,
-                    c = conceito(pct);
-                const used = USED0
-                    ? Math.round((Date.now() - USED0) / 1000)
-                    : null;
-                const mm = (s) =>
-                    `${Math.floor(s / 60)} min ${String(s % 60).padStart(2, "0")} s`;
-                const r = $("#resultado");
-                r.hidden = false;
-                r.className = "card res-card c-" + c;
-                r.innerHTML = `<div class="rtop"><div><div class="mut">Resultado da parte objetiva</div><h2 style="margin:.1rem 0">${esc($("#nome").value.trim())} <small style="font-weight:400">· Turma ${esc($("#turma").value.trim() || "—")}</small></h2>
-    <div class="mut">${new Date().toLocaleDateString("pt-BR")}${used !== null ? ` · Tempo no cronômetro: ${mm(used)}` : ""}${auto ? " · <b>tempo esgotado</b>" : ""}</div></div>
+function finalizar(auto){
+  const nome = $('#nome').value.trim();
+  if (!nome){ $('#nome').focus(); $('#nome').scrollIntoView({block:'center'}); $('#nomeErr').hidden = false; return; }
+  $('#nomeErr').hidden = true;
+  const faltam = QS.length - Object.keys(ANS).length;
+  if (faltam>0 && !auto){ $('#faltam').textContent = faltam; $('#dlg').showModal(); return; }
+  doFinal(auto);
+}
+
+function doFinal(auto){
+  FINAL = true; if (TIMER){ clearInterval(TIMER); TIMER=null; }
+  $('#nome').disabled = true; $('#turma').disabled = true; $('#fin1').disabled = true; $('#fin2').disabled = true;
+  let ok = 0; const blocos = {1:[0,0],2:[0,0],3:[0,0]}; const rev = new Set();
+  ORDEM.forEach(q => {
+    const card = $(`[data-q="${q.id}"]`); const my = ANS[q.id]; const right = my === q.a;
+    blocos[q.b][1]++; if (right){ ok++; blocos[q.b][0]++; } else rev.add(q.tema);
+    card.classList.add(right?'ok':'er');
+    card.querySelectorAll('.opt').forEach(b => { b.disabled = true; b.classList.remove('sel'); const oi=+b.dataset.oi; if (oi===q.a) b.classList.add('right'); else if (oi===my) b.classList.add('wrong'); });
+    const blank = $('.blank', card); if (blank){ blank.textContent = q.opts[q.a]; blank.classList.add(right?'right':'wrong'); }
+    const head = my===undefined ? '✘ Sem resposta.' : right ? '✔ Correto!' : '✘ Incorreta.';
+    card.appendChild(h('div','exp', `<b class="v">${head} Gabarito: ${esc(q.opts[q.a])}</b>${q.e}`));
+  });
+  const pct = 100*ok/QS.length, c = conceito(pct);
+  const used = USED0 ? Math.round((Date.now()-USED0)/1000) : null;
+  const mm = s => `${Math.floor(s/60)} min ${String(s%60).padStart(2,'0')} s`;
+  const r = $('#resultado'); r.hidden = false; r.className = 'card res-card c-'+c;
+  r.innerHTML = `<div class="rtop"><div><div class="mut">Resultado da parte objetiva</div><h2 style="margin:.1rem 0">${esc($('#nome').value.trim())} <small style="font-weight:400">· Turma ${esc($('#turma').value.trim()||'—')}</small></h2>
+    <div class="mut">${new Date().toLocaleDateString('pt-BR')}${used!==null?` · Tempo no cronômetro: ${mm(used)}`:''}${auto?' · <b>tempo esgotado</b>':''}</div></div>
     <div class="badge c-${c}"><span>${c}</span><small>${NOMEC[c]}</small></div></div>
-    <div class="score"><b>${ok}</b> de ${QS.length} questões · <b>${pct.toFixed(1).replace(".", ",")}%</b></div>
+    <div class="score"><b>${ok}</b> de ${QS.length} questões · <b>${pct.toFixed(1).replace('.',',')}%</b></div>
     <div class="pbar" style="height:14px;margin:8px 0 12px"><i style="width:${pct}%"></i></div>
-    <table class="res"><tr><th>Bloco</th><th>Acertos</th></tr>${[1, 2, 3].map((b) => `<tr><td style="font-family:inherit;color:inherit">${BLOCOS[b]}</td><td>${blocos[b][0]}/${blocos[b][1]}</td></tr>`).join("")}</table>
-    <p style="margin:.7rem 0 0">${rev.size ? "<b>Temas para revisar:</b> " + [...rev].map(esc).join(" · ") : "<b>Parabéns!</b> Nenhum tema para revisar na parte objetiva."}</p>
+    <table class="res"><tr><th>Bloco</th><th>Acertos</th></tr>${[1,2,3].map(b=>`<tr><td style="font-family:inherit;color:inherit">${BLOCOS[b]}</td><td>${blocos[b][0]}/${blocos[b][1]}</td></tr>`).join('')}</table>
+    <p style="margin:.7rem 0 0">${rev.size? '<b>Temas para revisar:</b> '+[...rev].map(esc).join(' · ') : '<b>Parabéns!</b> Nenhum tema para revisar na parte objetiva.'}</p>
     <p class="note">Este conceito refere-se apenas à <b>parte objetiva</b>. A parte prática é entregue em arquivo e corrigida pelo professor. O gabarito comentado está logo abaixo, em cada questão.</p>
     <div class="noprint" style="display:flex;gap:10px;flex-wrap:wrap;margin-top:10px"><button class="btn lar" type="button" onclick="window.print()">🖨 Imprimir / salvar em PDF</button><button class="btn ghost" type="button" onclick="location.reload()">↻ Nova tentativa (embaralha de novo)</button></div>`;
-                r.scrollIntoView({ behavior: "smooth", block: "start" });
-            }
+  r.scrollIntoView({behavior:'smooth', block:'start'});
+}
 
-            function fmtT(s) {
-                s = Math.max(0, s);
-                return (
-                    String(Math.floor(s / 60)).padStart(2, "0") +
-                    ":" +
-                    String(s % 60).padStart(2, "0")
-                );
-            }
-            function timerInit() {
-                const btn = $("#tbtn"),
-                    disp = $("#tdisp"),
-                    sel = $("#tmin");
-                btn.onclick = () => {
-                    if (FINAL) return;
-                    if (TIMER) {
-                        clearInterval(TIMER);
-                        TIMER = null;
-                        btn.textContent = "▶ Retomar";
-                        sel.disabled = false;
-                        return;
-                    }
-                    if (!USED0) USED0 = Date.now();
-                    if (!LEFT) LEFT = +sel.value * 60;
-                    sel.disabled = true;
-                    btn.textContent = "⏸ Pausar";
-                    disp.classList.add("on");
-                    TIMER = setInterval(() => {
-                        LEFT--;
-                        disp.textContent = fmtT(LEFT);
-                        disp.classList.toggle("warn", LEFT <= 300);
-                        if (LEFT <= 0) {
-                            clearInterval(TIMER);
-                            TIMER = null;
-                            if (!$("#nome").value.trim())
-                                $("#nome").value = "(sem nome)";
-                            doFinal(true);
-                        }
-                    }, 1000);
-                };
-                sel.onchange = () => {
-                    LEFT = 0;
-                    disp.textContent = fmtT(+sel.value * 60);
-                };
-                disp.textContent = fmtT(+sel.value * 60);
-            }
+function fmtT(s){ s=Math.max(0,s); return String(Math.floor(s/60)).padStart(2,'0')+':'+String(s%60).padStart(2,'0'); }
+function timerInit(){
+  const btn = $('#tbtn'), disp = $('#tdisp'), sel = $('#tmin');
+  btn.onclick = () => {
+    if (FINAL) return;
+    if (TIMER){ clearInterval(TIMER); TIMER=null; btn.textContent='▶ Retomar'; sel.disabled=false; return; }
+    if (!USED0) USED0 = Date.now();
+    if (!LEFT) LEFT = +sel.value*60;
+    sel.disabled = true; btn.textContent = '⏸ Pausar'; disp.classList.add('on');
+    TIMER = setInterval(() => { LEFT--; disp.textContent = fmtT(LEFT); disp.classList.toggle('warn', LEFT<=300);
+      if (LEFT<=0){ clearInterval(TIMER); TIMER=null; if (!$('#nome').value.trim()) $('#nome').value='(sem nome)'; doFinal(true); } }, 1000);
+  };
+  sel.onchange = () => { LEFT = 0; disp.textContent = fmtT(+sel.value*60); };
+  disp.textContent = fmtT(+sel.value*60);
+}
 
-            function init() {
-                buildAll();
-                updateProgress();
-                timerInit();
-                $("#data").textContent = new Date().toLocaleDateString("pt-BR");
-                $("#fin1").onclick = () => finalizar(false);
-                $("#fin2").onclick = () => finalizar(false);
-                $("#dlgNo").onclick = () => $("#dlg").close();
-                $("#dlgYes").onclick = () => {
-                    $("#dlg").close();
-                    doFinal(false);
-                };
-                $("#nome").addEventListener(
-                    "input",
-                    () => ($("#nomeErr").hidden = true),
-                );
-                const n = QS.length;
-                const lim = (p) => Math.ceil((n * p) / 100);
-                const nd = lim(40) - 1,
-                    ed = lim(70) - 1,
-                    d = lim(90) - 1;
-                $("#faixas").innerHTML =
-                    `<tr><td><span class="cb c-D">D</span></td><td>Não Aprovado (Abaixo do esperado)</td><td>abaixo de 40%</td><td>0 a ${nd} acertos</td></tr>
-   <tr><td><span class="cb c-C">C</span></td><td>Aprovado (Mínimo esperado)</td><td>40% a 69%</td><td>${nd + 1} a ${ed} acertos</td></tr>
-   <tr><td><span class="cb c-B">B</span></td><td>Aprovado (Dentro do esperado)</td><td>70% a 89%</td><td>${ed + 1} a ${d} acertos</td></tr>
-   <tr><td><span class="cb c-A">A</span></td><td>Aprovado (Além do esperado)</td><td>90% ou mais</td><td>${d + 1} a ${n} acertos</td></tr>`;
-            }
-            init();
-        </script>
-    </body>
+function init(){
+  buildAll(); updateProgress(); timerInit();
+  $('#data').textContent = new Date().toLocaleDateString('pt-BR');
+  $('#fin1').onclick = () => finalizar(false); $('#fin2').onclick = () => finalizar(false);
+  $('#dlgNo').onclick = () => $('#dlg').close(); $('#dlgYes').onclick = () => { $('#dlg').close(); doFinal(false); };
+  $('#nome').addEventListener('input', () => $('#nomeErr').hidden = true);
+  const n = QS.length;
+  const lim = p => Math.ceil(n*p/100);
+  const nd = lim(40)-1, ed = lim(70)-1, d = lim(90)-1;
+  $('#faixas').innerHTML = `<tr><td><span class="cb c-D">D</span></td><td>Não Aprovado (Abaixo do esperado)</td><td>abaixo de 40%</td><td>0 a ${nd} acertos</td></tr>
+   <tr><td><span class="cb c-C">C</span></td><td>Aprovado (Mínimo esperado)</td><td>40% a 69%</td><td>${nd+1} a ${ed} acertos</td></tr>
+   <tr><td><span class="cb c-B">B</span></td><td>Aprovado (Dentro do esperado)</td><td>70% a 89%</td><td>${ed+1} a ${d} acertos</td></tr>
+   <tr><td><span class="cb c-A">A</span></td><td>Aprovado (Além do esperado)</td><td>90% ou mais</td><td>${d+1} a ${n} acertos</td></tr>`;
+}
+init();
+
+</script>
+</body>
 </html>

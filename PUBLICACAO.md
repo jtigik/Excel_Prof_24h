@@ -71,3 +71,4 @@ Fonte: <https://helpx.adobe.com/express/web/design-webpages/design-webpage.html>
 ## Prova final (versão com 20 questões e 2 horas)
 - A prova tem 20 questões objetivas e o cronômetro vem em 120 min. Conceito pela escala A/B/C/D do Senac Lindóia.
 - As respostas ficam apenas ofuscadas (base64) dentro do prova.html: publique a prova somente no dia da aplicação e **nunca** envie gabarito_prova.xlsx ao GitHub/Pages.
+- A parte prática é **uma única tarefa** integrada (100 pontos, 14 itens de correção) na planilha `prova_pratica.xlsx` (abas Instruções, Tarefa e Vendedores). Os critérios e a solução ficam no `gabarito_prova.xlsx`, que não deve ser publicado.

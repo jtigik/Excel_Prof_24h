@@ -1,2261 +1,234 @@
 <!DOCTYPE html>
 <html lang="pt-BR">
-
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Revisão Final · Excel Profissional</title>
-  <meta name="description"
-    content="Revisão final de Excel Profissional (24 h): resumos, exercícios com correção imediata e desafios práticos.">
-  <style>
-    :root {
-      --azul: #004A8D;
-      --azul2: #00366A;
-      --azul3: #E8F0FA;
-      --lar: #F7941D;
-      --lar2: #B96800;
-      --lar3: #FFF3E2;
-      --bg: #F3F6FB;
-      --card: #fff;
-      --tx: #1B2A3B;
-      --mut: #5B6B7D;
-      --bd: #DCE4EF;
-      --ok: #1E7B46;
-      --okbg: #E6F5EC;
-      --er: #B3261E;
-      --erbg: #FDECEA;
-      --sh: 0 1px 2px rgba(0, 40, 90, .06), 0 4px 14px rgba(0, 40, 90, .06)
-    }
-
-    * {
-      box-sizing: border-box
-    }
-
-    html {
-      scroll-behavior: smooth;
-      scroll-padding-top: 72px
-    }
-
-    body {
-      margin: 0;
-      background: var(--bg);
-      color: var(--tx);
-      font: 16px/1.55 system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif
-    }
-
-    code,
-    .mono,
-    pre,
-    .syn,
-    .fill,
-    .opt.code .tx,
-    table.res td:first-child {
-      font-family: Consolas, "SF Mono", Menlo, "Liberation Mono", "DejaVu Sans Mono", "Courier New", monospace;
-      font-variant-ligatures: none;
-      font-feature-settings: "liga"0, "calt"0
-    }
-
-    code {
-      background: #EEF3FA;
-      border: 1px solid #DCE6F3;
-      border-radius: 5px;
-      padding: .05em .38em;
-      font-size: .88em;
-      color: #0B3A6B;
-      word-break: break-word
-    }
-
-    button {
-      font: inherit;
-      cursor: pointer
-    }
-
-    a {
-      color: var(--azul)
-    }
-
-    .hero {
-      background: linear-gradient(135deg, var(--azul) 0%, var(--azul2) 100%);
-      color: #fff;
-      border-bottom: 5px solid var(--lar)
-    }
-
-    .hero .in {
-      max-width: 1180px;
-      margin: 0 auto;
-      padding: 28px 20px 26px;
-      display: flex;
-      gap: 24px;
-      align-items: center;
-      flex-wrap: wrap
-    }
-
-    .hero .logo {
-      width: 64px;
-      height: 64px;
-      border-radius: 14px;
-      background: var(--lar);
-      display: grid;
-      place-items: center;
-      font-weight: 800;
-      font-size: 30px;
-      color: #fff;
-      box-shadow: 0 4px 12px rgba(0, 0, 0, .25);
-      flex: none;
-      letter-spacing: -1px
-    }
-
-    .hero h1 {
-      margin: 0;
-      font-size: clamp(1.45rem, 3.2vw, 2.1rem);
-      line-height: 1.15;
-      letter-spacing: -.01em
-    }
-
-    .hero p {
-      margin: .3rem 0 0;
-      color: #CFE0F4;
-      font-size: .98rem
-    }
-
-    .hero .chips {
-      margin-top: 12px;
-      display: flex;
-      gap: 8px;
-      flex-wrap: wrap
-    }
-
-    .chip {
-      background: rgba(255, 255, 255, .14);
-      border: 1px solid rgba(255, 255, 255, .28);
-      border-radius: 999px;
-      padding: 3px 12px;
-      font-size: .84rem;
-      color: #fff
-    }
-
-    .hero .grow {
-      flex: 1;
-      min-width: 260px
-    }
-
-    .btn {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      border: 1px solid var(--azul);
-      background: var(--azul);
-      color: #fff;
-      border-radius: 10px;
-      padding: 9px 16px;
-      font-weight: 600;
-      text-decoration: none;
-      transition: .15s
-    }
-
-    .btn:hover {
-      background: var(--azul2)
-    }
-
-    .btn.lar {
-      background: var(--lar);
-      border-color: var(--lar);
-      color: #2A1700
-    }
-
-    .btn.lar:hover {
-      background: #E8830A
-    }
-
-    .btn.ghost {
-      background: #fff;
-      color: var(--azul)
-    }
-
-    .btn.ghost:hover {
-      background: var(--azul3)
-    }
-
-    .btn.small {
-      padding: 5px 12px;
-      font-size: .88rem;
-      border-radius: 8px
-    }
-
-    .btn[disabled] {
-      opacity: .5;
-      cursor: not-allowed
-    }
-
-    .topbar {
-      position: sticky;
-      top: 0;
-      z-index: 20;
-      background: rgba(255, 255, 255, .96);
-      backdrop-filter: blur(6px);
-      border-bottom: 1px solid var(--bd)
-    }
-
-    .topbar .in {
-      max-width: 1180px;
-      margin: 0 auto;
-      padding: 9px 20px;
-      display: flex;
-      gap: 16px;
-      align-items: center;
-      flex-wrap: wrap
-    }
-
-    .pbar {
-      flex: 1;
-      min-width: 160px;
-      height: 10px;
-      background: #E3EAF4;
-      border-radius: 99px;
-      overflow: hidden
-    }
-
-    .pbar>i {
-      display: block;
-      height: 100%;
-      width: 0;
-      background: linear-gradient(90deg, var(--lar), #FFB854);
-      border-radius: 99px;
-      transition: width .35s
-    }
-
-    .stat {
-      font-size: .9rem;
-      color: var(--mut);
-      white-space: nowrap
-    }
-
-    .stat b {
-      color: var(--azul)
-    }
-
-    .wrap {
-      max-width: 1180px;
-      margin: 0 auto;
-      padding: 22px 20px 60px
-    }
-
-    .layout {
-      display: grid;
-      grid-template-columns: 270px 1fr;
-      gap: 24px;
-      align-items: start
-    }
-
-    .nav {
-      position: sticky;
-      top: 64px;
-      background: var(--card);
-      border: 1px solid var(--bd);
-      border-radius: 14px;
-      padding: 8px;
-      box-shadow: var(--sh);
-      max-height: calc(100vh - 84px);
-      overflow: auto
-    }
-
-    .nav button {
-      width: 100%;
-      text-align: left;
-      display: flex;
-      gap: 10px;
-      align-items: center;
-      border: 0;
-      background: transparent;
-      border-radius: 10px;
-      padding: 8px 10px;
-      color: var(--tx);
-      font-size: .93rem;
-      line-height: 1.25;
-      border-left: 4px solid transparent
-    }
-
-    .nav button:hover {
-      background: var(--azul3)
-    }
-
-    .nav button.on {
-      background: var(--azul3);
-      border-left-color: var(--lar);
-      font-weight: 600
-    }
-
-    .nav .n {
-      flex: none;
-      width: 26px;
-      height: 26px;
-      border-radius: 8px;
-      background: var(--azul);
-      color: #fff;
-      display: grid;
-      place-items: center;
-      font-size: .8rem;
-      font-weight: 700
-    }
-
-    .nav .t {
-      flex: 1
-    }
-
-    .nav .sc {
-      flex: none;
-      font-size: .78rem;
-      color: var(--mut);
-      background: #EEF2F8;
-      border-radius: 99px;
-      padding: 1px 8px
-    }
-
-    .nav .sc.full {
-      background: var(--okbg);
-      color: var(--ok);
-      font-weight: 700
-    }
-
-    .card {
-      background: var(--card);
-      border: 1px solid var(--bd);
-      border-radius: 14px;
-      box-shadow: var(--sh);
-      padding: 18px 20px;
-      margin-bottom: 18px
-    }
-
-    .card h3 {
-      margin: 0 0 8px;
-      font-size: 1.08rem;
-      color: var(--azul)
-    }
-
-    .mh {
-      display: flex;
-      align-items: center;
-      gap: 14px;
-      flex-wrap: wrap;
-      margin-bottom: 16px
-    }
-
-    .mh .num {
-      width: 46px;
-      height: 46px;
-      border-radius: 12px;
-      background: var(--lar);
-      color: #2A1700;
-      font-weight: 800;
-      font-size: 1.2rem;
-      display: grid;
-      place-items: center
-    }
-
-    .mh h2 {
-      margin: 0;
-      font-size: 1.45rem;
-      line-height: 1.2;
-      flex: 1;
-      min-width: 200px;
-      color: var(--azul2)
-    }
-
-    .pill {
-      background: var(--azul3);
-      color: var(--azul);
-      border-radius: 99px;
-      padding: 4px 14px;
-      font-weight: 700;
-      font-size: .92rem
-    }
-
-    .pill.full {
-      background: var(--okbg);
-      color: var(--ok)
-    }
-
-    .syn {
-      background: #0F2A47;
-      color: #E6F0FF;
-      border-radius: 10px;
-      padding: 12px 14px;
-      margin: 10px 0 0;
-      font-size: .88rem;
-      line-height: 1.75;
-      overflow-x: auto
-    }
-
-    .syn div {
-      white-space: pre-wrap
-    }
-
-    .syn b {
-      color: #FFC36B
-    }
-
-    .ex {
-      display: grid;
-      gap: 14px;
-      grid-template-columns: minmax(0, auto) minmax(0, 1fr);
-      align-items: start
-    }
-
-    @media(max-width:820px) {
-      .ex {
-        grid-template-columns: 1fr
-      }
-    }
-
-    table.xl {
-      border-collapse: collapse;
-      font-size: .88rem;
-      background: #fff;
-      border: 1px solid #B9C6D8;
-      max-width: 100%
-    }
-
-    table.xl th,
-    table.xl td {
-      border: 1px solid #D5DEEA;
-      padding: 3px 10px;
-      min-width: 54px;
-      height: 26px;
-      white-space: nowrap
-    }
-
-    table.xl thead th {
-      background: #EDF1F6;
-      color: #5A6B80;
-      font-weight: 600;
-      font-size: .76rem;
-      text-align: center
-    }
-
-    table.xl tbody th {
-      background: #EDF1F6;
-      color: #5A6B80;
-      font-weight: 600;
-      font-size: .76rem;
-      text-align: center;
-      min-width: 28px;
-      padding: 3px 6px
-    }
-
-    table.xl td.num {
-      text-align: right;
-      font-variant-numeric: tabular-nums
-    }
-
-    table.xl tr.h td {
-      background: #DCE8F6;
-      font-weight: 700;
-      color: var(--azul2)
-    }
-
-    table.xl tr.hl td {
-      background: #FDE0DE;
-      color: #7A1510
-    }
-
-    table.xl td.e {
-      background: #FAFAFA
-    }
-
-    .tw {
-      overflow-x: auto;
-      max-width: 100%;
-      padding-bottom: 2px
-    }
-
-    .cap {
-      font-size: .8rem;
-      color: var(--mut);
-      margin: 0 0 4px
-    }
-
-    table.res {
-      border-collapse: collapse;
-      font-size: .88rem;
-      width: 100%
-    }
-
-    table.res th {
-      background: var(--azul3);
-      color: var(--azul2);
-      text-align: left;
-      padding: 5px 10px
-    }
-
-    table.res td {
-      border-bottom: 1px solid var(--bd);
-      padding: 5px 10px;
-      vertical-align: top
-    }
-
-    table.res td:first-child {
-      font-size: .84rem;
-      color: #0B3A6B;
-      word-break: break-word
-    }
-
-    .note {
-      font-size: .9rem;
-      color: var(--mut);
-      margin: .7rem 0 0
-    }
-
-    .q {
-      border: 1px solid var(--bd);
-      border-radius: 12px;
-      padding: 14px 16px;
-      margin-bottom: 14px;
-      background: #fff
-    }
-
-    .q.ok {
-      border-color: #9AD2B0;
-      background: linear-gradient(#fff, #F6FCF8)
-    }
-
-    .q.er {
-      border-color: #E8A8A3;
-      background: linear-gradient(#fff, #FFF8F7)
-    }
-
-    .qh {
-      display: flex;
-      gap: 8px;
-      align-items: center;
-      margin-bottom: 6px;
-      flex-wrap: wrap
-    }
-
-    .qn {
-      font-weight: 800;
-      color: var(--azul)
-    }
-
-    .tag {
-      font-size: .72rem;
-      text-transform: uppercase;
-      letter-spacing: .05em;
-      background: #EEF2F8;
-      color: var(--mut);
-      border-radius: 6px;
-      padding: 2px 8px;
-      font-weight: 700
-    }
-
-    .tag.b1 {
-      background: #E3F4EA;
-      color: #1E7B46
-    }
-
-    .tag.b2 {
-      background: #FFF1DA;
-      color: #9A5B00
-    }
-
-    .tag.b3 {
-      background: #FDE7E5;
-      color: #A52019
-    }
-
-    .qt {
-      margin: 2px 0 10px
-    }
-
-    .q .tw {
-      margin: 6px 0 12px
-    }
-
-    .opts {
-      display: grid;
-      gap: 8px
-    }
-
-    .opt {
-      display: flex;
-      gap: 12px;
-      align-items: flex-start;
-      text-align: left;
-      width: 100%;
-      border: 1.5px solid var(--bd);
-      background: #fff;
-      border-radius: 10px;
-      padding: 9px 12px;
-      color: var(--tx);
-      transition: .12s
-    }
-
-    .opt:hover:not([disabled]) {
-      border-color: var(--azul);
-      background: var(--azul3)
-    }
-
-    .opt .l {
-      flex: none;
-      width: 24px;
-      height: 24px;
-      border-radius: 7px;
-      background: #EEF2F8;
-      color: var(--azul);
-      font-weight: 800;
-      font-size: .82rem;
-      display: grid;
-      place-items: center;
-      margin-top: 1px
-    }
-
-    .opt .tx {
-      flex: 1;
-      word-break: break-word
-    }
-
-    .opt.code .tx {
-      font-size: .88rem
-    }
-
-    .opt[disabled] {
-      cursor: default
-    }
-
-    .opt.sel {
-      border-color: var(--azul);
-      background: var(--azul3)
-    }
-
-    .opt.sel .l {
-      background: var(--azul);
-      color: #fff
-    }
-
-    .opt.right {
-      border-color: var(--ok);
-      background: var(--okbg)
-    }
-
-    .opt.right .l {
-      background: var(--ok);
-      color: #fff
-    }
-
-    .opt.wrong {
-      border-color: var(--er);
-      background: var(--erbg)
-    }
-
-    .opt.wrong .l {
-      background: var(--er);
-      color: #fff
-    }
-
-    .tfrow {
-      display: flex;
-      gap: 10px;
-      flex-wrap: wrap
-    }
-
-    .tfrow .opt {
-      width: auto;
-      min-width: 150px;
-      justify-content: center
-    }
-
-    .fill {
-      display: flex;
-      gap: 8px;
-      align-items: center;
-      flex-wrap: wrap;
-      background: #0F2A47;
-      color: #E6F0FF;
-      border-radius: 10px;
-      padding: 12px 14px;
-      font-size: .93rem;
-      margin: 6px 0 10px
-    }
-
-    .fill input {
-      font: inherit;
-      background: #fff;
-      color: #0B3A6B;
-      border: 2px solid var(--lar);
-      border-radius: 6px;
-      padding: 3px 8px;
-      min-width: 130px;
-      width: 150px
-    }
-
-    .fill .blank {
-      display: inline-block;
-      min-width: 110px;
-      text-align: center;
-      border-bottom: 2px solid var(--lar);
-      color: #FFC36B;
-      font-weight: 700;
-      padding: 0 6px
-    }
-
-    .fill .blank.right {
-      color: #7BE0A6
-    }
-
-    .fill .blank.wrong {
-      color: #FF9D96
-    }
-
-    .exp {
-      margin-top: 10px;
-      border-left: 4px solid var(--azul);
-      background: var(--azul3);
-      border-radius: 0 10px 10px 0;
-      padding: 9px 14px;
-      font-size: .93rem
-    }
-
-    .q.ok .exp {
-      border-left-color: var(--ok);
-      background: var(--okbg)
-    }
-
-    .q.er .exp {
-      border-left-color: var(--er);
-      background: var(--erbg)
-    }
-
-    .exp b.v {
-      display: block;
-      margin-bottom: 2px
-    }
-
-    .desafio {
-      border: 2px solid var(--lar);
-      background: var(--lar3)
-    }
-
-    .desafio h3 {
-      color: var(--lar2)
-    }
-
-    .desafio ol {
-      margin: .4rem 0 .8rem;
-      padding-left: 1.3rem
-    }
-
-    .desafio li {
-      margin: .25rem 0
-    }
-
-    .desafio details {
-      background: #fff;
-      border: 1px solid #F0D3A3;
-      border-radius: 10px;
-      padding: 8px 12px;
-      margin-top: 8px
-    }
-
-    .desafio summary {
-      cursor: pointer;
-      font-weight: 700;
-      color: var(--azul)
-    }
-
-    .done {
-      display: flex;
-      gap: 8px;
-      align-items: center;
-      margin-top: 10px;
-      font-weight: 600;
-      color: var(--azul2)
-    }
-
-    .done input {
-      width: 18px;
-      height: 18px;
-      accent-color: var(--lar)
-    }
-
-    .pager {
-      display: flex;
-      justify-content: space-between;
-      gap: 10px;
-      margin-top: 6px;
-      flex-wrap: wrap
-    }
-
-    .foot {
-      margin-top: 28px;
-      font-size: .8rem;
-      color: #74849A;
-      text-align: center
-    }
-
-    svg.ch {
-      max-width: 100%;
-      height: auto;
-      background: #fff;
-      border: 1px solid #D5DEEA;
-      border-radius: 6px
-    }
-
-    .legend {
-      display: flex;
-      gap: 10px;
-      flex-wrap: wrap;
-      font-size: .8rem;
-      color: var(--mut)
-    }
-
-    @media(max-width:900px) {
-      .layout {
-        grid-template-columns: 1fr
-      }
-
-      .nav {
-        position: static;
-        display: flex;
-        overflow-x: auto;
-        gap: 4px;
-        padding: 6px;
-        max-height: none
-      }
-
-      .nav button {
-        flex: none;
-        width: auto;
-        white-space: nowrap
-      }
-
-      .nav .t {
-        max-width: 170px;
-        overflow: hidden;
-        text-overflow: ellipsis
-      }
-    }
-
-    @media(max-width:560px) {
-      .topbar .in {
-        flex-wrap: nowrap;
-        gap: 8px;
-        padding: 6px 12px
-      }
-
-      .pbar {
-        min-width: 40px
-      }
-
-      .stat {
-        font-size: .74rem
-      }
-
-      .topbar .btn.small {
-        padding: 4px 9px;
-        font-size: .78rem
-      }
-
-      .card {
-        padding: 14px
-      }
-
-      .hero .logo {
-        display: none
-      }
-
-      .opt {
-        padding: 8px 10px
-      }
-    }
-
-    @media print {
-
-      .topbar,
-      .nav,
-      .pager,
-      .noprint,
-      .btn {
-        display: none !important
-      }
-
-      body {
-        background: #fff
-      }
-
-      .card,
-      .q {
-        box-shadow: none;
-        break-inside: avoid
-      }
-
-      .layout {
-        display: block
-      }
-
-      .hero {
-        background: #fff !important;
-        color: #000;
-        border-bottom: 3px solid #F7941D
-      }
-
-      .hero p,
-      .chip {
-        color: #333
-      }
-    }
-  </style>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Revisão Final · Excel Profissional · Turma 7032</title>
+<meta name="description" content="Revisão final de Excel Profissional (24 h): resumos, exercícios com correção imediata e desafios práticos.">
+<style>
+:root{--azul:#004A8D;--azul2:#00366A;--azul3:#E8F0FA;--lar:#F7941D;--lar2:#B96800;--lar3:#FFF3E2;--bg:#F3F6FB;--card:#fff;--tx:#1B2A3B;--mut:#5B6B7D;--bd:#DCE4EF;
+--ok:#1E7B46;--okbg:#E6F5EC;--er:#B3261E;--erbg:#FDECEA;--sh:0 1px 2px rgba(0,40,90,.06),0 4px 14px rgba(0,40,90,.06)}
+*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--tx);font:16px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif}
+code,.mono,pre,.syn,.fill,.opt.code .tx,table.res td:first-child{font-family:Consolas,"SF Mono",Menlo,"Liberation Mono","DejaVu Sans Mono","Courier New",monospace;font-variant-ligatures:none;font-feature-settings:"liga" 0,"calt" 0}
+code{background:#EEF3FA;border:1px solid #DCE6F3;border-radius:5px;padding:.05em .38em;font-size:.88em;color:#0B3A6B;word-break:break-word}
+button{font:inherit;cursor:pointer}
+a{color:var(--azul)}
+.hero{background:linear-gradient(135deg,var(--azul) 0%,var(--azul2) 100%);color:#fff;border-bottom:5px solid var(--lar)}
+.hero .in{max-width:1180px;margin:0 auto;padding:28px 20px 26px;display:flex;gap:24px;align-items:center;flex-wrap:wrap}
+.hero .logo{width:64px;height:64px;border-radius:14px;background:var(--lar);display:grid;place-items:center;font-weight:800;font-size:30px;color:#fff;box-shadow:0 4px 12px rgba(0,0,0,.25);flex:none;letter-spacing:-1px}
+.hero h1{margin:0;font-size:clamp(1.45rem,3.2vw,2.1rem);line-height:1.15;letter-spacing:-.01em}
+.hero p{margin:.3rem 0 0;color:#CFE0F4;font-size:.98rem}
+.hero .chips{margin-top:12px;display:flex;gap:8px;flex-wrap:wrap}
+.chip{background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.28);border-radius:999px;padding:3px 12px;font-size:.84rem;color:#fff}
+.hero .grow{flex:1;min-width:260px}
+.btn{display:inline-flex;align-items:center;gap:8px;border:1px solid var(--azul);background:var(--azul);color:#fff;border-radius:10px;padding:9px 16px;font-weight:600;text-decoration:none;transition:.15s}
+.btn:hover{background:var(--azul2)}
+.btn.lar{background:var(--lar);border-color:var(--lar);color:#2A1700}.btn.lar:hover{background:#E8830A}
+.btn.ghost{background:#fff;color:var(--azul)}.btn.ghost:hover{background:var(--azul3)}
+.btn.small{padding:5px 12px;font-size:.88rem;border-radius:8px}
+.btn[disabled]{opacity:.5;cursor:not-allowed}
+.topbar{position:sticky;top:0;z-index:20;background:rgba(255,255,255,.96);backdrop-filter:blur(6px);border-bottom:1px solid var(--bd)}
+.topbar .in{max-width:1180px;margin:0 auto;padding:9px 20px;display:flex;gap:16px;align-items:center;flex-wrap:wrap}
+.pbar{flex:1;min-width:160px;height:10px;background:#E3EAF4;border-radius:99px;overflow:hidden}
+.pbar>i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--lar),#FFB854);border-radius:99px;transition:width .35s}
+.stat{font-size:.9rem;color:var(--mut);white-space:nowrap}.stat b{color:var(--azul)}
+.wrap{max-width:1180px;margin:0 auto;padding:22px 20px 60px}
+.layout{display:grid;grid-template-columns:270px 1fr;gap:24px;align-items:start}
+.nav{position:sticky;top:64px;background:var(--card);border:1px solid var(--bd);border-radius:14px;padding:8px;box-shadow:var(--sh);max-height:calc(100vh - 84px);overflow:auto}
+.nav button{width:100%;text-align:left;display:flex;gap:10px;align-items:center;border:0;background:transparent;border-radius:10px;padding:8px 10px;color:var(--tx);font-size:.93rem;line-height:1.25;border-left:4px solid transparent}
+.nav button:hover{background:var(--azul3)}
+.nav button.on{background:var(--azul3);border-left-color:var(--lar);font-weight:600}
+.nav .n{flex:none;width:26px;height:26px;border-radius:8px;background:var(--azul);color:#fff;display:grid;place-items:center;font-size:.8rem;font-weight:700}
+.nav .t{flex:1}.nav .sc{flex:none;font-size:.78rem;color:var(--mut);background:#EEF2F8;border-radius:99px;padding:1px 8px}
+.nav .sc.full{background:var(--okbg);color:var(--ok);font-weight:700}
+.card{background:var(--card);border:1px solid var(--bd);border-radius:14px;box-shadow:var(--sh);padding:18px 20px;margin-bottom:18px}
+.card h3{margin:0 0 8px;font-size:1.08rem;color:var(--azul)}
+.mh{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin-bottom:16px}
+.mh .num{width:46px;height:46px;border-radius:12px;background:var(--lar);color:#2A1700;font-weight:800;font-size:1.2rem;display:grid;place-items:center}
+.mh h2{margin:0;font-size:1.45rem;line-height:1.2;flex:1;min-width:200px;color:var(--azul2)}
+.pill{background:var(--azul3);color:var(--azul);border-radius:99px;padding:4px 14px;font-weight:700;font-size:.92rem}
+.pill.full{background:var(--okbg);color:var(--ok)}
+.syn{background:#0F2A47;color:#E6F0FF;border-radius:10px;padding:12px 14px;margin:10px 0 0;font-size:.88rem;line-height:1.75;overflow-x:auto}
+.syn div{white-space:pre-wrap}
+.syn b{color:#FFC36B}
+.ex{display:grid;gap:14px;grid-template-columns:minmax(0,auto) minmax(0,1fr);align-items:start}
+@media(max-width:820px){.ex{grid-template-columns:1fr}}
+table.xl{border-collapse:collapse;font-size:.88rem;background:#fff;border:1px solid #B9C6D8;max-width:100%}
+table.xl th,table.xl td{border:1px solid #D5DEEA;padding:3px 10px;min-width:54px;height:26px;white-space:nowrap}
+table.xl thead th{background:#EDF1F6;color:#5A6B80;font-weight:600;font-size:.76rem;text-align:center}
+table.xl tbody th{background:#EDF1F6;color:#5A6B80;font-weight:600;font-size:.76rem;text-align:center;min-width:28px;padding:3px 6px}
+table.xl td.num{text-align:right;font-variant-numeric:tabular-nums}
+table.xl tr.h td{background:#DCE8F6;font-weight:700;color:var(--azul2)}
+table.xl tr.hl td{background:#FDE0DE;color:#7A1510}
+table.xl td.e{background:#FAFAFA}
+.tw{overflow-x:auto;max-width:100%;padding-bottom:2px}
+.cap{font-size:.8rem;color:var(--mut);margin:0 0 4px}
+table.res{border-collapse:collapse;font-size:.88rem;width:100%}
+table.res th{background:var(--azul3);color:var(--azul2);text-align:left;padding:5px 10px}
+table.res td{border-bottom:1px solid var(--bd);padding:5px 10px;vertical-align:top}
+table.res td:first-child{font-size:.84rem;color:#0B3A6B;word-break:break-word}
+.note{font-size:.9rem;color:var(--mut);margin:.7rem 0 0}
+.q{border:1px solid var(--bd);border-radius:12px;padding:14px 16px;margin-bottom:14px;background:#fff}
+.q.ok{border-color:#9AD2B0;background:linear-gradient(#fff,#F6FCF8)}.q.er{border-color:#E8A8A3;background:linear-gradient(#fff,#FFF8F7)}
+.qh{display:flex;gap:8px;align-items:center;margin-bottom:6px;flex-wrap:wrap}
+.qn{font-weight:800;color:var(--azul)}.tag{font-size:.72rem;text-transform:uppercase;letter-spacing:.05em;background:#EEF2F8;color:var(--mut);border-radius:6px;padding:2px 8px;font-weight:700}
+.tag.b1{background:#E3F4EA;color:#1E7B46}.tag.b2{background:#FFF1DA;color:#9A5B00}.tag.b3{background:#FDE7E5;color:#A52019}
+.qt{margin:2px 0 10px}.q .tw{margin:6px 0 12px}
+.opts{display:grid;gap:8px}
+.opt{display:flex;gap:12px;align-items:flex-start;text-align:left;width:100%;border:1.5px solid var(--bd);background:#fff;border-radius:10px;padding:9px 12px;color:var(--tx);transition:.12s}
+.opt:hover:not([disabled]){border-color:var(--azul);background:var(--azul3)}
+.opt .l{flex:none;width:24px;height:24px;border-radius:7px;background:#EEF2F8;color:var(--azul);font-weight:800;font-size:.82rem;display:grid;place-items:center;margin-top:1px}
+.opt .tx{flex:1;word-break:break-word}.opt.code .tx{font-size:.88rem}
+.opt[disabled]{cursor:default}
+.opt.sel{border-color:var(--azul);background:var(--azul3)}.opt.sel .l{background:var(--azul);color:#fff}
+.opt.right{border-color:var(--ok);background:var(--okbg)}.opt.right .l{background:var(--ok);color:#fff}
+.opt.wrong{border-color:var(--er);background:var(--erbg)}.opt.wrong .l{background:var(--er);color:#fff}
+.tfrow{display:flex;gap:10px;flex-wrap:wrap}.tfrow .opt{width:auto;min-width:150px;justify-content:center}
+.fill{display:flex;gap:8px;align-items:center;flex-wrap:wrap;background:#0F2A47;color:#E6F0FF;border-radius:10px;padding:12px 14px;font-size:.93rem;margin:6px 0 10px}
+.fill input{font:inherit;background:#fff;color:#0B3A6B;border:2px solid var(--lar);border-radius:6px;padding:3px 8px;min-width:130px;width:150px}
+.fill .blank{display:inline-block;min-width:110px;text-align:center;border-bottom:2px solid var(--lar);color:#FFC36B;font-weight:700;padding:0 6px}
+.fill .blank.right{color:#7BE0A6}.fill .blank.wrong{color:#FF9D96}
+.exp{margin-top:10px;border-left:4px solid var(--azul);background:var(--azul3);border-radius:0 10px 10px 0;padding:9px 14px;font-size:.93rem}
+.q.ok .exp{border-left-color:var(--ok);background:var(--okbg)}.q.er .exp{border-left-color:var(--er);background:var(--erbg)}
+.exp b.v{display:block;margin-bottom:2px}
+.desafio{border:2px solid var(--lar);background:var(--lar3)}
+.desafio h3{color:var(--lar2)}.desafio ol{margin:.4rem 0 .8rem;padding-left:1.3rem}.desafio li{margin:.25rem 0}
+.desafio details{background:#fff;border:1px solid #F0D3A3;border-radius:10px;padding:8px 12px;margin-top:8px}
+.desafio summary{cursor:pointer;font-weight:700;color:var(--azul)}
+.done{display:flex;gap:8px;align-items:center;margin-top:10px;font-weight:600;color:var(--azul2)}
+.done input{width:18px;height:18px;accent-color:var(--lar)}
+.pager{display:flex;justify-content:space-between;gap:10px;margin-top:6px;flex-wrap:wrap}
+.foot{margin-top:28px;font-size:.8rem;color:#74849A;text-align:center}
+svg.ch{max-width:100%;height:auto;background:#fff;border:1px solid #D5DEEA;border-radius:6px}
+.legend{display:flex;gap:10px;flex-wrap:wrap;font-size:.8rem;color:var(--mut)}
+@media(max-width:900px){.layout{grid-template-columns:1fr}.nav{position:static;display:flex;overflow-x:auto;gap:4px;padding:6px;max-height:none}.nav button{flex:none;width:auto;white-space:nowrap}.nav .t{max-width:170px;overflow:hidden;text-overflow:ellipsis}}
+@media(max-width:560px){.topbar .in{flex-wrap:nowrap;gap:8px;padding:6px 12px}.pbar{min-width:40px}.stat{font-size:.74rem}.topbar .btn.small{padding:4px 9px;font-size:.78rem}.card{padding:14px}.hero .logo{display:none}.opt{padding:8px 10px}}
+@media print{.topbar,.nav,.pager,.noprint,.btn{display:none!important}body{background:#fff}.card,.q{box-shadow:none;break-inside:avoid}.layout{display:block}.hero{background:#fff!important;color:#000;border-bottom:3px solid #F7941D}.hero p,.chip{color:#333}}
+</style>
 </head>
-
 <body>
-  <header class="hero">
-    <div class="in">
-      <div class="logo" aria-hidden="true">X</div>
-      <div class="grow">
-        <h1>Revisão Final · Excel Profissional</h1>
-        <p>Excel Profissional · SENAC LINDÓIA, Porto Alegre · Prof. Jeferson Tigik</p>
-        <div class="chips"><span class="chip">15 módulos</span><span class="chip">55 questões com correção
-            imediata</span><span class="chip">15 desafios práticos</span><span class="chip">Excel em português</span>
-        </div>
-      </div>
-    </div>
-  </header>
-  <div class="topbar">
-    <div class="in">
-      <div class="pbar" role="progressbar" aria-label="Progresso da revisão"><i id="bar"></i></div>
-      <div class="stat" id="st"></div><button class="btn ghost small" id="redoAll" type="button">↻ Refazer tudo</button>
-    </div>
-  </div>
-  <div class="wrap">
-    <div class="layout" id="main">
-      <nav class="nav" id="nav" aria-label="Módulos"></nav>
-      <main id="content"></main>
-    </div>
-    <p class="foot">Material de apoio · A correção é feita no navegador e nenhuma resposta é enviada ou
-      armazenada.</p>
-  </div>
-  <script>
-    const MODS = [{
-      "id": "m01",
-      "n": 1,
-      "titulo": "Interface e boas práticas",
-      "icone": "🧭",
-      "resumo": "A <b>pasta de trabalho<\/b> (arquivo .xlsx) reúne <b>planilhas<\/b> (abas); cada uma tem <b>células<\/b> identificadas por coluna + linha (B3). A <b>Caixa de Nome<\/b> mostra/seleciona endereços e a <b>Barra de Fórmulas<\/b> exibe o conteúdo real da célula. Toda fórmula começa com <code>=<\/code>. Uma base de dados bem montada tem <b>cabeçalho único na linha 1<\/b>, <b>uma informação por coluna<\/b>, sem linhas/colunas em branco e sem células mescladas.",
-      "sintaxe": ["=função(argumento1; argumento2; ...)",
-        "Atalhos: Ctrl+T (Tabela) · Ctrl+Shift+L (filtro) · F2 (editar célula) · F4 (travar referência) · Alt+= (autosoma) · Ctrl+; (data fixa de hoje)"
-      ],
-      "ex": {
-        "titulo": "Base bem organizada",
-        "nota": "Cabeçalho na linha 1, um registro por linha, um tipo de dado por coluna: pronta para filtros, Tabelas e Tabelas Dinâmicas.",
-        "tbl": "<div class=\"tw\"><table class=\"xl\"><thead><tr><th><\/th><th>A<\/th><th>B<\/th><th>C<\/th><th>D<\/th><\/tr><\/thead><tbody><tr class=\"h\"><th>1<\/th><td>Pedido<\/td><td>Data<\/td><td>Vendedor<\/td><td>Valor<\/td><\/tr><tr><th>2<\/th><td class=\"num\">1001<\/td><td class=\"num\">02/03/2026<\/td><td>Ana<\/td><td class=\"num\">1200<\/td><\/tr><tr><th>3<\/th><td class=\"num\">1002<\/td><td class=\"num\">03/03/2026<\/td><td>Bruno<\/td><td class=\"num\">850<\/td><\/tr><tr><th>4<\/th><td class=\"num\">1003<\/td><td class=\"num\">03/03/2026<\/td><td>Ana<\/td><td class=\"num\">430<\/td><\/tr><\/tbody><\/table><\/div>",
-        "calc": [],
-        "linhas": []
-      },
-      "q": [{
-        "t": "mc",
-        "q": "Qual característica torna uma base de dados <b>mais fácil<\/b> de filtrar, classificar e resumir?",
-        "e": "Ferramentas como Tabela, Filtro e Tabela Dinâmica reconhecem uma região contínua com cabeçalhos. Células mescladas, linhas em branco e subtotais manuais “quebram” essa região.",
-        "code": false,
-        "opts": ["Cabeçalho na linha 1, uma informação por coluna e nenhuma linha em branco entre os registros",
-          "Células mescladas sobre cada grupo de colunas",
-          "Uma linha em branco entre cada registro, para facilitar a leitura",
-          "Subtotais digitados no meio dos dados"
-        ],
-        "a": 0
-      }, {
-        "t": "tf",
-        "q": "<code>Ctrl+;<\/code> e a função <code>=HOJE()<\/code> fazem a mesma coisa: ambos atualizam a data automaticamente sempre que o arquivo é aberto.",
-        "e": "Falso. <code>Ctrl+;<\/code> insere a data de hoje como valor <b>fixo<\/b>. Já <code>=HOJE()<\/code> é uma função volátil e se recalcula quando a planilha é aberta ou alterada.",
-        "code": false,
-        "a": false
-      }, {
-        "t": "mc",
-        "q": "Qual atalho insere automaticamente a fórmula de <b>SOMA<\/b> para as células vizinhas?",
-        "e": "<code>Alt+=<\/code> aciona a Autosoma, sugerindo o intervalo vizinho. Shift+F3 abre o assistente de função; os demais não têm esse efeito.",
-        "code": false,
-        "opts": ["Alt + =", "Ctrl + =", "Shift + F3", "Ctrl + Shift + S"],
-        "a": 0
-      }],
-      "des": {
-        "titulo": "Organize a base de Vendas",
-        "sheet": "Vendas",
-        "passos": [
-          "Abra a aba <b>Vendas<\/b>. Congele a linha do cabeçalho: <i>Exibir › Congelar Painéis › Congelar Linha Superior<\/i>.",
-          "Selecione todas as colunas e aplique <i>AutoAjuste da Largura da Coluna<\/i> (duplo clique na divisa entre as letras).",
-          "Digite <code>A1:L61<\/code> na <b>Caixa de Nome<\/b> e tecle Enter para selecionar a base inteira. Use <b>Ctrl+Fim<\/b> para ver a última célula."
-        ],
-        "solucao": "Depois de congelar o cabeçalho, role a planilha: a linha 1 permanece visível. A base tem 60 pedidos + 1 cabeçalho = linha 61.",
-        "checks": [{
-          "label": "Células preenchidas na coluna A (cabeçalho + pedidos) — é a última linha da base",
-          "f": "=CONT.VALORES(A:A)",
-          "exp": "61"
-        }],
-        "fills": []
-      }
-    }, {
-      "id": "m02",
-      "n": 2,
-      "titulo": "Referências relativas, absolutas e mistas",
-      "icone": "📌",
-      "resumo": "Ao copiar uma fórmula, as referências <b>relativas<\/b> (<code>B2<\/code>) se ajustam à nova posição. Com <code>$<\/code> a referência é <b>travada<\/b>: <code>$B$2<\/code> (absoluta: coluna e linha), <code>$B2<\/code> (mista: coluna travada) e <code>B$2<\/code> (mista: linha travada). A tecla <b>F4<\/b> alterna entre os quatro tipos enquanto você edita a fórmula.",
-      "sintaxe": ["B2  → relativa (muda coluna e linha)", "$B$2 → absoluta (nada muda)",
-        "$B2 / B$2 → mistas (trava só a coluna / só a linha)"
-      ],
-      "ex": {
-        "titulo": "Preço com taxa fixa",
-        "nota": "Em C2 digita-se <code>=B2*(1+$D$2)<\/code> e copia-se para baixo: B2 vira B3, B4…; <code>$D$2<\/code> permanece, pois todas as linhas usam a mesma taxa.",
-        "tbl": "<div class=\"tw\"><table class=\"xl\"><thead><tr><th><\/th><th>A<\/th><th>B<\/th><th>C<\/th><th>D<\/th><\/tr><\/thead><tbody><tr class=\"h\"><th>1<\/th><td>Item<\/td><td>Preço<\/td><td>Com taxa<\/td><td>Taxa<\/td><\/tr><tr><th>2<\/th><td>Caneta<\/td><td class=\"num\">10<\/td><td class=\"e\"><\/td><td class=\"num\">0,1<\/td><\/tr><tr><th>3<\/th><td>Caderno<\/td><td class=\"num\">20<\/td><td class=\"e\"><\/td><td class=\"e\"><\/td><\/tr><tr><th>4<\/th><td>Mochila<\/td><td class=\"num\">100<\/td><td class=\"e\"><\/td><td class=\"e\"><\/td><\/tr><\/tbody><\/table><\/div>",
-        "calc": [
-          ["=B2*(1+$D$2)", "11"],
-          ["=B3*(1+$D$2)", "22"],
-          ["=B4*(1+$D$2)", "110"]
-        ],
-        "linhas": []
-      },
-      "q": [{
-        "t": "mc",
-        "q": "Em <b>C2<\/b> está <code>=B2*$F$1<\/code>. Copiando C2 para <b>C3<\/b>, a fórmula resultante é:",
-        "e": "A referência relativa <code>B2<\/code> desce uma linha (B3); <code>$F$1<\/code> é absoluta e não muda.",
-        "code": true,
-        "opts": ["=B3*$F$1", "=B3*$F$2", "=B2*$F$1", "=B3*F2"],
-        "a": 0
-      }, {
-        "t": "mc",
-        "q": "Qual tecla alterna entre referência relativa, absoluta e mistas enquanto a fórmula está sendo editada?",
-        "e": "<b>F4<\/b> percorre $A$1 → A$1 → $A1 → A1. F2 só entra no modo de edição; F9 recalcula; F5 abre “Ir para”.",
-        "code": false,
-        "opts": ["F4", "F2", "F5", "F9"],
-        "a": 0
-      }, {
-        "t": "fill",
-        "q": "Em uma tabuada, os multiplicandos estão em <b>A2:A4<\/b> e os multiplicadores em <b>B1:D1<\/b>. Para que <b>uma única fórmula<\/b> em B2 funcione quando copiada para B2:D4, complete o 2º fator:",
-        "e": "A coluna A deve ficar travada ($A2) e a linha 1 também no 2º fator (B$1): ao copiar para a direita, B$1 vira C$1, D$1; ao copiar para baixo, a linha 1 permanece.",
-        "code": false,
-        "pre": "=$A2*",
-        "post": "",
-        "ans": ["B$1"]
-      }, {
-        "t": "tf",
-        "q": "A fórmula <code>=$A1+B$1<\/code> digitada em <b>C3<\/b> e copiada para <b>D4<\/b> vira <code>=$A2+C$1<\/code>.",
-        "e": "Verdadeiro. Ao mover uma coluna e uma linha: <code>$A1<\/code> mantém a coluna A e a linha avança (→ $A2); <code>B$1<\/code> avança a coluna e mantém a linha 1 (→ C$1).",
-        "code": false,
-        "a": true
-      }],
-      "des": {
-        "titulo": "Comissão com referência absoluta",
-        "sheet": "Vendas",
-        "passos": ["A coluna <b>J (Total)<\/b> já tem fórmulas. A taxa de comissão está na célula <b>P1<\/b> (3%).",
-          "Em <b>K2<\/b>, calcule a comissão do pedido multiplicando o Total pela taxa, <u>travando<\/u> a célula da taxa com <b>F4<\/b>.",
-          "Arraste a fórmula até a linha 61 e confira, em uma célula livre, a soma da coluna K."
-        ],
-        "solucao": "<code>=J2*$P$1<\/code> em K2, arrastada até K61. Sem o <code>$<\/code>, a referência P1 “andaria” para P2, P3… e as comissões ficariam zeradas.",
-        "checks": [{
-          "label": "Soma das comissões (K2:K61)",
-          "f": "=SOMA(K2:K61)",
-          "exp": "R$ 6.547,56"
-        }],
-        "fills": [{
-          "col": "K",
-          "f": "=J2*$P$1",
-          "r0": 2,
-          "r1": 61
-        }]
-      }
-    }, {
-      "id": "m03",
-      "n": 3,
-      "titulo": "Operadores e funções básicas",
-      "icone": "➕",
-      "resumo": "Operadores aritméticos: <code>+ − * / ^ %<\/code>; de texto: <code>&amp;<\/code>; de comparação: <code>= &lt; &gt; &lt;= &gt;= &lt;&gt;<\/code>. A ordem de cálculo é: <b>parênteses<\/b> → potência → multiplicação/divisão → soma/subtração. Funções básicas: <code>SOMA<\/code>, <code>MÉDIA<\/code>, <code>MÁXIMO<\/code>, <code>MÍNIMO<\/code>, <code>CONT.NÚM<\/code> (conta números), <code>CONT.VALORES<\/code> (conta células não vazias) e <code>ARRED<\/code>.",
-      "sintaxe": ["=SOMA(A1:A10)   =MÉDIA(A1:A10)   =MÁXIMO(A1:A10)   =MÍNIMO(A1:A10)",
-        "=CONT.NÚM(A1:A10)   =CONT.VALORES(A1:A10)   =ARRED(número; casas)"
-      ],
-      "ex": {
-        "titulo": "Funções sobre um mesmo intervalo",
-        "nota": "Células vazias e textos são ignorados por SOMA, MÉDIA e CONT.NÚM; CONT.VALORES conta o texto “n/d”, mas não a célula vazia.",
-        "tbl": "<div class=\"tw\"><table class=\"xl\"><thead><tr><th><\/th><th>A<\/th><\/tr><\/thead><tbody><tr class=\"h\"><th>1<\/th><td>Valor<\/td><\/tr><tr><th>2<\/th><td class=\"num\">120<\/td><\/tr><tr><th>3<\/th><td class=\"num\">80<\/td><\/tr><tr><th>4<\/th><td class=\"num\">100<\/td><\/tr><tr><th>5<\/th><td class=\"e\"><\/td><\/tr><tr><th>6<\/th><td>n/d<\/td><\/tr><\/tbody><\/table><\/div>",
-        "calc": [
-          ["=SOMA(A2:A6)", "300"],
-          ["=MÉDIA(A2:A6)", "100"],
-          ["=MÁXIMO(A2:A6)", "120"],
-          ["=CONT.NÚM(A2:A6)", "3"],
-          ["=CONT.VALORES(A2:A6)", "4"],
-          ["=ARRED(MÉDIA(A2:A4)/3;1)", "33,3"]
-        ],
-        "linhas": []
-      },
-      "q": [{
-        "t": "mc",
-        "q": "Qual é o resultado de <code>=2+3*2^2<\/code>?",
-        "e": "Primeiro a potência (2^2 = 4), depois a multiplicação (3×4 = 12) e por fim a soma (2+12 = 14). Para forçar outra ordem, use parênteses.",
-        "code": false,
-        "opts": ["14", "100", "16", "24"],
-        "a": 0
-      }, {
-        "t": "fx",
-        "q": "Com os dados ao lado, qual fórmula retorna <b>4<\/b> (conta células preenchidas, incluindo texto)?",
-        "e": "CONT.VALORES conta as 4 células não vazias (10, 20, “n/d”, 30). CONT.NÚM retornaria 3 (só números), SOMA 60 e MÉDIA 20.",
-        "code": true,
-        "tbl": "<div class=\"tw\"><table class=\"xl\"><thead><tr><th><\/th><th>A<\/th><\/tr><\/thead><tbody><tr><th>1<\/th><td class=\"num\">10<\/td><\/tr><tr><th>2<\/th><td class=\"num\">20<\/td><\/tr><tr><th>3<\/th><td class=\"e\"><\/td><\/tr><tr><th>4<\/th><td>n/d<\/td><\/tr><tr><th>5<\/th><td class=\"num\">30<\/td><\/tr><\/tbody><\/table><\/div>",
-        "opts": ["=CONT.VALORES(A1:A5)", "=CONT.NÚM(A1:A5)", "=SOMA(A1:A5)", "=MÉDIA(A1:A5)"],
-        "a": 0
-      }, {
-        "t": "fill",
-        "q": "Para arredondar o valor da célula <b>D2<\/b> para 2 casas decimais, complete a função:",
-        "e": "<code>ARRED(número; núm_dígitos)<\/code> arredonda pelo critério matemático. Variações: ARREDONDAR.PARA.CIMA e ARREDONDAR.PARA.BAIXO.",
-        "code": false,
-        "pre": "=",
-        "post": "(D2; 2)",
-        "ans": ["ARRED"]
-      }, {
-        "t": "tf",
-        "q": "A fórmula <code>=MÉDIA(A1:A5)<\/code> considera as células vazias do intervalo como se fossem zero.",
-        "e": "Falso. MÉDIA ignora células vazias e textos; só entra na conta o que é número. Um zero digitado, ao contrário, entra na média.",
-        "code": false,
-        "a": false
-      }],
-      "des": {
-        "titulo": "Estatísticas do estoque",
-        "sheet": "Estoque",
-        "passos": [
-          "Na aba <b>Estoque<\/b>, em células livres (a partir de <b>J10<\/b>), calcule o <b>maior<\/b> e o <b>menor<\/b> preço de venda (coluna G).",
-          "Calcule o preço de venda <b>médio<\/b>, arredondado para 2 casas decimais, e o número de produtos cadastrados.",
-          "Calcule também o total de unidades em estoque (coluna D)."
-        ],
-        "solucao": "Use MÁXIMO, MÍNIMO, ARRED(MÉDIA(...);2), CONT.VALORES e SOMA sobre os intervalos indicados.",
-        "checks": [{
-          "label": "Maior preço de venda",
-          "f": "=MÁXIMO(G2:G21)",
-          "exp": "R$ 2.240,00"
-        }, {
-          "label": "Menor preço de venda",
-          "f": "=MÍNIMO(G2:G21)",
-          "exp": "R$ 35,00"
-        }, {
-          "label": "Preço médio (2 casas)",
-          "f": "=ARRED(MÉDIA(G2:G21);2)",
-          "exp": "R$ 537,56"
-        }, {
-          "label": "Produtos cadastrados",
-          "f": "=CONT.VALORES(B2:B21)",
-          "exp": "20"
-        }, {
-          "label": "Total de unidades",
-          "f": "=SOMA(D2:D21)",
-          "exp": "642"
-        }],
-        "fills": []
-      }
-    }, {
-      "id": "m04",
-      "n": 4,
-      "titulo": "Funções lógicas",
-      "icone": "🔀",
-      "resumo": "<code>SE<\/code> escolhe entre dois resultados conforme um teste. <code>E<\/code> exige que <b>todas<\/b> as condições sejam verdadeiras; <code>OU<\/code> basta <b>uma<\/b>. Para mais de duas saídas, aninhe SE dentro de SE ou use <code>SES<\/code>, que testa na ordem e para no <b>primeiro verdadeiro<\/b>; o último par costuma ser <code>VERDADEIRO; padrão<\/code>.",
-      "sintaxe": ["=SE(teste; valor_se_verdadeiro; valor_se_falso)",
-        "=E(cond1; cond2; ...)   =OU(cond1; cond2; ...)",
-        "=SES(teste1; valor1; teste2; valor2; ...; VERDADEIRO; padrão)"
-      ],
-      "ex": {
-        "titulo": "Aprovação por nota e frequência",
-        "nota": "Com nota 7,2 e frequência 70%: só a nota basta no 1º teste; com E, as duas condições são exigidas (e a frequência falha).",
-        "tbl": "<div class=\"tw\"><table class=\"xl\"><thead><tr><th><\/th><th>A<\/th><th>B<\/th><\/tr><\/thead><tbody><tr class=\"h\"><th>1<\/th><td>Nota<\/td><td>Frequência<\/td><\/tr><tr><th>2<\/th><td class=\"num\">7,2<\/td><td class=\"num\">70<\/td><\/tr><\/tbody><\/table><\/div>",
-        "calc": [
-          ["=SE(A2>=7;\"Aprovado\";\"Reprovado\")", "Aprovado"],
-          ["=SE(E(A2>=7;B2>=75);\"Aprovado\";\"Reprovado\")", "Reprovado"],
-          ["=SE(OU(A2>=7;B2>=75);\"Aprovado\";\"Reprovado\")", "Aprovado"],
-          ["=SES(A2>=9;\"PD\";A2>=7;\"D\";VERDADEIRO;\"ED\")", "D"]
-        ],
-        "linhas": []
-      },
-      "q": [{
-        "t": "fx",
-        "q": "Regra: aprova quem tem <b>nota ≥ 6 e frequência ≥ 75<\/b>. Com <b>A2 = 6,5<\/b> e <b>B2 = 80<\/b>, qual fórmula retorna <b>\"Aprovado\"<\/b> aplicando a regra corretamente?",
-        "e": "A 2ª fórmula usa nota mínima errada (7) e devolve “Reprovado”; a 3ª tem os argumentos fora de ordem e devolve VERDADEIRO; na 4ª faltam aspas nos textos, gerando #NOME?.",
-        "code": true,
-        "tbl": "<div class=\"tw\"><table class=\"xl\"><thead><tr><th><\/th><th>A<\/th><th>B<\/th><\/tr><\/thead><tbody><tr class=\"h\"><th>1<\/th><td>Nota<\/td><td>Frequência<\/td><\/tr><tr><th>2<\/th><td class=\"num\">6,5<\/td><td class=\"num\">80<\/td><\/tr><\/tbody><\/table><\/div>",
-        "opts": ["=SE(E(A2>=6;B2>=75);\"Aprovado\";\"Reprovado\")",
-          "=SE(E(A2>=7;B2>=75);\"Aprovado\";\"Reprovado\")", "=SE(A2>=6;B2>=75;\"Aprovado\")",
-          "=SE(E(A2>=6;B2>=75);Aprovado;Reprovado)"
-        ],
-        "a": 0
-      }, {
-        "t": "mc",
-        "q": "Qual é a diferença entre as funções <b>E<\/b> e <b>OU<\/b>?",
-        "e": "E = “todas”; OU = “alguma”. Ambas aceitam várias condições (até 255 argumentos).",
-        "code": false,
-        "opts": ["E retorna verdadeiro só se todas as condições forem verdadeiras; OU, se pelo menos uma for",
-          "E soma os valores e OU subtrai", "E aceita apenas duas condições; OU aceita quantas quiser",
-          "Não há diferença: ambas são equivalentes"
-        ],
-        "a": 0
-      }, {
-        "t": "fill",
-        "q": "Complete o último par do SES, para que qualquer nota que não atendeu aos testes anteriores resulte em “ND”:",
-        "e": "O teste <code>VERDADEIRO<\/code> é sempre atendido, funcionando como o “senão” final do SES.",
-        "code": false,
-        "pre": "=SES(A2>=9;\"PD\"; A2>=7;\"D\"; A2>=4;\"ED\"; ",
-        "post": "; \"ND\")",
-        "ans": ["VERDADEIRO"]
-      }, {
-        "t": "tf",
-        "q": "Em um SE aninhado com faixas de nota, a <b>ordem<\/b> dos testes não altera o resultado.",
-        "e": "Falso. O Excel para no primeiro teste verdadeiro. Testando antes <code>A2&gt;=4<\/code> do que <code>A2&gt;=9<\/code>, uma nota 9,5 seria classificada como “ED”. Teste do critério mais exigente para o menos exigente.",
-        "code": false,
-        "a": false
-      }],
-      "des": {
-        "titulo": "Faixa e prioridade dos pedidos",
-        "sheet": "Vendas",
-        "passos": [
-          "Em <b>L2<\/b>, classifique o pedido pelo Total: <b>Alta<\/b> (≥ 5.000), <b>Média<\/b> (≥ 1.500) ou <b>Baixa<\/b>. Use SE aninhado e arraste até L61.",
-          "Em <b>M2<\/b>, escreva “Prioritário” se o pedido for da região <b>Sul<\/b> <u>e<\/u> tiver Total ≥ 2.000; caso contrário, “Normal”. Arraste até M61.",
-          "Conte quantos pedidos “Alta” e quantos “Prioritário” existem."
-        ],
-        "solucao": "<code>=SE(J2&gt;=5000;\"Alta\";SE(J2&gt;=1500;\"Média\";\"Baixa\"))<\/code> e <code>=SE(E(D2=\"Sul\";J2&gt;=2000);\"Prioritário\";\"Normal\")<\/code>. Alternativa com SES: <code>=SES(J2&gt;=5000;\"Alta\";J2&gt;=1500;\"Média\";VERDADEIRO;\"Baixa\")<\/code>.",
-        "checks": [{
-          "label": "Pedidos “Alta”",
-          "f": "=CONT.SE(L2:L61;\"Alta\")",
-          "exp": "17"
-        }, {
-          "label": "Pedidos “Média”",
-          "f": "=CONT.SE(L2:L61;\"Média\")",
-          "exp": "23"
-        }, {
-          "label": "Pedidos “Baixa”",
-          "f": "=CONT.SE(L2:L61;\"Baixa\")",
-          "exp": "20"
-        }, {
-          "label": "Pedidos “Prioritário”",
-          "f": "=CONT.SE(M2:M61;\"Prioritário\")",
-          "exp": "8"
-        }],
-        "fills": [{
-          "col": "L",
-          "f": "=SE(J2>=5000;\"Alta\";SE(J2>=1500;\"Média\";\"Baixa\"))",
-          "r0": 2,
-          "r1": 61
-        }, {
-          "col": "M",
-          "f": "=SE(E(D2=\"Sul\";J2>=2000);\"Prioritário\";\"Normal\")",
-          "r0": 2,
-          "r1": 61
-        }]
-      }
-    }, {
-      "id": "m05",
-      "n": 5,
-      "titulo": "Funções de procura",
-      "icone": "🔎",
-      "resumo": "<code>PROCV<\/code> procura na 1ª coluna da tabela e devolve outra coluna à <b>direita<\/b>; use <code>0<\/code> (ou FALSO) no último argumento para correspondência exata. <code>PROCX<\/code> é mais flexível: procura em qualquer direção, aceita um texto para “não encontrado” e não depende do número da coluna. <code>ÍNDICE<\/code> + <code>CORRESP<\/code> combinam: CORRESP descobre a <b>posição<\/b> e ÍNDICE devolve o valor dessa posição.",
-      "sintaxe": ["=PROCV(procurado; tabela; nº_coluna; 0)",
-        "=PROCX(procurado; matriz_procura; matriz_retorno; [se_não_encontrado]; [modo_corresp])",
-        "=ÍNDICE(matriz_retorno; CORRESP(procurado; matriz_procura; 0))"
-      ],
-      "ex": {
-        "titulo": "Consulta por código",
-        "nota": "Os quatro resultados vêm da mesma tabela. O PROCX da última linha mostra um texto próprio quando o código não existe.",
-        "tbl": "<div class=\"tw\"><table class=\"xl\"><thead><tr><th><\/th><th>A<\/th><th>B<\/th><th>C<\/th><\/tr><\/thead><tbody><tr class=\"h\"><th>1<\/th><td>Código<\/td><td>Produto<\/td><td>Preço<\/td><\/tr><tr><th>2<\/th><td class=\"num\">201<\/td><td>Pen drive<\/td><td class=\"num\">35<\/td><\/tr><tr><th>3<\/th><td class=\"num\">202<\/td><td>HD externo<\/td><td class=\"num\">320<\/td><\/tr><tr><th>4<\/th><td class=\"num\">203<\/td><td>Mouse<\/td><td class=\"num\">60<\/td><\/tr><\/tbody><\/table><\/div>",
-        "calc": [
-          ["=PROCV(202;A2:C4;3;0)", "320"],
-          ["=PROCX(203;A2:A4;B2:B4)", "Mouse"],
-          ["=ÍNDICE(C2:C4;CORRESP(201;A2:A4;0))", "35"],
-          ["=PROCX(999;A2:A4;B2:B4;\"Não achei\")", "Não achei"]
-        ],
-        "linhas": []
-      },
-      "q": [{
-        "t": "fx",
-        "q": "Qual fórmula retorna o <b>preço<\/b> do código <b>103<\/b>?",
-        "e": "O preço está na 3ª coluna do intervalo A2:C5. A opção 2 devolveria “Mochila”; a 3 procura 103 na coluna Produto (#N/D); a 4 aponta uma coluna inexistente (#REF!).",
-        "code": true,
-        "tbl": "<div class=\"tw\"><table class=\"xl\"><thead><tr><th><\/th><th>A<\/th><th>B<\/th><th>C<\/th><\/tr><\/thead><tbody><tr class=\"h\"><th>1<\/th><td>Código<\/td><td>Produto<\/td><td>Preço<\/td><\/tr><tr><th>2<\/th><td class=\"num\">101<\/td><td>Caneta<\/td><td class=\"num\">2,5<\/td><\/tr><tr><th>3<\/th><td class=\"num\">102<\/td><td>Caderno<\/td><td class=\"num\">18,9<\/td><\/tr><tr><th>4<\/th><td class=\"num\">103<\/td><td>Mochila<\/td><td class=\"num\">120<\/td><\/tr><tr><th>5<\/th><td class=\"num\">104<\/td><td>Lápis<\/td><td class=\"num\">1,2<\/td><\/tr><\/tbody><\/table><\/div>",
-        "opts": ["=PROCV(103;A2:C5;3;0)", "=PROCV(103;A2:C5;2;0)", "=PROCV(103;B2:C5;2;0)",
-          "=PROCV(103;A2:C5;4;0)"
-        ],
-        "a": 0
-      }, {
-        "t": "fx",
-        "q": "Você tem o <b>preço (120)<\/b> e quer o <b>nome<\/b> do produto, que está numa coluna <u>à esquerda<\/u> do preço. Qual fórmula funciona?",
-        "e": "O PROCV só devolve colunas à direita da coluna de procura. O PROCX permite informar separadamente onde procurar (C2:C5) e o que devolver (B2:B5). A 3ª opção inverte os intervalos.",
-        "code": true,
-        "tbl": "<div class=\"tw\"><table class=\"xl\"><thead><tr><th><\/th><th>A<\/th><th>B<\/th><th>C<\/th><\/tr><\/thead><tbody><tr class=\"h\"><th>1<\/th><td>Código<\/td><td>Produto<\/td><td>Preço<\/td><\/tr><tr><th>2<\/th><td class=\"num\">101<\/td><td>Caneta<\/td><td class=\"num\">2,5<\/td><\/tr><tr><th>3<\/th><td class=\"num\">102<\/td><td>Caderno<\/td><td class=\"num\">18,9<\/td><\/tr><tr><th>4<\/th><td class=\"num\">103<\/td><td>Mochila<\/td><td class=\"num\">120<\/td><\/tr><tr><th>5<\/th><td class=\"num\">104<\/td><td>Lápis<\/td><td class=\"num\">1,2<\/td><\/tr><\/tbody><\/table><\/div>",
-        "opts": ["=PROCX(120;C2:C5;B2:B5)", "=PROCV(120;B2:C5;1;0)", "=PROCX(120;B2:B5;C2:C5)",
-          "=PROCV(120;C2:C5;-1;0)"
-        ],
-        "a": 0
-      }, {
-        "t": "fill",
-        "q": "Complete a combinação para retornar o preço do código 102, usando a função que descobre a <b>posição<\/b> do valor na lista:",
-        "e": "<code>CORRESP(102; A2:A5; 0)<\/code> retorna 2 (segunda posição) e <code>ÍNDICE(C2:C5; 2)<\/code> devolve o valor da 2ª linha da coluna C.",
-        "code": false,
-        "pre": "=ÍNDICE(C2:C5; ",
-        "post": "(102; A2:A5; 0))",
-        "ans": ["CORRESP"]
-      }, {
-        "t": "tf",
-        "q": "Na função PROCV, se o 4º argumento for <b>omitido<\/b>, a procura é exata.",
-        "e": "Falso. Omitido, vale VERDADEIRO (aproximada): a tabela precisa estar em ordem crescente e o resultado pode ser um valor diferente do esperado. Para exata, use <code>0<\/code> ou <code>FALSO<\/code>.",
-        "code": false,
-        "a": false
-      }, {
-        "t": "mc",
-        "q": "Qual função retorna a <b>posição<\/b> (número) de um valor dentro de um intervalo?",
-        "e": "CORRESP devolve a posição; ÍNDICE faz o contrário (dada a posição, devolve o valor).",
-        "code": false,
-        "opts": ["CORRESP", "ÍNDICE", "PROCX", "DESLOC"],
-        "a": 0
-      }],
-      "des": {
-        "titulo": "Consulta de produtos por código",
-        "sheet": "Estoque",
-        "passos": [
-          "Na aba <b>Estoque<\/b>, a célula <b>K1<\/b> contém o código a consultar (1007). Em <b>K2<\/b>, traga o nome do produto com <b>PROCX<\/b>; em <b>K3<\/b>, o preço de venda.",
-          "Em <b>K4<\/b>, traga o fornecedor usando <b>ÍNDICE + CORRESP<\/b>.",
-          "Em <b>K6<\/b>, use PROCX com o 4º argumento para mostrar “Código inexistente” quando o código 9999 não existir."
-        ],
-        "solucao": "<code>=PROCX(K1;A2:A21;B2:B21)<\/code>, <code>=PROCX(K1;A2:A21;G2:G21)<\/code> e <code>=ÍNDICE(H2:H21;CORRESP(K1;A2:A21;0))<\/code>. O 4º argumento do PROCX é o texto exibido quando não há correspondência.",
-        "checks": [{
-          "label": "Produto do código 1007",
-          "f": "=PROCX(K1;A2:A21;B2:B21)",
-          "exp": "Cadeira"
-        }, {
-          "label": "Preço de venda do código 1007",
-          "f": "=PROCX(K1;A2:A21;G2:G21)",
-          "exp": "R$ 196,00"
-        }, {
-          "label": "Fornecedor (ÍNDICE+CORRESP)",
-          "f": "=ÍNDICE(H2:H21;CORRESP(K1;A2:A21;0))",
-          "exp": "InfoPampa"
-        }, {
-          "label": "Código 9999 (não existe)",
-          "f": "=PROCX(9999;A2:A21;B2:B21;\"Código inexistente\")",
-          "exp": "Código inexistente"
-        }],
-        "fills": []
-      }
-    }, {
-      "id": "m06",
-      "n": 6,
-      "titulo": "Funções condicionais",
-      "icone": "🎯",
-      "resumo": "Somam, contam e tiram média apenas das células que atendem a critérios. Os critérios com operador vão entre aspas (<code>\">100\"<\/code>) ou concatenados com uma célula (<code>\"&gt;=\"&amp;A1<\/code>). Curingas: <code>*<\/code> (vários caracteres) e <code>?<\/code> (um). <b>Cuidado com a ordem<\/b>: em SOMASE/MÉDIASE o intervalo de soma/média é o <b>último<\/b> argumento (opcional); em SOMASES/MÉDIASES é o <b>primeiro<\/b>.",
-      "sintaxe": [
-        "=SOMASE(intervalo; critério; [intervalo_soma])   =SOMASES(intervalo_soma; int1; crit1; int2; crit2; ...)",
-        "=CONT.SE(intervalo; critério)   =CONT.SES(int1; crit1; int2; crit2; ...)",
-        "=MÉDIASE(intervalo; critério; [intervalo_média])   =MÉDIASES(intervalo_média; int1; crit1; ...)"
-      ],
-      "ex": {
-        "titulo": "Vendas por região",
-        "nota": "Note que SOMASES começa pelo intervalo a somar (B2:B5), enquanto SOMASE termina com ele.",
-        "tbl": "<div class=\"tw\"><table class=\"xl\"><thead><tr><th><\/th><th>A<\/th><th>B<\/th><\/tr><\/thead><tbody><tr class=\"h\"><th>1<\/th><td>Região<\/td><td>Valor<\/td><\/tr><tr><th>2<\/th><td>Sul<\/td><td class=\"num\">100<\/td><\/tr><tr><th>3<\/th><td>Norte<\/td><td class=\"num\">200<\/td><\/tr><tr><th>4<\/th><td>Sul<\/td><td class=\"num\">300<\/td><\/tr><tr><th>5<\/th><td>Norte<\/td><td class=\"num\">50<\/td><\/tr><\/tbody><\/table><\/div>",
-        "calc": [
-          ["=SOMASE(A2:A5;\"Sul\";B2:B5)", "400"],
-          ["=CONT.SE(A2:A5;\"Norte\")", "2"],
-          ["=MÉDIASE(A2:A5;\"Sul\";B2:B5)", "200"],
-          ["=SOMASES(B2:B5;A2:A5;\"Norte\";B2:B5;\">100\")", "200"],
-          ["=CONT.SES(A2:A5;\"Sul\";B2:B5;\">=100\")", "2"]
-        ],
-        "linhas": []
-      },
-      "q": [{
-        "t": "fx",
-        "q": "Qual fórmula retorna o total vendido pela <b>Ana<\/b> na região <b>Sul<\/b> (2.200)?",
-        "e": "SOMASES: primeiro o intervalo a somar, depois pares intervalo/critério. A 2ª soma todo o Sul (3.000), a 3ª, tudo da Ana (2.900) e a 4ª soma uma coluna de texto (resultado 0).",
-        "code": true,
-        "tbl": "<div class=\"tw\"><table class=\"xl\"><thead><tr><th><\/th><th>A<\/th><th>B<\/th><th>C<\/th><\/tr><\/thead><tbody><tr class=\"h\"><th>1<\/th><td>Região<\/td><td>Vendedor<\/td><td>Valor<\/td><\/tr><tr><th>2<\/th><td>Sul<\/td><td>Ana<\/td><td class=\"num\">1000<\/td><\/tr><tr><th>3<\/th><td>Sudeste<\/td><td>Bruno<\/td><td class=\"num\">1500<\/td><\/tr><tr><th>4<\/th><td>Sul<\/td><td>Carla<\/td><td class=\"num\">800<\/td><\/tr><tr><th>5<\/th><td>Sul<\/td><td>Ana<\/td><td class=\"num\">1200<\/td><\/tr><tr><th>6<\/th><td>Sudeste<\/td><td>Ana<\/td><td class=\"num\">700<\/td><\/tr><tr><th>7<\/th><td>Nordeste<\/td><td>Bruno<\/td><td class=\"num\">900<\/td><\/tr><\/tbody><\/table><\/div>",
-        "opts": ["=SOMASES(C2:C7;A2:A7;\"Sul\";B2:B7;\"Ana\")", "=SOMASE(A2:A7;\"Sul\";C2:C7)",
-          "=SOMASE(B2:B7;\"Ana\";C2:C7)", "=SOMASES(A2:A7;B2:B7;\"Ana\";A2:A7;\"Sul\")"
-        ],
-        "a": 0
-      }, {
-        "t": "fx",
-        "q": "Quantas vendas têm valor <b>maior que 900<\/b> (estritamente)?",
-        "e": "São 1.000, 1.500 e 1.200 → 3. Com “>=900” o valor 900 também entraria (4); “900” conta só os iguais a 900 (1); SOMASE soma em vez de contar (3.700).",
-        "code": true,
-        "tbl": "<div class=\"tw\"><table class=\"xl\"><thead><tr><th><\/th><th>A<\/th><th>B<\/th><th>C<\/th><\/tr><\/thead><tbody><tr class=\"h\"><th>1<\/th><td>Região<\/td><td>Vendedor<\/td><td>Valor<\/td><\/tr><tr><th>2<\/th><td>Sul<\/td><td>Ana<\/td><td class=\"num\">1000<\/td><\/tr><tr><th>3<\/th><td>Sudeste<\/td><td>Bruno<\/td><td class=\"num\">1500<\/td><\/tr><tr><th>4<\/th><td>Sul<\/td><td>Carla<\/td><td class=\"num\">800<\/td><\/tr><tr><th>5<\/th><td>Sul<\/td><td>Ana<\/td><td class=\"num\">1200<\/td><\/tr><tr><th>6<\/th><td>Sudeste<\/td><td>Ana<\/td><td class=\"num\">700<\/td><\/tr><tr><th>7<\/th><td>Nordeste<\/td><td>Bruno<\/td><td class=\"num\">900<\/td><\/tr><\/tbody><\/table><\/div>",
-        "opts": ["=CONT.SE(C2:C7;\">900\")", "=CONT.SE(C2:C7;\">=900\")", "=CONT.SE(C2:C7;900)",
-          "=SOMASE(C2:C7;\">900\")"
-        ],
-        "a": 0
-      }, {
-        "t": "fill",
-        "q": "Complete para obter a <b>média<\/b> dos valores da região Sul:",
-        "e": "MÉDIASE(intervalo_critério; critério; intervalo_média). Para a base acima: (1000+800+1200)/3 = 1.000.",
-        "code": false,
-        "pre": "=",
-        "post": "(A2:A7; \"Sul\"; C2:C7)",
-        "ans": ["MÉDIASE", "MEDIASE"]
-      }, {
-        "t": "tf",
-        "q": "Em <b>SOMASE<\/b> o intervalo de soma é o último argumento (opcional); já em <b>SOMASES<\/b> ele é o primeiro.",
-        "e": "Verdadeiro — pegadinha clássica. SOMASE(critério_int; critério; soma_int) × SOMASES(soma_int; critério_int1; critério1; ...).",
-        "code": false,
-        "a": true
-      }, {
-        "t": "mc",
-        "q": "Qual critério, usado em <code>CONT.SE<\/code>, conta os nomes que <b>começam com \"Ca\"<\/b>?",
-        "e": "O curinga <code>*<\/code> substitui qualquer quantidade de caracteres. <code>?<\/code> substitui exatamente um (Ca? só pegaria “Cal”, “Cao”…).",
-        "code": false,
-        "opts": ["\"Ca*\"", "\"Ca?\"", "\"%Ca\"", "\"Ca#\""],
-        "a": 0
-      }],
-      "des": {
-        "titulo": "Resumos condicionais das vendas",
-        "sheet": "Vendas",
-        "passos": [
-          "Na aba <b>Vendas<\/b>, em células livres (a partir de <b>R2<\/b>), calcule o total vendido na região <b>Sul<\/b> na categoria <b>Periféricos<\/b> (SOMASES).",
-          "Conte os pedidos da região <b>Nordeste<\/b> com Total acima de 2.000 (CONT.SES).",
-          "Calcule o ticket médio dos pedidos de <b>Ana Souza<\/b> (MÉDIASE) e o total de unidades de <b>Notebook<\/b> vendidas (SOMASE)."
-        ],
-        "solucao": "Atenção à ordem dos argumentos: em SOMASES e MÉDIASES o intervalo de soma/média vem <b>primeiro<\/b>; em SOMASE e MÉDIASE ele vem <b>por último<\/b>.",
-        "checks": [{
-          "label": "Total Sul × Periféricos",
-          "f": "=SOMASES(J2:J61;D2:D61;\"Sul\";F2:F61;\"Periféricos\")",
-          "exp": "R$ 5.572,00"
-        }, {
-          "label": "Pedidos do Nordeste acima de 2.000",
-          "f": "=CONT.SES(D2:D61;\"Nordeste\";J2:J61;\">2000\")",
-          "exp": "12"
-        }, {
-          "label": "Ticket médio de Ana Souza",
-          "f": "=MÉDIASE(C2:C61;\"Ana Souza\";J2:J61)",
-          "exp": "R$ 2.827,50"
-        }, {
-          "label": "Unidades de Notebook",
-          "f": "=SOMASE(E2:E61;\"Notebook\";G2:G61)",
-          "exp": "26"
-        }],
-        "fills": []
-      }
-    }, {
-      "id": "m07",
-      "n": 7,
-      "titulo": "Funções de texto",
-      "icone": "🔤",
-      "resumo": "Extraem, limpam e combinam textos. <code>ESQUERDA<\/code>, <code>DIREITA<\/code> e <code>EXT.TEXTO<\/code> cortam trechos; <code>ARRUMAR<\/code> remove espaços extras (início, fim e duplicados no meio); <code>MAIÚSCULA<\/code>, <code>MINÚSCULA<\/code> e <code>PRI.MAIÚSCULA<\/code> padronizam a caixa; <code>CONCAT<\/code> ou <code>&amp;<\/code> juntam; <code>TEXTO(valor; formato)<\/code> converte para texto com formatação (<code>\"0000\"<\/code>, <code>\"dd/mm/aaaa\"<\/code>).",
-      "sintaxe": ["=ESQUERDA(texto; n)   =DIREITA(texto; n)   =EXT.TEXTO(texto; início; n)   =NÚM.CARACT(texto)",
-        "=ARRUMAR(texto)   =MAIÚSCULA(texto)   =PRI.MAIÚSCULA(texto)",
-        "=CONCAT(a; b; ...)  ou  =a&b      =TEXTO(valor; \"formato\")"
-      ],
-      "ex": {
-        "titulo": "Limpando e extraindo",
-        "nota": "Funções podem ser combinadas: o resultado de ARRUMAR entra como argumento de PRI.MAIÚSCULA.",
-        "tbl": "<div class=\"tw\"><table class=\"xl\"><thead><tr><th><\/th><th>A<\/th><th>B<\/th><\/tr><\/thead><tbody><tr class=\"h\"><th>1<\/th><td>Nome<\/td><td>Telefone<\/td><\/tr><tr><th>2<\/th><td>  ana LUIZA  <\/td><td>(51) 99999-0000<\/td><\/tr><\/tbody><\/table><\/div>",
-        "calc": [
-          ["=ARRUMAR(A2)", "ana LUIZA"],
-          ["=PRI.MAIÚSCULA(ARRUMAR(A2))", "Ana Luiza"],
-          ["=ESQUERDA(B2;4)", "(51)"],
-          ["=EXT.TEXTO(B2;2;2)", "51"],
-          ["=DIREITA(B2;4)", "0000"],
-          ["=NÚM.CARACT(B2)", "15"],
-          ["=TEXTO(7;\"000\")", "007"]
-        ],
-        "linhas": []
-      },
-      "q": [{
-        "t": "fx",
-        "q": "Com <b>A2 = \"Carlos Eduardo\"<\/b>, qual fórmula retorna as 3 primeiras letras em maiúsculas: <b>CAR<\/b>?",
-        "e": "A 2ª opção passa 2 argumentos à MAIÚSCULA (erro); a 3ª pega as 3 últimas letras (“RDO”) e a 4ª devolveria “Car”.",
-        "code": true,
-        "tbl": "<div class=\"tw\"><table class=\"xl\"><thead><tr><th><\/th><th>A<\/th><\/tr><\/thead><tbody><tr class=\"h\"><th>1<\/th><td>Nome<\/td><\/tr><tr><th>2<\/th><td>Carlos Eduardo<\/td><\/tr><\/tbody><\/table><\/div>",
-        "opts": ["=MAIÚSCULA(ESQUERDA(A2;3))", "=ESQUERDA(MAIÚSCULA(A2;3))", "=MAIÚSCULA(DIREITA(A2;3))",
-          "=PRI.MAIÚSCULA(ESQUERDA(A2;3))"
-        ],
-        "a": 0
-      }, {
-        "t": "fx",
-        "q": "Com <b>A2 = 42<\/b>, qual fórmula gera o código <b>PED-0042<\/b>?",
-        "e": "O formato <code>\"0000\"<\/code> completa com zeros à esquerda. <code>\"####\"<\/code> não preenche zeros (PED-42); a 2ª dá PED-42 e a 4ª, PED-420000.",
-        "code": true,
-        "tbl": "<div class=\"tw\"><table class=\"xl\"><thead><tr><th><\/th><th>A<\/th><\/tr><\/thead><tbody><tr class=\"h\"><th>1<\/th><td>Nº<\/td><\/tr><tr><th>2<\/th><td class=\"num\">42<\/td><\/tr><\/tbody><\/table><\/div>",
-        "opts": ["=\"PED-\"&TEXTO(A2;\"0000\")", "=\"PED-\"&A2", "=\"PED-\"&TEXTO(A2;\"####\")",
-          "=CONCAT(\"PED-\";A2*10000)"
-        ],
-        "a": 0
-      }, {
-        "t": "fill",
-        "q": "Para extrair o DDD “51” de <b>A2 = \"(51) 99999-0000\"<\/b>, complete a posição inicial:",
-        "e": "O texto começa com “(” na posição 1; o DDD começa na posição 2 e tem 2 caracteres.",
-        "code": false,
-        "pre": "=EXT.TEXTO(A2; ",
-        "post": "; 2)",
-        "ans": ["2"]
-      }, {
-        "t": "tf",
-        "q": "A função <b>ARRUMAR<\/b> remove <u>todos<\/u> os espaços do texto, inclusive os que ficam entre as palavras.",
-        "e": "Falso. ARRUMAR remove espaços no início e no fim e reduz os espaços repetidos entre palavras a um só. Para tirar todos, use <code>SUBSTITUIR(A2;\" \";\"\")<\/code>.",
-        "code": false,
-        "a": false
-      }],
-      "des": {
-        "titulo": "Limpeza de nomes e códigos",
-        "sheet": "Textos",
-        "passos": [
-          "Na aba <b>Textos<\/b>, a coluna A tem nomes “sujos” (espaços extras, maiúsculas e minúsculas misturadas). Em <b>C2<\/b>, deixe o nome limpo e com iniciais maiúsculas.",
-          "O código da coluna B tem o formato <code>REG-NNNN-UF<\/code>. Extraia a região (<b>D<\/b>, 3 primeiras letras), o número (<b>E<\/b>, 4 dígitos do meio) e a UF (<b>F<\/b>, 2 últimas letras).",
-          "Arraste as fórmulas até a linha 9."
-        ],
-        "solucao": "<code>=PRI.MAIÚSCULA(ARRUMAR(A2))<\/code>, <code>=ESQUERDA(B2;3)<\/code>, <code>=EXT.TEXTO(B2;5;4)<\/code>, <code>=DIREITA(B2;2)<\/code>.",
-        "checks": [{
-          "label": "C2 – nome limpo",
-          "f": "=C2",
-          "exp": "João Da Silva"
-        }, {
-          "label": "C3 – nome limpo",
-          "f": "=C3",
-          "exp": "Maria Oliveira"
-        }, {
-          "label": "E2 – número do código",
-          "f": "=E2",
-          "exp": "0042"
-        }, {
-          "label": "Região-UF da linha 2",
-          "f": "=D2&\"-\"&F2",
-          "exp": "SUL-RS"
-        }],
-        "fills": [{
-          "col": "C",
-          "f": "=PRI.MAIÚSCULA(ARRUMAR(A2))",
-          "r0": 2,
-          "r1": 9
-        }, {
-          "col": "D",
-          "f": "=ESQUERDA(B2;3)",
-          "r0": 2,
-          "r1": 9
-        }, {
-          "col": "E",
-          "f": "=EXT.TEXTO(B2;5;4)",
-          "r0": 2,
-          "r1": 9
-        }, {
-          "col": "F",
-          "f": "=DIREITA(B2;2)",
-          "r0": 2,
-          "r1": 9
-        }]
-      }
-    }, {
-      "id": "m08",
-      "n": 8,
-      "titulo": "Funções de data",
-      "icone": "📅",
-      "resumo": "O Excel guarda datas como <b>números seriais<\/b> (dias desde 1900) — por isso é possível somar e subtrair datas. <code>HOJE()<\/code> e <code>AGORA()<\/code> são voláteis. <code>DATA(ano; mês; dia)<\/code> monta uma data; <code>ANO<\/code>, <code>MÊS<\/code> e <code>DIA<\/code> extraem partes; <code>DATADIF(início; fim; unidade)<\/code> calcula intervalos completos (\"Y\" anos, \"M\" meses, \"D\" dias); <code>FIMMÊS<\/code> devolve o último dia do mês; <code>DIA.DA.SEMANA(data; 2)<\/code>, com tipo 2, numera de segunda (1) a domingo (7).",
-      "sintaxe": ["=HOJE()   =DATA(ano; mês; dia)   =ANO(data)   =MÊS(data)   =DIA(data)",
-        "=DATADIF(início; fim; \"Y\" | \"M\" | \"D\" | \"YM\")",
-        "=FIMMÊS(data; meses)   =DIA.DA.SEMANA(data; 2)   =DIATRABALHOTOTAL(início; fim)"
-      ],
-      "ex": {
-        "titulo": "Trabalhando com uma data",
-        "nota": "15/03/2026 é um domingo (tipo 2 → 7). DATADIF conta apenas meses <u>completos<\/u>: de 15/03 a 01/12 são 8 meses.",
-        "tbl": "<div class=\"tw\"><table class=\"xl\"><thead><tr><th><\/th><th>A<\/th><\/tr><\/thead><tbody><tr class=\"h\"><th>1<\/th><td>Data<\/td><\/tr><tr><th>2<\/th><td class=\"num\">15/03/2026<\/td><\/tr><\/tbody><\/table><\/div>",
-        "calc": [
-          ["=ANO(A2)", "2026"],
-          ["=MÊS(A2)", "3"],
-          ["=DIA(A2)", "15"],
-          ["=A2+30", "14/04/2026"],
-          ["=DATADIF(A2;DATA(2026;12;1);\"M\")", "8"],
-          ["=FIMMÊS(A2;0)", "31/03/2026"],
-          ["=DIA.DA.SEMANA(A2;2)", "7"]
-        ],
-        "linhas": []
-      },
-      "q": [{
-        "t": "fx",
-        "q": "<b>A2 = 15/12/2020<\/b> (admissão) e <b>B2 = 01/12/2026<\/b> (referência). Qual fórmula retorna os <b>anos completos<\/b> de casa?",
-        "e": "Faltam 14 dias para completar 6 anos: o resultado correto é 5. A subtração dos anos dá 6 (ignora dia e mês); <code>B2-A2<\/code> dá dias; e a ordem invertida causa #NÚM!.",
-        "code": true,
-        "tbl": "<div class=\"tw\"><table class=\"xl\"><thead><tr><th><\/th><th>A<\/th><th>B<\/th><\/tr><\/thead><tbody><tr class=\"h\"><th>1<\/th><td>Admissão<\/td><td>Referência<\/td><\/tr><tr><th>2<\/th><td class=\"num\">15/12/2020<\/td><td class=\"num\">01/12/2026<\/td><\/tr><\/tbody><\/table><\/div>",
-        "opts": ["=DATADIF(A2;B2;\"Y\")", "=ANO(B2)-ANO(A2)", "=B2-A2", "=DATADIF(B2;A2;\"Y\")"],
-        "a": 0
-      }, {
-        "t": "fx",
-        "q": "Com <b>A2 = 10/02/2026<\/b>, qual fórmula retorna o <b>último dia do mês<\/b> (28/02/2026)?",
-        "e": "FIMMÊS(data; 0) fica no mesmo mês. Com 1 vai para março (31/03); DATA(...;31) em fevereiro “transborda” para 03/03; e A2+30 resulta em 12/03.",
-        "code": true,
-        "tbl": "<div class=\"tw\"><table class=\"xl\"><thead><tr><th><\/th><th>A<\/th><\/tr><\/thead><tbody><tr class=\"h\"><th>1<\/th><td>Data<\/td><\/tr><tr><th>2<\/th><td class=\"num\">10/02/2026<\/td><\/tr><\/tbody><\/table><\/div>",
-        "opts": ["=FIMMÊS(A2;0)", "=FIMMÊS(A2;1)", "=DATA(ANO(A2);MÊS(A2);31)", "=A2+30"],
-        "a": 0
-      }, {
-        "t": "fill",
-        "q": "Para montar a data 25/12/2026 a partir de ano em A1, mês em B1 e dia em C1, complete:",
-        "e": "<code>DATA(ano; mês; dia)<\/code> cria uma data válida. Funciona também com somas: DATA(2026; 12+2; 1) devolve 01/02/2027.",
-        "code": false,
-        "pre": "=",
-        "post": "(A1; B1; C1)",
-        "ans": ["DATA"]
-      }, {
-        "t": "tf",
-        "q": "A função <code>=HOJE()<\/code> só é atualizada se o usuário pressionar F9.",
-        "e": "Falso. HOJE() é volátil: recalcula ao abrir o arquivo e a cada recálculo da planilha, sem precisar de F9 (a menos que o cálculo esteja em modo manual).",
-        "code": false,
-        "a": false
-      }],
-      "des": {
-        "titulo": "Tempo de casa dos funcionários",
-        "sheet": "Funcionários",
-        "passos": [
-          "Na aba <b>Funcionários<\/b>, a data de referência está em <b>K1<\/b> (01/12/2026). Em <b>H2<\/b>, calcule os <b>anos completos<\/b> de casa com DATADIF e arraste até a linha 25.",
-          "Conte quantos funcionários têm 5 anos ou mais de casa.",
-          "Em uma célula livre, descubra o último dia do mês de admissão do 1º funcionário (FIMMÊS) e em que dia da semana ele foi admitido (DIA.DA.SEMANA com tipo 2: segunda = 1)."
-        ],
-        "solucao": "<code>=DATADIF(E2;$K$1;\"Y\")<\/code>. Em uso real, troque <code>$K$1<\/code> por <code>HOJE()<\/code> para o cálculo acompanhar a data atual.",
-        "checks": [{
-          "label": "Funcionários com 5+ anos de casa",
-          "f": "=CONT.SE(H2:H25;\">=5\")",
-          "exp": "17"
-        }, {
-          "label": "Último dia do mês de admissão (E2)",
-          "f": "=FIMMÊS(E2;0)",
-          "exp": "30/09/2014"
-        }, {
-          "label": "Dia da semana da admissão (1 = segunda)",
-          "f": "=DIA.DA.SEMANA(E2;2)",
-          "exp": "1"
-        }, {
-          "label": "Data de admissão formatada como texto",
-          "f": "=TEXTO(E2;\"dd/mm/aaaa\")",
-          "exp": "01/09/2014"
-        }],
-        "fills": [{
-          "col": "H",
-          "f": "=DATADIF(E2;$K$1;\"Y\")",
-          "r0": 2,
-          "r1": 25
-        }]
-      }
-    }, {
-      "id": "m09",
-      "n": 9,
-      "titulo": "Tratamento de erros",
-      "icone": "🛠️",
-      "resumo": "Erros comuns: <code>#DIV/0!<\/code> (divisão por zero), <code>#N/D<\/code> (valor não encontrado), <code>#VALOR!<\/code> (tipo de dado incompatível), <code>#REF!<\/code> (referência apagada), <code>#NOME?<\/code> (função/nome inexistente ou texto sem aspas) e <code>#NÚM!<\/code> (número inválido). <code>SEERRO(valor; se_erro)<\/code> substitui qualquer erro por um resultado alternativo. Use com critério: ele pode <b>esconder<\/b> erros reais de lógica.",
-      "sintaxe": ["=SEERRO(fórmula; valor_se_erro)", "=SEND(fórmula; valor_se_#N/D)   =ÉERRO(valor)"],
-      "ex": {
-        "titulo": "Dividindo por zero",
-        "nota": "O SEERRO deixa a planilha limpa; mas se o erro for sinal de dado faltante, considere tratá-lo em vez de escondê-lo.",
-        "tbl": "<div class=\"tw\"><table class=\"xl\"><thead><tr><th><\/th><th>A<\/th><th>B<\/th><\/tr><\/thead><tbody><tr class=\"h\"><th>1<\/th><td>Valor<\/td><td>Divisor<\/td><\/tr><tr><th>2<\/th><td class=\"num\">10<\/td><td class=\"num\">0<\/td><\/tr><\/tbody><\/table><\/div>",
-        "calc": [
-          ["=A2/B2", "#DIV/0!"],
-          ["=SEERRO(A2/B2;\"—\")", "—"],
-          ["=SEERRO(PROCV(5;A2:B2;2;0);\"não achou\")", "não achou"]
-        ],
-        "linhas": []
-      },
-      "q": [{
-        "t": "mc",
-        "q": "Em uma fórmula com PROCV, o erro <b>#N/D<\/b> normalmente indica que:",
-        "e": "#N/D = “não disponível”: o valor procurado não existe na 1ª coluna da tabela (ou há diferença de espaços/tipos de dado).",
-        "code": false,
-        "opts": ["o valor procurado não foi encontrado na tabela", "houve divisão por zero",
-          "a fórmula está sem o sinal de igual", "a planilha está protegida"
-        ],
-        "a": 0
-      }, {
-        "t": "fx",
-        "q": "Com <b>A2 = 0<\/b> e <b>B2 = 150<\/b>, a fórmula <code>=B2/A2<\/code> gera <code>#DIV/0!<\/code>. Qual fórmula exibe <b>0<\/b> no lugar do erro?",
-        "e": "A 2ª fórmula inverte os resultados (devolve o próprio erro); a 3ª avalia B2/A2 antes de tratar o erro; e a 4ª está sem o 2º argumento obrigatório.",
-        "code": true,
-        "tbl": "<div class=\"tw\"><table class=\"xl\"><thead><tr><th><\/th><th>A<\/th><th>B<\/th><\/tr><\/thead><tbody><tr class=\"h\"><th>1<\/th><td>Qtd<\/td><td>Valor<\/td><\/tr><tr><th>2<\/th><td class=\"num\">0<\/td><td class=\"num\">150<\/td><\/tr><\/tbody><\/table><\/div>",
-        "opts": ["=SEERRO(B2/A2;0)", "=SE(ÉERRO(B2/A2);B2/A2;0)", "=SE(B2/A2=0;0;B2/A2)", "=SEERRO(B2/A2)"],
-        "a": 0
-      }, {
-        "t": "tf",
-        "q": "<b>SEERRO<\/b> é sempre a melhor solução, pois resolve qualquer erro e garante que o resultado esteja correto.",
-        "e": "Falso. SEERRO apenas troca o erro por outro valor: ele pode mascarar problemas reais (referência quebrada, dado ausente). Use quando o erro é esperado e trate a causa quando não for.",
-        "code": false,
-        "a": false
-      }],
-      "des": {
-        "titulo": "Erros sob controle",
-        "sheet": "Estoque",
-        "passos": [
-          "Na aba <b>Estoque<\/b>, em <b>I2<\/b>, calcule a razão <b>Mínimo ÷ Qtde<\/b> (E/D). Alguns produtos têm Qtde = 0 e geram <code>#DIV/0!<\/code>.",
-          "Envolva a conta com SEERRO para exibir “Sem estoque” nesses casos e arraste até a linha 21.",
-          "Em uma célula livre, tente buscar o código 9999 com PROCV e use SEERRO para mostrar “Não cadastrado”."
-        ],
-        "solucao": "<code>=SEERRO(E2/D2;\"Sem estoque\")<\/code> e <code>=SEERRO(PROCV(9999;A2:H21;2;0);\"Não cadastrado\")<\/code>.",
-        "checks": [{
-          "label": "Produtos “Sem estoque”",
-          "f": "=CONT.SE(I2:I21;\"Sem estoque\")",
-          "exp": "2"
-        }, {
-          "label": "Código 9999 com PROCV + SEERRO",
-          "f": "=SEERRO(PROCV(9999;A2:H21;2;0);\"Não cadastrado\")",
-          "exp": "Não cadastrado"
-        }],
-        "fills": [{
-          "col": "I",
-          "f": "=SEERRO(E2/D2;\"Sem estoque\")",
-          "r0": 2,
-          "r1": 21
-        }]
-      }
-    }, {
-      "id": "m10",
-      "n": 10,
-      "titulo": "Formatação condicional",
-      "icone": "🎨",
-      "resumo": "Altera a <b>aparência<\/b> das células conforme regras, sem mudar seus valores. Fica em <i>Página Inicial › Formatação Condicional<\/i>: Realçar Regras, Regras Superiores/Inferiores, <b>Barras de Dados<\/b>, <b>Escalas de Cor<\/b> e <b>Conjuntos de Ícones<\/b>. Para regras personalizadas, use <i>Nova Regra › Usar uma fórmula para determinar quais células formatar<\/i>: escreva a fórmula como se fosse para a <b>primeira célula<\/b> do intervalo e trave a coluna com <code>$<\/code> para pintar a linha toda.",
-      "sintaxe": ["Página Inicial › Formatação Condicional › Nova Regra › Usar uma fórmula…",
-        "Linha inteira se Qtde < Mínimo (A2:C5):  =$B2<$C2"
-      ],
-      "ex": {
-        "titulo": "Realce da linha inteira",
-        "nota": "Regra aplicada a <code>A2:C5<\/code> com a fórmula <code>=$B2&lt;$C2<\/code>: as linhas 3 e 5 (Qtde abaixo do mínimo) ficam destacadas.",
-        "tbl": "<div class=\"tw\"><table class=\"xl\"><thead><tr><th><\/th><th>A<\/th><th>B<\/th><th>C<\/th><\/tr><\/thead><tbody><tr class=\"h\"><th>1<\/th><td>Produto<\/td><td>Qtde<\/td><td>Mínimo<\/td><\/tr><tr><th>2<\/th><td>Caneta<\/td><td class=\"num\">50<\/td><td class=\"num\">20<\/td><\/tr><tr class=\"hl\"><th>3<\/th><td>Lápis<\/td><td class=\"num\">8<\/td><td class=\"num\">15<\/td><\/tr><tr><th>4<\/th><td>Caderno<\/td><td class=\"num\">12<\/td><td class=\"num\">10<\/td><\/tr><tr class=\"hl\"><th>5<\/th><td>Borracha<\/td><td class=\"num\">3<\/td><td class=\"num\">10<\/td><\/tr><\/tbody><\/table><\/div>",
-        "calc": [],
-        "linhas": []
-      },
-      "q": [{
-        "t": "mc",
-        "q": "Para destacar a <b>linha inteira<\/b> de <code>A2:H21<\/code> quando a Qtde (coluna D) for menor que o Mínimo (coluna E), a fórmula da regra é:",
-        "e": "Com <code>$D2<\/code> e <code>$E2<\/code>, a coluna fica travada e cada linha usa os seus próprios valores. Sem o $ (opção B), a regra “anda” de coluna em coluna; com $D$2 (opção C) ou D$2 (opção D), todas as linhas usariam os valores da linha 2.",
-        "code": true,
-        "opts": ["=$D2<$E2", "=D2<E2", "=$D$2<$E$2", "=D$2<E$2"],
-        "a": 0
-      }, {
-        "t": "tf",
-        "q": "A formatação condicional altera o valor armazenado nas células que atendem à regra.",
-        "e": "Falso. Ela muda apenas a aparência (cor, ícone, barra); o valor e as fórmulas permanecem os mesmos.",
-        "code": false,
-        "a": false
-      }, {
-        "t": "mc",
-        "q": "Qual recurso desenha barras proporcionais ao valor <b>dentro da própria célula<\/b>?",
-        "e": "Barras de Dados (em Formatação Condicional) mostram o tamanho relativo de cada valor. Escalas de Cor e Conjuntos de Ícones são outros recursos visuais do mesmo menu.",
-        "code": false,
-        "opts": ["Barras de Dados", "Validação de Dados", "Segmentação de Dados", "Tabela Dinâmica"],
-        "a": 0
-      }],
-      "des": {
-        "titulo": "Alerta visual de reposição",
-        "sheet": "Estoque",
-        "passos": [
-          "Na aba <b>Estoque<\/b>, selecione <b>A2:H21<\/b>. Crie uma regra de <i>Formatação Condicional › Nova Regra › Usar uma fórmula…<\/i>",
-          "A regra deve pintar de vermelho-claro a <u>linha inteira<\/u> quando a Qtde (coluna D) for menor que o Estoque mínimo (coluna E).",
-          "Confira, com uma fórmula, quantas linhas deveriam ficar pintadas."
-        ],
-        "solucao": "Fórmula da regra: <code>=$D2&lt;$E2<\/code> aplicada em <code>A2:H21<\/code>. O <code>$<\/code> trava a coluna e deixa a linha variar.",
-        "checks": [{
-          "label": "Produtos abaixo do mínimo (linhas pintadas)",
-          "f": "=SOMARPRODUTO(--(D2:D21<E2:E21))",
-          "exp": "5"
-        }],
-        "fills": []
-      }
-    }, {
-      "id": "m11",
-      "n": 11,
-      "titulo": "Validação de dados",
-      "icone": "✅",
-      "resumo": "Em <i>Dados › Validação de Dados<\/i> você define o que pode ser digitado: Número inteiro, Decimal, <b>Lista<\/b>, Data, Hora, Comprimento do texto ou Personalizado (fórmula). Configure também a <b>Mensagem de entrada<\/b> (orientação) e o <b>Alerta de erro<\/b> (Parar, Aviso ou Informações). <i>Circular Dados Inválidos<\/i> audita valores que já violam a regra. Atenção: <b>colar<\/b> valores sobrescreve a validação.",
-      "sintaxe": ["Dados › Validação de Dados › Permitir: Lista › Fonte: =$F$2:$F$5  (ou  Sul;Sudeste;Nordeste)",
-        "Personalizado, valores únicos:  =CONT.SE($A$2:$A$100;A2)=1"
-      ],
-      "ex": {
-        "titulo": "Lista suspensa de regiões",
-        "nota": "Com a lista como fonte, a coluna Região passa a oferecer uma seta de seleção e rejeita valores digitados fora das opções.",
-        "tbl": "<div class=\"tw\"><table class=\"xl\"><thead><tr><th><\/th><th>A<\/th><\/tr><\/thead><tbody><tr class=\"h\"><th>1<\/th><td>Região<\/td><\/tr><tr><th>2<\/th><td>Sul<\/td><\/tr><tr><th>3<\/th><td>Sudeste<\/td><\/tr><tr><th>4<\/th><td>Nordeste<\/td><\/tr><tr><th>5<\/th><td>Centro-Oeste<\/td><\/tr><\/tbody><\/table><\/div>",
-        "calc": [],
-        "linhas": []
-      },
-      "q": [{
-        "t": "mc",
-        "q": "Qual tipo de validação cria uma <b>lista suspensa<\/b> com as regiões Sul, Sudeste, Nordeste e Centro-Oeste?",
-        "e": "O tipo <b>Lista<\/b> aceita itens digitados (separados por ;) ou um intervalo da planilha.",
-        "code": false,
-        "opts": ["Lista", "Número inteiro", "Comprimento do texto", "Data"],
-        "a": 0
-      }, {
-        "t": "tf",
-        "q": "A validação de dados também impede que o usuário <b>cole<\/b> (Ctrl+V) valores que violem a regra.",
-        "e": "Falso. Ao colar, o Excel substitui o conteúdo e a validação da célula de destino. Proteja a planilha ou use “Circular Dados Inválidos” para auditar.",
-        "code": false,
-        "a": false
-      }, {
-        "t": "fill",
-        "q": "Para aceitar apenas valores <b>únicos<\/b> em A2:A100 (validação Personalizada), complete a fórmula aplicada em A2:",
-        "e": "Se o valor digitado já existir, CONT.SE retorna 2 ou mais e a fórmula fica FALSA, bloqueando a entrada.",
-        "code": false,
-        "pre": "=CONT.SE($A$2:$A$100; A2)=",
-        "post": "",
-        "ans": ["1"]
-      }],
-      "des": {
-        "titulo": "Descontos dentro do limite",
-        "sheet": "Vendas",
-        "passos": [
-          "Na aba <b>Vendas<\/b>, selecione a coluna <b>I (Desconto)<\/b> e aplique <i>Dados › Validação de Dados<\/i>: tipo <b>Decimal<\/b>, entre 0 e 0,2, com mensagem de erro personalizada.",
-          "Use <i>Validação de Dados › Circular Dados Inválidos<\/i> para ver os descontos que já violam a regra.",
-          "Crie também uma lista suspensa na coluna <b>D (Região)<\/b> com as quatro regiões."
-        ],
-        "solucao": "A validação não altera dados já digitados: ela só bloqueia novas entradas. Por isso o recurso “Circular Dados Inválidos” é útil para auditar a base existente.",
-        "checks": [{
-          "label": "Descontos acima de 20% (círculos vermelhos)",
-          "f": "=CONT.SE(I2:I61;\">0,2\")",
-          "exp": "9"
-        }],
-        "fills": []
-      }
-    }, {
-      "id": "m12",
-      "n": 12,
-      "titulo": "Classificação, filtro e Tabelas",
-      "icone": "🗂️",
-      "resumo": "<b>Classificar<\/b> reordena (A a Z, menor a maior, por cor, vários níveis); <b>Filtrar<\/b> (<code>Ctrl+Shift+L<\/code>) oculta linhas que não atendem ao critério. Sempre selecione uma célula da base (e não só uma coluna) ao classificar. Converter em <b>Tabela<\/b> (<code>Ctrl+T<\/code>) dá filtros, estilos, <b>expansão automática<\/b>, linha de totais, colunas calculadas e referências estruturadas como <code>[@Qtd]<\/code>. <code>SUBTOTAL(109; …)<\/code> soma só as linhas visíveis.",
-      "sintaxe": ["Ctrl+T → Tabela     Ctrl+Shift+L → Filtro", "Coluna calculada na Tabela:  =[@Qtd]*[@Preço]",
-        "Soma das linhas visíveis:  =SUBTOTAL(109; D2:D21)"
-      ],
-      "ex": {
-        "titulo": "Tabela com coluna calculada",
-        "nota": "Ao digitar uma nova linha logo abaixo, a Tabela se expande e a fórmula é copiada automaticamente.",
-        "tbl": "<div class=\"tw\"><table class=\"xl\"><thead><tr><th><\/th><th>A<\/th><th>B<\/th><th>C<\/th><th>D<\/th><\/tr><\/thead><tbody><tr class=\"h\"><th>1<\/th><td>Item<\/td><td>Qtd<\/td><td>Preço<\/td><td>Total<\/td><\/tr><tr><th>2<\/th><td>Caneta<\/td><td class=\"num\">10<\/td><td class=\"num\">2,5<\/td><td class=\"num\">25<\/td><\/tr><tr><th>3<\/th><td>Caderno<\/td><td class=\"num\">3<\/td><td class=\"num\">18<\/td><td class=\"num\">54<\/td><\/tr><\/tbody><\/table><\/div>",
-        "calc": [],
-        "linhas": [
-          ["=[@Qtd]*[@Preço]", "em D2 e D3: preenche a coluna inteira e continua valendo para novas linhas"],
-          ["=SUBTOTAL(109;Tabela1[Total])", "soma só as linhas visíveis após um filtro"]
-        ]
-      },
-      "q": [{
-        "t": "mc",
-        "q": "Qual é uma vantagem de converter um intervalo em <b>Tabela<\/b> (Ctrl+T)?",
-        "e": "A Tabela cresce com os dados, mantém fórmulas por coluna e tem linha de totais e filtros embutidos. Ela não protege nem remove duplicatas por conta própria.",
-        "code": false,
-        "opts": ["Expansão automática e fórmulas com colunas calculadas e nomes estruturados",
-          "Impede qualquer alteração nos dados", "Converte fórmulas em valores fixos",
-          "Remove duplicatas automaticamente a cada digitação"
-        ],
-        "a": 0
-      }, {
-        "t": "mc",
-        "q": "Qual fórmula soma <b>apenas as linhas visíveis<\/b> de D2:D21 depois de aplicar um filtro?",
-        "e": "SUBTOTAL com 109 ignora linhas ocultas por filtro. SOMA e SOMASE continuam somando também as linhas ocultas.",
-        "code": true,
-        "opts": ["=SUBTOTAL(109;D2:D21)", "=SOMA(D2:D21)", "=SOMASE(D2:D21;\">0\")", "=CONT.NÚM(D2:D21)"],
-        "a": 0
-      }, {
-        "t": "tf",
-        "q": "Ao classificar selecionando <u>apenas uma coluna<\/u> e recusando “Expandir a seleção”, os dados das outras colunas ficam desalinhados em relação a ela.",
-        "e": "Verdadeiro. Só a coluna selecionada é reordenada e cada valor “perde” seu registro original. Clique em uma única célula da base ou use Tabela para classificar com segurança.",
-        "code": false,
-        "a": true
-      }],
-      "des": {
-        "titulo": "Tabela, classificação e filtro",
-        "sheet": "Vendas",
-        "passos": [
-          "Na aba <b>Vendas<\/b>, clique em qualquer célula da base e converta em Tabela (<b>Ctrl+T<\/b>). Nomeie-a <code>tbVendas<\/code> em <i>Design da Tabela<\/i>.",
-          "Classifique por <b>Região<\/b> (A a Z) e, dentro dela, por <b>Total<\/b> (maior para menor). Depois filtre somente a região <b>Sul<\/b>.",
-          "Ative a <b>Linha de Totais<\/b> e compare o total exibido (SUBTOTAL) com o resultado de SOMASE."
-        ],
-        "solucao": "Com o filtro em Sul, a linha de totais da Tabela mostra <code>SUBTOTAL(109;[Total])<\/code>, que soma apenas as linhas visíveis — o mesmo valor do SOMASE acima.",
-        "checks": [{
-          "label": "Total da região Sul",
-          "f": "=SOMASE(D2:D61;\"Sul\";J2:J61)",
-          "exp": "R$ 52.266,50"
-        }, {
-          "label": "Pedidos da região Sul",
-          "f": "=CONT.SE(D2:D61;\"Sul\")",
-          "exp": "14"
-        }],
-        "fills": []
-      }
-    }, {
-      "id": "m13",
-      "n": 13,
-      "titulo": "Gráficos",
-      "icone": "📊",
-      "resumo": "Selecione os dados <b>com os cabeçalhos<\/b> e use <i>Inserir › Gráficos Recomendados<\/i>. <b>Colunas/Barras<\/b> comparam categorias; <b>Linhas<\/b> mostram tendência no tempo; <b>Pizza/Rosca<\/b> mostram partes de um todo (poucas categorias); <b>Dispersão<\/b> relaciona duas variáveis numéricas; <b>Combinado<\/b> junta tipos (e eixo secundário) quando as escalas são diferentes. Boas práticas: título claro, rótulos legíveis, poucas cores, nada de 3D.",
-      "sintaxe": ["Inserir › Gráficos Recomendados › Todos os Gráficos",
-        "Design do Gráfico › Alterar Tipo de Gráfico › Combinação (eixo secundário)"
-      ],
-      "ex": {
-        "titulo": "Receita mensal",
-        "nota": "Série temporal → gráfico de <b>linhas<\/b>. Para comparar a receita de três filiais num mesmo mês, seriam colunas agrupadas.",
-        "tbl": "<div class=\"tw\"><table class=\"xl\"><thead><tr><th><\/th><th>A<\/th><th>B<\/th><\/tr><\/thead><tbody><tr class=\"h\"><th>1<\/th><td>Mês<\/td><td>Receita<\/td><\/tr><tr><th>2<\/th><td>Jan<\/td><td class=\"num\">80<\/td><\/tr><tr><th>3<\/th><td>Fev<\/td><td class=\"num\">95<\/td><\/tr><tr><th>4<\/th><td>Mar<\/td><td class=\"num\">90<\/td><\/tr><tr><th>5<\/th><td>Abr<\/td><td class=\"num\">120<\/td><\/tr><\/tbody><\/table><\/div>",
-        "chart": "<svg class=\"ch\" viewBox=\"0 0 300 170\" width=\"300\" role=\"img\" aria-label=\"Gráfico de line\"><line x1=\"36\" x2=\"290\" y1=\"144.0\" y2=\"144.0\" stroke=\"#E3EAF4\"/><text x=\"31\" y=\"147.0\" font-size=\"9\" text-anchor=\"end\" fill=\"#5B6B7D\">0<\/text><line x1=\"36\" x2=\"290\" y1=\"111.5\" y2=\"111.5\" stroke=\"#E3EAF4\"/><text x=\"31\" y=\"114.5\" font-size=\"9\" text-anchor=\"end\" fill=\"#5B6B7D\">34<\/text><line x1=\"36\" x2=\"290\" y1=\"79.0\" y2=\"79.0\" stroke=\"#E3EAF4\"/><text x=\"31\" y=\"82.0\" font-size=\"9\" text-anchor=\"end\" fill=\"#5B6B7D\">69<\/text><line x1=\"36\" x2=\"290\" y1=\"46.5\" y2=\"46.5\" stroke=\"#E3EAF4\"/><text x=\"31\" y=\"49.5\" font-size=\"9\" text-anchor=\"end\" fill=\"#5B6B7D\">103<\/text><line x1=\"36\" x2=\"290\" y1=\"14.0\" y2=\"14.0\" stroke=\"#E3EAF4\"/><text x=\"31\" y=\"17.0\" font-size=\"9\" text-anchor=\"end\" fill=\"#5B6B7D\">138<\/text><polyline points=\"67.8,68.6 131.2,54.5 194.8,59.2 258.2,31.0\" fill=\"none\" stroke=\"#004A8D\" stroke-width=\"2.5\"/><circle cx=\"67.8\" cy=\"68.6\" r=\"4\" fill=\"#F7941D\"/><text x=\"67.8\" y=\"162\" font-size=\"10\" text-anchor=\"middle\" fill=\"#5B6B7D\">Jan<\/text><circle cx=\"131.2\" cy=\"54.5\" r=\"4\" fill=\"#F7941D\"/><text x=\"131.2\" y=\"162\" font-size=\"10\" text-anchor=\"middle\" fill=\"#5B6B7D\">Fev<\/text><circle cx=\"194.8\" cy=\"59.2\" r=\"4\" fill=\"#F7941D\"/><text x=\"194.8\" y=\"162\" font-size=\"10\" text-anchor=\"middle\" fill=\"#5B6B7D\">Mar<\/text><circle cx=\"258.2\" cy=\"31.0\" r=\"4\" fill=\"#F7941D\"/><text x=\"258.2\" y=\"162\" font-size=\"10\" text-anchor=\"middle\" fill=\"#5B6B7D\">Abr<\/text><\/svg>",
-        "calc": [],
-        "linhas": []
-      },
-      "q": [{
-        "t": "mc",
-        "q": "Qual é o tipo de gráfico mais indicado para mostrar a <b>evolução da receita mês a mês<\/b> ao longo de um ano?",
-        "e": "Linhas destacam a tendência ao longo do tempo. Pizza e rosca servem para partes de um todo em um único momento.",
-        "code": false,
-        "opts": ["Linhas", "Pizza", "Rosca com 12 fatias", "Dispersão sem eixo de tempo"],
-        "a": 0
-      }, {
-        "t": "tf",
-        "q": "Um gráfico de <b>pizza<\/b> com 12 fatias é a melhor opção para comparar a receita dos 12 meses do ano.",
-        "e": "Falso. Com muitas categorias, as fatias ficam pequenas e difíceis de comparar. Colunas ou linhas são mais legíveis.",
-        "code": false,
-        "a": false
-      }, {
-        "t": "mc",
-        "q": "Para exibir <b>Receita (R$)<\/b> e <b>Margem (%)<\/b> no mesmo gráfico, com escalas muito diferentes, o recurso adequado é:",
-        "e": "No gráfico combinado, uma das séries pode usar o eixo secundário (por exemplo, a Margem em linha), mantendo as duas legíveis.",
-        "code": false,
-        "opts": ["Gráfico combinado com eixo secundário", "Gráfico de pizza",
-          "Duas tabelas dinâmicas sobrepostas", "Aumentar a fonte dos rótulos"
-        ],
-        "a": 0
-      }],
-      "des": {
-        "titulo": "Receita × Despesa × Meta",
-        "sheet": "Mensal",
-        "passos": [
-          "Na aba <b>Mensal<\/b>, selecione <b>A1:D13<\/b> e crie um <b>gráfico de colunas agrupadas<\/b> para Receita e Despesa.",
-          "Altere a série <b>Meta<\/b> para <b>linha<\/b> (gráfico combinado). Acrescente título, rótulos de dados na linha e remova linhas de grade desnecessárias.",
-          "Responda com fórmulas: qual foi o mês de maior receita, o lucro anual (Receita − Despesa) e em quantos meses a receita superou a meta."
-        ],
-        "solucao": "Gráfico combinado: <i>Inserir › Gráfico Combinado<\/i>, com Receita e Despesa em colunas e Meta em linha.",
-        "checks": [{
-          "label": "Mês de maior receita",
-          "f": "=ÍNDICE(A2:A13;CORRESP(MÁXIMO(B2:B13);B2:B13;0))",
-          "exp": "Dez"
-        }, {
-          "label": "Lucro anual (Receita − Despesa)",
-          "f": "=SOMA(B2:B13)-SOMA(C2:C13)",
-          "exp": "R$ 349.700,00"
-        }, {
-          "label": "Meses com receita acima da meta",
-          "f": "=SOMARPRODUTO(--(B2:B13>D2:D13))",
-          "exp": "5"
-        }],
-        "fills": []
-      }
-    }, {
-      "id": "m14",
-      "n": 14,
-      "titulo": "Tabela Dinâmica e Gráfico Dinâmico",
-      "icone": "🧮",
-      "resumo": "A <b>Tabela Dinâmica<\/b> resume bases grandes sem fórmulas. Em <i>Inserir › Tabela Dinâmica<\/i>, arraste os campos para quatro áreas: <b>Filtros<\/b>, <b>Colunas<\/b>, <b>Linhas<\/b> e <b>Valores<\/b> (Soma, Contagem, Média, % do total…). Datas podem ser agrupadas por mês/trimestre/ano; <b>Segmentação de Dados<\/b> e <b>Linha do Tempo<\/b> filtram com botões. A tabela <b>não se atualiza sozinha<\/b>: use <i>Atualizar Tudo<\/i> (Alt+F5). O <b>Gráfico Dinâmico<\/b> é sempre vinculado a uma Tabela Dinâmica.",
-      "sintaxe": ["Inserir › Tabela Dinâmica   |   Análise › Inserir Segmentação de Dados",
-        "Dados › Atualizar Tudo (Alt+F5)   |   Valor › Configurações do Campo › Mostrar valores como…"
-      ],
-      "ex": {
-        "titulo": "Base e resultado da Tabela Dinâmica",
-        "nota": "Cada célula do resultado é uma soma calculada pelo Excel a partir da base; nenhuma fórmula é digitada.",
-        "tbl": "<div class=\"tw\"><table class=\"xl\"><thead><tr><th><\/th><th>A<\/th><th>B<\/th><th>C<\/th><\/tr><\/thead><tbody><tr class=\"h\"><th>1<\/th><td>Região<\/td><td>Categoria<\/td><td>Valor<\/td><\/tr><tr><th>2<\/th><td>Sul<\/td><td>Periféricos<\/td><td class=\"num\">100<\/td><\/tr><tr><th>3<\/th><td>Sul<\/td><td>Mobiliário<\/td><td class=\"num\">300<\/td><\/tr><tr><th>4<\/th><td>Norte<\/td><td>Periféricos<\/td><td class=\"num\">200<\/td><\/tr><tr><th>5<\/th><td>Norte<\/td><td>Periféricos<\/td><td class=\"num\">50<\/td><\/tr><\/tbody><\/table><\/div>",
-        "tbl2": "<div class=\"tw\"><p class=\"cap\">Tabela Dinâmica: Região em Linhas, Categoria em Colunas, Soma de Valor<\/p><table class=\"xl\"><thead><tr><th><\/th><th>A<\/th><th>B<\/th><th>C<\/th><th>D<\/th><\/tr><\/thead><tbody><tr class=\"h\"><th>1<\/th><td>Região<\/td><td>Mobiliário<\/td><td>Periféricos<\/td><td>Total<\/td><\/tr><tr><th>2<\/th><td>Norte<\/td><td class=\"e\"><\/td><td class=\"num\">250<\/td><td class=\"num\">250<\/td><\/tr><tr><th>3<\/th><td>Sul<\/td><td class=\"num\">300<\/td><td class=\"num\">100<\/td><td class=\"num\">400<\/td><\/tr><tr><th>4<\/th><td>Total geral<\/td><td class=\"num\">300<\/td><td class=\"num\">350<\/td><td class=\"num\">650<\/td><\/tr><\/tbody><\/table><\/div>",
-        "calc": [],
-        "linhas": []
-      },
-      "q": [{
-        "t": "mc",
-        "q": "Depois de alterar valores na base de dados, a Tabela Dinâmica já existente:",
-        "e": "A Tabela Dinâmica guarda uma cópia (cache) dos dados; é preciso atualizar para que ela leia as mudanças.",
-        "code": false,
-        "opts": ["precisa ser atualizada (Dados › Atualizar Tudo ou Alt+F5)",
-          "atualiza sozinha, instantaneamente", "só atualiza se for recriada do zero",
-          "nunca reflete mudanças na base"
-        ],
-        "a": 0
-      }, {
-        "t": "mc",
-        "q": "Para listar as <b>regiões como linhas<\/b> da Tabela Dinâmica, o campo Região deve ser arrastado para a área:",
-        "e": "Linhas = rótulos na vertical; Colunas = rótulos na horizontal; Valores = o que será resumido; Filtros = filtro geral do relatório.",
-        "code": false,
-        "opts": ["Linhas", "Valores", "Filtros", "Colunas"],
-        "a": 0
-      }, {
-        "t": "tf",
-        "q": "Um <b>Gráfico Dinâmico<\/b> pode existir sem ter uma Tabela Dinâmica associada.",
-        "e": "Falso. O Gráfico Dinâmico é sempre uma visão de uma Tabela Dinâmica; ao criá-lo, a tabela é criada junto.",
-        "code": false,
-        "a": false
-      }, {
-        "t": "mc",
-        "q": "Qual recurso adiciona <b>botões clicáveis<\/b> para filtrar uma Tabela Dinâmica de forma visual?",
-        "e": "A Segmentação de Dados (e, para datas, a Linha do Tempo) cria botões de filtro e pode controlar várias tabelas dinâmicas ao mesmo tempo.",
-        "code": false,
-        "opts": ["Segmentação de Dados", "Validação de Dados", "Formatação Condicional", "Congelar Painéis"],
-        "a": 0
-      }],
-      "des": {
-        "titulo": "Painel dinâmico de vendas",
-        "sheet": "Vendas",
-        "passos": [
-          "Na aba <b>Vendas<\/b>, insira uma <b>Tabela Dinâmica<\/b> em uma nova planilha: <b>Região<\/b> em Linhas, <b>Categoria<\/b> em Colunas e <b>Soma de Total<\/b> em Valores.",
-          "Insira um <b>Gráfico Dinâmico<\/b> de colunas empilhadas e uma <b>Segmentação de Dados<\/b> por Vendedor.",
-          "Mude a exibição do valor para <i>% do Total Geral<\/i> e confira os totais com as fórmulas abaixo."
-        ],
-        "solucao": "Os totais da Tabela Dinâmica devem coincidir com as fórmulas. Se alterar a base, use <b>Dados › Atualizar Tudo<\/b> (Alt+F5).",
-        "checks": [{
-          "label": "Total geral",
-          "f": "=SOMA(J2:J61)",
-          "exp": "R$ 218.252,00"
-        }, {
-          "label": "Total da região Sul",
-          "f": "=SOMASE(D2:D61;\"Sul\";J2:J61)",
-          "exp": "R$ 52.266,50"
-        }, {
-          "label": "Nordeste × Periféricos",
-          "f": "=SOMASES(J2:J61;D2:D61;\"Nordeste\";F2:F61;\"Periféricos\")",
-          "exp": "R$ 9.460,50"
-        }],
-        "fills": []
-      }
-    }, {
-      "id": "m15",
-      "n": 15,
-      "titulo": "Proteção de planilha e impressão",
-      "icone": "🖨️",
-      "resumo": "Por padrão todas as células são <b>bloqueadas<\/b>, mas o bloqueio só vale depois de <i>Revisão › Proteger Planilha<\/i>. Para liberar células de entrada: desbloqueie-as (<i>Formatar Células › Proteção<\/i>) <u>antes<\/u> de proteger. A senha da planilha é fraca; para sigilo real use <i>Arquivo › Informações › Proteger Pasta › Criptografar com Senha<\/i>. Na impressão: <b>Área de Impressão<\/b>, orientação, <b>Dimensionar para Caber<\/b> (1 página de largura), <b>Imprimir Títulos<\/b> (repetir o cabeçalho) e quebras de página.",
-      "sintaxe": ["Formatar Células › Proteção › desmarcar “Bloqueada”  →  Revisão › Proteger Planilha",
-        "Layout da Página › Imprimir Títulos › Linhas a repetir na parte superior: $1:$1",
-        "Layout da Página › Dimensionar › Largura: 1 página"
-      ],
-      "ex": {
-        "titulo": "Ficha com células de entrada",
-        "nota": "Para o usuário editar só a coluna <b>Qtd<\/b>: desbloqueie B2:B3, mantenha as demais bloqueadas e proteja a planilha.",
-        "tbl": "<div class=\"tw\"><table class=\"xl\"><thead><tr><th><\/th><th>A<\/th><th>B<\/th><th>C<\/th><th>D<\/th><\/tr><\/thead><tbody><tr class=\"h\"><th>1<\/th><td>Item<\/td><td>Qtd (entrada)<\/td><td>Preço<\/td><td>Total (fórmula)<\/td><\/tr><tr><th>2<\/th><td>Caneta<\/td><td class=\"num\">10<\/td><td class=\"num\">2,5<\/td><td class=\"num\">25<\/td><\/tr><tr><th>3<\/th><td>Caderno<\/td><td class=\"num\">3<\/td><td class=\"num\">18<\/td><td class=\"num\">54<\/td><\/tr><\/tbody><\/table><\/div>",
-        "calc": [],
-        "linhas": []
-      },
-      "q": [{
-        "t": "mc",
-        "q": "Como permitir que o usuário edite <b>somente<\/b> a coluna Qtd de uma planilha protegida?",
-        "e": "Células bloqueadas só passam a valer quando a planilha é protegida; por isso, desbloqueie as de entrada antes.",
-        "code": false,
-        "opts": ["Desbloquear as células de Qtd antes de proteger a planilha",
-          "Proteger a planilha e depois digitar nas células de Qtd", "Ocultar as demais colunas",
-          "Salvar o arquivo como somente leitura"
-        ],
-        "a": 0
-      }, {
-        "t": "mc",
-        "q": "Como repetir a linha de cabeçalho (linha 1) no topo de <b>todas as páginas<\/b> impressas?",
-        "e": "Congelar Painéis afeta somente a tela. Para o papel, use Imprimir Títulos.",
-        "code": false,
-        "opts": ["Layout da Página › Imprimir Títulos › Linhas a repetir na parte superior: $1:$1",
-          "Inserir › Cabeçalho e Rodapé › Número da página", "Exibir › Congelar Painéis",
-          "Formatação Condicional › Nova Regra"
-        ],
-        "a": 0
-      }, {
-        "t": "tf",
-        "q": "Proteger a planilha com senha é um método seguro de criptografia para dados confidenciais.",
-        "e": "Falso. A proteção de planilha serve para evitar edições acidentais e pode ser removida com facilidade. Para sigilo, criptografe o arquivo (Arquivo › Informações › Proteger Pasta de Trabalho).",
-        "code": false,
-        "a": false
-      }],
-      "des": {
-        "titulo": "Proteger e imprimir",
-        "sheet": "Vendas",
-        "passos": [
-          "Na aba <b>Estoque<\/b>, desbloqueie apenas a coluna <b>D (Qtde)<\/b> (<i>Formatar Células › Proteção › desmarcar Bloqueada<\/i>) e proteja a planilha (<i>Revisão › Proteger Planilha<\/i>). Teste: só a Qtde deve aceitar edição.",
-          "Na aba <b>Vendas<\/b>, configure a impressão: orientação <b>Paisagem<\/b>, <i>Dimensionar: 1 página de largura<\/i> e <i>Imprimir Títulos › Linhas a repetir na parte superior: $1:$1<\/i>.",
-          "Abra a Visualização de Impressão e confira o número de páginas."
-        ],
-        "solucao": "Em A4 paisagem, a base de Vendas (61 linhas × 13 colunas) ocupa <b>2 páginas<\/b>, ambas com o cabeçalho da linha 1 repetido.",
-        "checks": [],
-        "fills": []
-      }
-    }];
-    const $ = (s, r = document) => r.querySelector(s);
-    const h = (tag, cls, html) => {
-      const e = document.createElement(tag);
-      if (cls) e.className = cls;
-      if (html != null) e.innerHTML = html;
-      return e;
+<header class="hero"><div class="in"><div class="logo" aria-hidden="true">X</div><div class="grow">
+<h1>Revisão Final · Excel Profissional</h1>
+<p>Turma 7032 · Curso de 24 h · Senac RS — Distrito Criativo, Porto Alegre · Prof. Jeferson Tigik da Silva</p>
+<div class="chips"><span class="chip">15 módulos</span><span class="chip">55 questões com correção imediata</span><span class="chip">15 desafios práticos</span><span class="chip">Excel em português</span></div></div></div></header>
+<div class="topbar"><div class="in"><div class="pbar" role="progressbar" aria-label="Progresso da revisão"><i id="bar"></i></div><div class="stat" id="st"></div><button class="btn ghost small" id="redoAll" type="button">↻ Refazer tudo</button></div></div>
+<div class="wrap"><div class="layout" id="main"><nav class="nav" id="nav" aria-label="Módulos"></nav><main id="content"></main></div>
+<p class="foot">Material de apoio à Turma 7032 · A correção é feita no navegador e nenhuma resposta é enviada ou armazenada.</p></div>
+<script>
+
+const MODS = [{"id": "m01", "n": 1, "titulo": "Interface e boas práticas", "icone": "🧭", "resumo": "A <b>pasta de trabalho<\/b> (arquivo .xlsx) reúne <b>planilhas<\/b> (abas); cada uma tem <b>células<\/b> identificadas por coluna + linha (B3). A <b>Caixa de Nome<\/b> mostra/seleciona endereços e a <b>Barra de Fórmulas<\/b> exibe o conteúdo real da célula. Toda fórmula começa com <code>=<\/code>. Uma base de dados bem montada tem <b>cabeçalho único na linha 1<\/b>, <b>uma informação por coluna<\/b>, sem linhas/colunas em branco e sem células mescladas.", "sintaxe": ["=função(argumento1; argumento2; ...)", "Atalhos: Ctrl+T (Tabela) · Ctrl+Shift+L (filtro) · F2 (editar célula) · F4 (travar referência) · Alt+= (autosoma) · Ctrl+; (data fixa de hoje)"], "ex": {"titulo": "Base bem organizada", "nota": "Cabeçalho na linha 1, um registro por linha, um tipo de dado por coluna: pronta para filtros, Tabelas e Tabelas Dinâmicas.", "tbl": "<div class=\"tw\"><table class=\"xl\"><thead><tr><th><\/th><th>A<\/th><th>B<\/th><th>C<\/th><th>D<\/th><\/tr><\/thead><tbody><tr class=\"h\"><th>1<\/th><td>Pedido<\/td><td>Data<\/td><td>Vendedor<\/td><td>Valor<\/td><\/tr><tr><th>2<\/th><td class=\"num\">1001<\/td><td class=\"num\">02/03/2026<\/td><td>Ana<\/td><td class=\"num\">1200<\/td><\/tr><tr><th>3<\/th><td class=\"num\">1002<\/td><td class=\"num\">03/03/2026<\/td><td>Bruno<\/td><td class=\"num\">850<\/td><\/tr><tr><th>4<\/th><td class=\"num\">1003<\/td><td class=\"num\">03/03/2026<\/td><td>Ana<\/td><td class=\"num\">430<\/td><\/tr><\/tbody><\/table><\/div>", "calc": [], "linhas": []}, "q": [{"t": "mc", "q": "Qual característica torna uma base de dados <b>mais fácil<\/b> de filtrar, classificar e resumir?", "e": "Ferramentas como Tabela, Filtro e Tabela Dinâmica reconhecem uma região contínua com cabeçalhos. Células mescladas, linhas em branco e subtotais manuais “quebram” essa região.", "code": false, "opts": ["Cabeçalho na linha 1, uma informação por coluna e nenhuma linha em branco entre os registros", "Células mescladas sobre cada grupo de colunas", "Uma linha em branco entre cada registro, para facilitar a leitura", "Subtotais digitados no meio dos dados"], "a": 0}, {"t": "tf", "q": "<code>Ctrl+;<\/code> e a função <code>=HOJE()<\/code> fazem a mesma coisa: ambos atualizam a data automaticamente sempre que o arquivo é aberto.", "e": "Falso. <code>Ctrl+;<\/code> insere a data de hoje como valor <b>fixo<\/b>. Já <code>=HOJE()<\/code> é uma função volátil e se recalcula quando a planilha é aberta ou alterada.", "code": false, "a": false}, {"t": "mc", "q": "Qual atalho insere automaticamente a fórmula de <b>SOMA<\/b> para as células vizinhas?", "e": "<code>Alt+=<\/code> aciona a Autosoma, sugerindo o intervalo vizinho. Shift+F3 abre o assistente de função; os demais não têm esse efeito.", "code": false, "opts": ["Alt + =", "Ctrl + =", "Shift + F3", "Ctrl + Shift + S"], "a": 0}], "des": {"titulo": "Organize a base de Vendas", "sheet": "Vendas", "passos": ["Abra a aba <b>Vendas<\/b>. Congele a linha do cabeçalho: <i>Exibir › Congelar Painéis › Congelar Linha Superior<\/i>.", "Selecione todas as colunas e aplique <i>AutoAjuste da Largura da Coluna<\/i> (duplo clique na divisa entre as letras).", "Digite <code>A1:L61<\/code> na <b>Caixa de Nome<\/b> e tecle Enter para selecionar a base inteira. Use <b>Ctrl+Fim<\/b> para ver a última célula."], "solucao": "Depois de congelar o cabeçalho, role a planilha: a linha 1 permanece visível. A base tem 60 pedidos + 1 cabeçalho = linha 61.", "checks": [{"label": "Células preenchidas na coluna A (cabeçalho + pedidos) — é a última linha da base", "f": "=CONT.VALORES(A:A)", "exp": "61"}], "fills": []}}, {"id": "m02", "n": 2, "titulo": "Referências relativas, absolutas e mistas", "icone": "📌", "resumo": "Ao copiar uma fórmula, as referências <b>relativas<\/b> (<code>B2<\/code>) se ajustam à nova posição. Com <code>$<\/code> a referência é <b>travada<\/b>: <code>$B$2<\/code> (absoluta: coluna e linha), <code>$B2<\/code> (mista: coluna travada) e <code>B$2<\/code> (mista: linha travada). A tecla <b>F4<\/b> alterna entre os quatro tipos enquanto você edita a fórmula.", "sintaxe": ["B2  → relativa (muda coluna e linha)", "$B$2 → absoluta (nada muda)", "$B2 / B$2 → mistas (trava só a coluna / só a linha)"], "ex": {"titulo": "Preço com taxa fixa", "nota": "Em C2 digita-se <code>=B2*(1+$D$2)<\/code> e copia-se para baixo: B2 vira B3, B4…; <code>$D$2<\/code> permanece, pois todas as linhas usam a mesma taxa.", "tbl": "<div class=\"tw\"><table class=\"xl\"><thead><tr><th><\/th><th>A<\/th><th>B<\/th><th>C<\/th><th>D<\/th><\/tr><\/thead><tbody><tr class=\"h\"><th>1<\/th><td>Item<\/td><td>Preço<\/td><td>Com taxa<\/td><td>Taxa<\/td><\/tr><tr><th>2<\/th><td>Caneta<\/td><td class=\"num\">10<\/td><td class=\"e\"><\/td><td class=\"num\">0,1<\/td><\/tr><tr><th>3<\/th><td>Caderno<\/td><td class=\"num\">20<\/td><td class=\"e\"><\/td><td class=\"e\"><\/td><\/tr><tr><th>4<\/th><td>Mochila<\/td><td class=\"num\">100<\/td><td class=\"e\"><\/td><td class=\"e\"><\/td><\/tr><\/tbody><\/table><\/div>", "calc": [["=B2*(1+$D$2)", "11"], ["=B3*(1+$D$2)", "22"], ["=B4*(1+$D$2)", "110"]], "linhas": []}, "q": [{"t": "mc", "q": "Em <b>C2<\/b> está <code>=B2*$F$1<\/code>. Copiando C2 para <b>C3<\/b>, a fórmula resultante é:", "e": "A referência relativa <code>B2<\/code> desce uma linha (B3); <code>$F$1<\/code> é absoluta e não muda.", "code": true, "opts": ["=B3*$F$1", "=B3*$F$2", "=B2*$F$1", "=B3*F2"], "a": 0}, {"t": "mc", "q": "Qual tecla alterna entre referência relativa, absoluta e mistas enquanto a fórmula está sendo editada?", "e": "<b>F4<\/b> percorre $A$1 → A$1 → $A1 → A1. F2 só entra no modo de edição; F9 recalcula; F5 abre “Ir para”.", "code": false, "opts": ["F4", "F2", "F5", "F9"], "a": 0}, {"t": "fill", "q": "Em uma tabuada, os multiplicandos estão em <b>A2:A4<\/b> e os multiplicadores em <b>B1:D1<\/b>. Para que <b>uma única fórmula<\/b> em B2 funcione quando copiada para B2:D4, complete o 2º fator:", "e": "A coluna A deve ficar travada ($A2) e a linha 1 também no 2º fator (B$1): ao copiar para a direita, B$1 vira C$1, D$1; ao copiar para baixo, a linha 1 permanece.", "code": false, "pre": "=$A2*", "post": "", "ans": ["B$1"]}, {"t": "tf", "q": "A fórmula <code>=$A1+B$1<\/code> digitada em <b>C3<\/b> e copiada para <b>D4<\/b> vira <code>=$A2+C$1<\/code>.", "e": "Verdadeiro. Ao mover uma coluna e uma linha: <code>$A1<\/code> mantém a coluna A e a linha avança (→ $A2); <code>B$1<\/code> avança a coluna e mantém a linha 1 (→ C$1).", "code": false, "a": true}], "des": {"titulo": "Comissão com referência absoluta", "sheet": "Vendas", "passos": ["A coluna <b>J (Total)<\/b> já tem fórmulas. A taxa de comissão está na célula <b>P1<\/b> (3%).", "Em <b>K2<\/b>, calcule a comissão do pedido multiplicando o Total pela taxa, <u>travando<\/u> a célula da taxa com <b>F4<\/b>.", "Arraste a fórmula até a linha 61 e confira, em uma célula livre, a soma da coluna K."], "solucao": "<code>=J2*$P$1<\/code> em K2, arrastada até K61. Sem o <code>$<\/code>, a referência P1 “andaria” para P2, P3… e as comissões ficariam zeradas.", "checks": [{"label": "Soma das comissões (K2:K61)", "f": "=SOMA(K2:K61)", "exp": "R$ 6.547,56"}], "fills": [{"col": "K", "f": "=J2*$P$1", "r0": 2, "r1": 61}]}}, {"id": "m03", "n": 3, "titulo": "Operadores e funções básicas", "icone": "➕", "resumo": "Operadores aritméticos: <code>+ − * / ^ %<\/code>; de texto: <code>&amp;<\/code>; de comparação: <code>= &lt; &gt; &lt;= &gt;= &lt;&gt;<\/code>. A ordem de cálculo é: <b>parênteses<\/b> → potência → multiplicação/divisão → soma/subtração. Funções básicas: <code>SOMA<\/code>, <code>MÉDIA<\/code>, <code>MÁXIMO<\/code>, <code>MÍNIMO<\/code>, <code>CONT.NÚM<\/code> (conta números), <code>CONT.VALORES<\/code> (conta células não vazias) e <code>ARRED<\/code>.", "sintaxe": ["=SOMA(A1:A10)   =MÉDIA(A1:A10)   =MÁXIMO(A1:A10)   =MÍNIMO(A1:A10)", "=CONT.NÚM(A1:A10)   =CONT.VALORES(A1:A10)   =ARRED(número; casas)"], "ex": {"titulo": "Funções sobre um mesmo intervalo", "nota": "Células vazias e textos são ignorados por SOMA, MÉDIA e CONT.NÚM; CONT.VALORES conta o texto “n/d”, mas não a célula vazia.", "tbl": "<div class=\"tw\"><table class=\"xl\"><thead><tr><th><\/th><th>A<\/th><\/tr><\/thead><tbody><tr class=\"h\"><th>1<\/th><td>Valor<\/td><\/tr><tr><th>2<\/th><td class=\"num\">120<\/td><\/tr><tr><th>3<\/th><td class=\"num\">80<\/td><\/tr><tr><th>4<\/th><td class=\"num\">100<\/td><\/tr><tr><th>5<\/th><td class=\"e\"><\/td><\/tr><tr><th>6<\/th><td>n/d<\/td><\/tr><\/tbody><\/table><\/div>", "calc": [["=SOMA(A2:A6)", "300"], ["=MÉDIA(A2:A6)", "100"], ["=MÁXIMO(A2:A6)", "120"], ["=CONT.NÚM(A2:A6)", "3"], ["=CONT.VALORES(A2:A6)", "4"], ["=ARRED(MÉDIA(A2:A4)/3;1)", "33,3"]], "linhas": []}, "q": [{"t": "mc", "q": "Qual é o resultado de <code>=2+3*2^2<\/code>?", "e": "Primeiro a potência (2^2 = 4), depois a multiplicação (3×4 = 12) e por fim a soma (2+12 = 14). Para forçar outra ordem, use parênteses.", "code": false, "opts": ["14", "100", "16", "24"], "a": 0}, {"t": "fx", "q": "Com os dados ao lado, qual fórmula retorna <b>4<\/b> (conta células preenchidas, incluindo texto)?", "e": "CONT.VALORES conta as 4 células não vazias (10, 20, “n/d”, 30). CONT.NÚM retornaria 3 (só números), SOMA 60 e MÉDIA 20.", "code": true, "tbl": "<div class=\"tw\"><table class=\"xl\"><thead><tr><th><\/th><th>A<\/th><\/tr><\/thead><tbody><tr><th>1<\/th><td class=\"num\">10<\/td><\/tr><tr><th>2<\/th><td class=\"num\">20<\/td><\/tr><tr><th>3<\/th><td class=\"e\"><\/td><\/tr><tr><th>4<\/th><td>n/d<\/td><\/tr><tr><th>5<\/th><td class=\"num\">30<\/td><\/tr><\/tbody><\/table><\/div>", "opts": ["=CONT.VALORES(A1:A5)", "=CONT.NÚM(A1:A5)", "=SOMA(A1:A5)", "=MÉDIA(A1:A5)"], "a": 0}, {"t": "fill", "q": "Para arredondar o valor da célula <b>D2<\/b> para 2 casas decimais, complete a função:", "e": "<code>ARRED(número; núm_dígitos)<\/code> arredonda pelo critério matemático. Variações: ARREDONDAR.PARA.CIMA e ARREDONDAR.PARA.BAIXO.", "code": false, "pre": "=", "post": "(D2; 2)", "ans": ["ARRED"]}, {"t": "tf", "q": "A fórmula <code>=MÉDIA(A1:A5)<\/code> considera as células vazias do intervalo como se fossem zero.", "e": "Falso. MÉDIA ignora células vazias e textos; só entra na conta o que é número. Um zero digitado, ao contrário, entra na média.", "code": false, "a": false}], "des": {"titulo": "Estatísticas do estoque", "sheet": "Estoque", "passos": ["Na aba <b>Estoque<\/b>, em células livres (a partir de <b>J10<\/b>), calcule o <b>maior<\/b> e o <b>menor<\/b> preço de venda (coluna G).", "Calcule o preço de venda <b>médio<\/b>, arredondado para 2 casas decimais, e o número de produtos cadastrados.", "Calcule também o total de unidades em estoque (coluna D)."], "solucao": "Use MÁXIMO, MÍNIMO, ARRED(MÉDIA(...);2), CONT.VALORES e SOMA sobre os intervalos indicados.", "checks": [{"label": "Maior preço de venda", "f": "=MÁXIMO(G2:G21)", "exp": "R$ 2.240,00"}, {"label": "Menor preço de venda", "f": "=MÍNIMO(G2:G21)", "exp": "R$ 35,00"}, {"label": "Preço médio (2 casas)", "f": "=ARRED(MÉDIA(G2:G21);2)", "exp": "R$ 537,56"}, {"label": "Produtos cadastrados", "f": "=CONT.VALORES(B2:B21)", "exp": "20"}, {"label": "Total de unidades", "f": "=SOMA(D2:D21)", "exp": "642"}], "fills": []}}, {"id": "m04", "n": 4, "titulo": "Funções lógicas", "icone": "🔀", "resumo": "<code>SE<\/code> escolhe entre dois resultados conforme um teste. <code>E<\/code> exige que <b>todas<\/b> as condições sejam verdadeiras; <code>OU<\/code> basta <b>uma<\/b>. Para mais de duas saídas, aninhe SE dentro de SE ou use <code>SES<\/code>, que testa na ordem e para no <b>primeiro verdadeiro<\/b>; o último par costuma ser <code>VERDADEIRO; padrão<\/code>.", "sintaxe": ["=SE(teste; valor_se_verdadeiro; valor_se_falso)", "=E(cond1; cond2; ...)   =OU(cond1; cond2; ...)", "=SES(teste1; valor1; teste2; valor2; ...; VERDADEIRO; padrão)"], "ex": {"titulo": "Aprovação por nota e frequência", "nota": "Com nota 7,2 e frequência 70%: só a nota basta no 1º teste; com E, as duas condições são exigidas (e a frequência falha).", "tbl": "<div class=\"tw\"><table class=\"xl\"><thead><tr><th><\/th><th>A<\/th><th>B<\/th><\/tr><\/thead><tbody><tr class=\"h\"><th>1<\/th><td>Nota<\/td><td>Frequência<\/td><\/tr><tr><th>2<\/th><td class=\"num\">7,2<\/td><td class=\"num\">70<\/td><\/tr><\/tbody><\/table><\/div>", "calc": [["=SE(A2>=7;\"Aprovado\";\"Reprovado\")", "Aprovado"], ["=SE(E(A2>=7;B2>=75);\"Aprovado\";\"Reprovado\")", "Reprovado"], ["=SE(OU(A2>=7;B2>=75);\"Aprovado\";\"Reprovado\")", "Aprovado"], ["=SES(A2>=9;\"PD\";A2>=7;\"D\";VERDADEIRO;\"ED\")", "D"]], "linhas": []}, "q": [{"t": "fx", "q": "Regra: aprova quem tem <b>nota ≥ 6 e frequência ≥ 75<\/b>. Com <b>A2 = 6,5<\/b> e <b>B2 = 80<\/b>, qual fórmula retorna <b>\"Aprovado\"<\/b> aplicando a regra corretamente?", "e": "A 2ª fórmula usa nota mínima errada (7) e devolve “Reprovado”; a 3ª tem os argumentos fora de ordem e devolve VERDADEIRO; na 4ª faltam aspas nos textos, gerando #NOME?.", "code": true, "tbl": "<div class=\"tw\"><table class=\"xl\"><thead><tr><th><\/th><th>A<\/th><th>B<\/th><\/tr><\/thead><tbody><tr class=\"h\"><th>1<\/th><td>Nota<\/td><td>Frequência<\/td><\/tr><tr><th>2<\/th><td class=\"num\">6,5<\/td><td class=\"num\">80<\/td><\/tr><\/tbody><\/table><\/div>", "opts": ["=SE(E(A2>=6;B2>=75);\"Aprovado\";\"Reprovado\")", "=SE(E(A2>=7;B2>=75);\"Aprovado\";\"Reprovado\")", "=SE(A2>=6;B2>=75;\"Aprovado\")", "=SE(E(A2>=6;B2>=75);Aprovado;Reprovado)"], "a": 0}, {"t": "mc", "q": "Qual é a diferença entre as funções <b>E<\/b> e <b>OU<\/b>?", "e": "E = “todas”; OU = “alguma”. Ambas aceitam várias condições (até 255 argumentos).", "code": false, "opts": ["E retorna verdadeiro só se todas as condições forem verdadeiras; OU, se pelo menos uma for", "E soma os valores e OU subtrai", "E aceita apenas duas condições; OU aceita quantas quiser", "Não há diferença: ambas são equivalentes"], "a": 0}, {"t": "fill", "q": "Complete o último par do SES, para que qualquer nota que não atendeu aos testes anteriores resulte em “ND”:", "e": "O teste <code>VERDADEIRO<\/code> é sempre atendido, funcionando como o “senão” final do SES.", "code": false, "pre": "=SES(A2>=9;\"PD\"; A2>=7;\"D\"; A2>=4;\"ED\"; ", "post": "; \"ND\")", "ans": ["VERDADEIRO"]}, {"t": "tf", "q": "Em um SE aninhado com faixas de nota, a <b>ordem<\/b> dos testes não altera o resultado.", "e": "Falso. O Excel para no primeiro teste verdadeiro. Testando antes <code>A2&gt;=4<\/code> do que <code>A2&gt;=9<\/code>, uma nota 9,5 seria classificada como “ED”. Teste do critério mais exigente para o menos exigente.", "code": false, "a": false}], "des": {"titulo": "Faixa e prioridade dos pedidos", "sheet": "Vendas", "passos": ["Em <b>L2<\/b>, classifique o pedido pelo Total: <b>Alta<\/b> (≥ 5.000), <b>Média<\/b> (≥ 1.500) ou <b>Baixa<\/b>. Use SE aninhado e arraste até L61.", "Em <b>M2<\/b>, escreva “Prioritário” se o pedido for da região <b>Sul<\/b> <u>e<\/u> tiver Total ≥ 2.000; caso contrário, “Normal”. Arraste até M61.", "Conte quantos pedidos “Alta” e quantos “Prioritário” existem."], "solucao": "<code>=SE(J2&gt;=5000;\"Alta\";SE(J2&gt;=1500;\"Média\";\"Baixa\"))<\/code> e <code>=SE(E(D2=\"Sul\";J2&gt;=2000);\"Prioritário\";\"Normal\")<\/code>. Alternativa com SES: <code>=SES(J2&gt;=5000;\"Alta\";J2&gt;=1500;\"Média\";VERDADEIRO;\"Baixa\")<\/code>.", "checks": [{"label": "Pedidos “Alta”", "f": "=CONT.SE(L2:L61;\"Alta\")", "exp": "17"}, {"label": "Pedidos “Média”", "f": "=CONT.SE(L2:L61;\"Média\")", "exp": "23"}, {"label": "Pedidos “Baixa”", "f": "=CONT.SE(L2:L61;\"Baixa\")", "exp": "20"}, {"label": "Pedidos “Prioritário”", "f": "=CONT.SE(M2:M61;\"Prioritário\")", "exp": "8"}], "fills": [{"col": "L", "f": "=SE(J2>=5000;\"Alta\";SE(J2>=1500;\"Média\";\"Baixa\"))", "r0": 2, "r1": 61}, {"col": "M", "f": "=SE(E(D2=\"Sul\";J2>=2000);\"Prioritário\";\"Normal\")", "r0": 2, "r1": 61}]}}, {"id": "m05", "n": 5, "titulo": "Funções de procura", "icone": "🔎", "resumo": "<code>PROCV<\/code> procura na 1ª coluna da tabela e devolve outra coluna à <b>direita<\/b>; use <code>0<\/code> (ou FALSO) no último argumento para correspondência exata. <code>PROCX<\/code> é mais flexível: procura em qualquer direção, aceita um texto para “não encontrado” e não depende do número da coluna. <code>ÍNDICE<\/code> + <code>CORRESP<\/code> combinam: CORRESP descobre a <b>posição<\/b> e ÍNDICE devolve o valor dessa posição.", "sintaxe": ["=PROCV(procurado; tabela; nº_coluna; 0)", "=PROCX(procurado; matriz_procura; matriz_retorno; [se_não_encontrado]; [modo_corresp])", "=ÍNDICE(matriz_retorno; CORRESP(procurado; matriz_procura; 0))"], "ex": {"titulo": "Consulta por código", "nota": "Os quatro resultados vêm da mesma tabela. O PROCX da última linha mostra um texto próprio quando o código não existe.", "tbl": "<div class=\"tw\"><table class=\"xl\"><thead><tr><th><\/th><th>A<\/th><th>B<\/th><th>C<\/th><\/tr><\/thead><tbody><tr class=\"h\"><th>1<\/th><td>Código<\/td><td>Produto<\/td><td>Preço<\/td><\/tr><tr><th>2<\/th><td class=\"num\">201<\/td><td>Pen drive<\/td><td class=\"num\">35<\/td><\/tr><tr><th>3<\/th><td class=\"num\">202<\/td><td>HD externo<\/td><td class=\"num\">320<\/td><\/tr><tr><th>4<\/th><td class=\"num\">203<\/td><td>Mouse<\/td><td class=\"num\">60<\/td><\/tr><\/tbody><\/table><\/div>", "calc": [["=PROCV(202;A2:C4;3;0)", "320"], ["=PROCX(203;A2:A4;B2:B4)", "Mouse"], ["=ÍNDICE(C2:C4;CORRESP(201;A2:A4;0))", "35"], ["=PROCX(999;A2:A4;B2:B4;\"Não achei\")", "Não achei"]], "linhas": []}, "q": [{"t": "fx", "q": "Qual fórmula retorna o <b>preço<\/b> do código <b>103<\/b>?", "e": "O preço está na 3ª coluna do intervalo A2:C5. A opção 2 devolveria “Mochila”; a 3 procura 103 na coluna Produto (#N/D); a 4 aponta uma coluna inexistente (#REF!).", "code": true, "tbl": "<div class=\"tw\"><table class=\"xl\"><thead><tr><th><\/th><th>A<\/th><th>B<\/th><th>C<\/th><\/tr><\/thead><tbody><tr class=\"h\"><th>1<\/th><td>Código<\/td><td>Produto<\/td><td>Preço<\/td><\/tr><tr><th>2<\/th><td class=\"num\">101<\/td><td>Caneta<\/td><td class=\"num\">2,5<\/td><\/tr><tr><th>3<\/th><td class=\"num\">102<\/td><td>Caderno<\/td><td class=\"num\">18,9<\/td><\/tr><tr><th>4<\/th><td class=\"num\">103<\/td><td>Mochila<\/td><td class=\"num\">120<\/td><\/tr><tr><th>5<\/th><td class=\"num\">104<\/td><td>Lápis<\/td><td class=\"num\">1,2<\/td><\/tr><\/tbody><\/table><\/div>", "opts": ["=PROCV(103;A2:C5;3;0)", "=PROCV(103;A2:C5;2;0)", "=PROCV(103;B2:C5;2;0)", "=PROCV(103;A2:C5;4;0)"], "a": 0}, {"t": "fx", "q": "Você tem o <b>preço (120)<\/b> e quer o <b>nome<\/b> do produto, que está numa coluna <u>à esquerda<\/u> do preço. Qual fórmula funciona?", "e": "O PROCV só devolve colunas à direita da coluna de procura. O PROCX permite informar separadamente onde procurar (C2:C5) e o que devolver (B2:B5). A 3ª opção inverte os intervalos.", "code": true, "tbl": "<div class=\"tw\"><table class=\"xl\"><thead><tr><th><\/th><th>A<\/th><th>B<\/th><th>C<\/th><\/tr><\/thead><tbody><tr class=\"h\"><th>1<\/th><td>Código<\/td><td>Produto<\/td><td>Preço<\/td><\/tr><tr><th>2<\/th><td class=\"num\">101<\/td><td>Caneta<\/td><td class=\"num\">2,5<\/td><\/tr><tr><th>3<\/th><td class=\"num\">102<\/td><td>Caderno<\/td><td class=\"num\">18,9<\/td><\/tr><tr><th>4<\/th><td class=\"num\">103<\/td><td>Mochila<\/td><td class=\"num\">120<\/td><\/tr><tr><th>5<\/th><td class=\"num\">104<\/td><td>Lápis<\/td><td class=\"num\">1,2<\/td><\/tr><\/tbody><\/table><\/div>", "opts": ["=PROCX(120;C2:C5;B2:B5)", "=PROCV(120;B2:C5;1;0)", "=PROCX(120;B2:B5;C2:C5)", "=PROCV(120;C2:C5;-1;0)"], "a": 0}, {"t": "fill", "q": "Complete a combinação para retornar o preço do código 102, usando a função que descobre a <b>posição<\/b> do valor na lista:", "e": "<code>CORRESP(102; A2:A5; 0)<\/code> retorna 2 (segunda posição) e <code>ÍNDICE(C2:C5; 2)<\/code> devolve o valor da 2ª linha da coluna C.", "code": false, "pre": "=ÍNDICE(C2:C5; ", "post": "(102; A2:A5; 0))", "ans": ["CORRESP"]}, {"t": "tf", "q": "Na função PROCV, se o 4º argumento for <b>omitido<\/b>, a procura é exata.", "e": "Falso. Omitido, vale VERDADEIRO (aproximada): a tabela precisa estar em ordem crescente e o resultado pode ser um valor diferente do esperado. Para exata, use <code>0<\/code> ou <code>FALSO<\/code>.", "code": false, "a": false}, {"t": "mc", "q": "Qual função retorna a <b>posição<\/b> (número) de um valor dentro de um intervalo?", "e": "CORRESP devolve a posição; ÍNDICE faz o contrário (dada a posição, devolve o valor).", "code": false, "opts": ["CORRESP", "ÍNDICE", "PROCX", "DESLOC"], "a": 0}], "des": {"titulo": "Consulta de produtos por código", "sheet": "Estoque", "passos": ["Na aba <b>Estoque<\/b>, a célula <b>K1<\/b> contém o código a consultar (1007). Em <b>K2<\/b>, traga o nome do produto com <b>PROCX<\/b>; em <b>K3<\/b>, o preço de venda.", "Em <b>K4<\/b>, traga o fornecedor usando <b>ÍNDICE + CORRESP<\/b>.", "Em <b>K6<\/b>, use PROCX com o 4º argumento para mostrar “Código inexistente” quando o código 9999 não existir."], "solucao": "<code>=PROCX(K1;A2:A21;B2:B21)<\/code>, <code>=PROCX(K1;A2:A21;G2:G21)<\/code> e <code>=ÍNDICE(H2:H21;CORRESP(K1;A2:A21;0))<\/code>. O 4º argumento do PROCX é o texto exibido quando não há correspondência.", "checks": [{"label": "Produto do código 1007", "f": "=PROCX(K1;A2:A21;B2:B21)", "exp": "Cadeira"}, {"label": "Preço de venda do código 1007", "f": "=PROCX(K1;A2:A21;G2:G21)", "exp": "R$ 196,00"}, {"label": "Fornecedor (ÍNDICE+CORRESP)", "f": "=ÍNDICE(H2:H21;CORRESP(K1;A2:A21;0))", "exp": "InfoPampa"}, {"label": "Código 9999 (não existe)", "f": "=PROCX(9999;A2:A21;B2:B21;\"Código inexistente\")", "exp": "Código inexistente"}], "fills": []}}, {"id": "m06", "n": 6, "titulo": "Funções condicionais", "icone": "🎯", "resumo": "Somam, contam e tiram média apenas das células que atendem a critérios. Os critérios com operador vão entre aspas (<code>\">100\"<\/code>) ou concatenados com uma célula (<code>\"&gt;=\"&amp;A1<\/code>). Curingas: <code>*<\/code> (vários caracteres) e <code>?<\/code> (um). <b>Cuidado com a ordem<\/b>: em SOMASE/MÉDIASE o intervalo de soma/média é o <b>último<\/b> argumento (opcional); em SOMASES/MÉDIASES é o <b>primeiro<\/b>.", "sintaxe": ["=SOMASE(intervalo; critério; [intervalo_soma])   =SOMASES(intervalo_soma; int1; crit1; int2; crit2; ...)", "=CONT.SE(intervalo; critério)   =CONT.SES(int1; crit1; int2; crit2; ...)", "=MÉDIASE(intervalo; critério; [intervalo_média])   =MÉDIASES(intervalo_média; int1; crit1; ...)"], "ex": {"titulo": "Vendas por região", "nota": "Note que SOMASES começa pelo intervalo a somar (B2:B5), enquanto SOMASE termina com ele.", "tbl": "<div class=\"tw\"><table class=\"xl\"><thead><tr><th><\/th><th>A<\/th><th>B<\/th><\/tr><\/thead><tbody><tr class=\"h\"><th>1<\/th><td>Região<\/td><td>Valor<\/td><\/tr><tr><th>2<\/th><td>Sul<\/td><td class=\"num\">100<\/td><\/tr><tr><th>3<\/th><td>Norte<\/td><td class=\"num\">200<\/td><\/tr><tr><th>4<\/th><td>Sul<\/td><td class=\"num\">300<\/td><\/tr><tr><th>5<\/th><td>Norte<\/td><td class=\"num\">50<\/td><\/tr><\/tbody><\/table><\/div>", "calc": [["=SOMASE(A2:A5;\"Sul\";B2:B5)", "400"], ["=CONT.SE(A2:A5;\"Norte\")", "2"], ["=MÉDIASE(A2:A5;\"Sul\";B2:B5)", "200"], ["=SOMASES(B2:B5;A2:A5;\"Norte\";B2:B5;\">100\")", "200"], ["=CONT.SES(A2:A5;\"Sul\";B2:B5;\">=100\")", "2"]], "linhas": []}, "q": [{"t": "fx", "q": "Qual fórmula retorna o total vendido pela <b>Ana<\/b> na região <b>Sul<\/b> (2.200)?", "e": "SOMASES: primeiro o intervalo a somar, depois pares intervalo/critério. A 2ª soma todo o Sul (3.000), a 3ª, tudo da Ana (2.900) e a 4ª soma uma coluna de texto (resultado 0).", "code": true, "tbl": "<div class=\"tw\"><table class=\"xl\"><thead><tr><th><\/th><th>A<\/th><th>B<\/th><th>C<\/th><\/tr><\/thead><tbody><tr class=\"h\"><th>1<\/th><td>Região<\/td><td>Vendedor<\/td><td>Valor<\/td><\/tr><tr><th>2<\/th><td>Sul<\/td><td>Ana<\/td><td class=\"num\">1000<\/td><\/tr><tr><th>3<\/th><td>Sudeste<\/td><td>Bruno<\/td><td class=\"num\">1500<\/td><\/tr><tr><th>4<\/th><td>Sul<\/td><td>Carla<\/td><td class=\"num\">800<\/td><\/tr><tr><th>5<\/th><td>Sul<\/td><td>Ana<\/td><td class=\"num\">1200<\/td><\/tr><tr><th>6<\/th><td>Sudeste<\/td><td>Ana<\/td><td class=\"num\">700<\/td><\/tr><tr><th>7<\/th><td>Nordeste<\/td><td>Bruno<\/td><td class=\"num\">900<\/td><\/tr><\/tbody><\/table><\/div>", "opts": ["=SOMASES(C2:C7;A2:A7;\"Sul\";B2:B7;\"Ana\")", "=SOMASE(A2:A7;\"Sul\";C2:C7)", "=SOMASE(B2:B7;\"Ana\";C2:C7)", "=SOMASES(A2:A7;B2:B7;\"Ana\";A2:A7;\"Sul\")"], "a": 0}, {"t": "fx", "q": "Quantas vendas têm valor <b>maior que 900<\/b> (estritamente)?", "e": "São 1.000, 1.500 e 1.200 → 3. Com “>=900” o valor 900 também entraria (4); “900” conta só os iguais a 900 (1); SOMASE soma em vez de contar (3.700).", "code": true, "tbl": "<div class=\"tw\"><table class=\"xl\"><thead><tr><th><\/th><th>A<\/th><th>B<\/th><th>C<\/th><\/tr><\/thead><tbody><tr class=\"h\"><th>1<\/th><td>Região<\/td><td>Vendedor<\/td><td>Valor<\/td><\/tr><tr><th>2<\/th><td>Sul<\/td><td>Ana<\/td><td class=\"num\">1000<\/td><\/tr><tr><th>3<\/th><td>Sudeste<\/td><td>Bruno<\/td><td class=\"num\">1500<\/td><\/tr><tr><th>4<\/th><td>Sul<\/td><td>Carla<\/td><td class=\"num\">800<\/td><\/tr><tr><th>5<\/th><td>Sul<\/td><td>Ana<\/td><td class=\"num\">1200<\/td><\/tr><tr><th>6<\/th><td>Sudeste<\/td><td>Ana<\/td><td class=\"num\">700<\/td><\/tr><tr><th>7<\/th><td>Nordeste<\/td><td>Bruno<\/td><td class=\"num\">900<\/td><\/tr><\/tbody><\/table><\/div>", "opts": ["=CONT.SE(C2:C7;\">900\")", "=CONT.SE(C2:C7;\">=900\")", "=CONT.SE(C2:C7;900)", "=SOMASE(C2:C7;\">900\")"], "a": 0}, {"t": "fill", "q": "Complete para obter a <b>média<\/b> dos valores da região Sul:", "e": "MÉDIASE(intervalo_critério; critério; intervalo_média). Para a base acima: (1000+800+1200)/3 = 1.000.", "code": false, "pre": "=", "post": "(A2:A7; \"Sul\"; C2:C7)", "ans": ["MÉDIASE", "MEDIASE"]}, {"t": "tf", "q": "Em <b>SOMASE<\/b> o intervalo de soma é o último argumento (opcional); já em <b>SOMASES<\/b> ele é o primeiro.", "e": "Verdadeiro — pegadinha clássica. SOMASE(critério_int; critério; soma_int) × SOMASES(soma_int; critério_int1; critério1; ...).", "code": false, "a": true}, {"t": "mc", "q": "Qual critério, usado em <code>CONT.SE<\/code>, conta os nomes que <b>começam com \"Ca\"<\/b>?", "e": "O curinga <code>*<\/code> substitui qualquer quantidade de caracteres. <code>?<\/code> substitui exatamente um (Ca? só pegaria “Cal”, “Cao”…).", "code": false, "opts": ["\"Ca*\"", "\"Ca?\"", "\"%Ca\"", "\"Ca#\""], "a": 0}], "des": {"titulo": "Resumos condicionais das vendas", "sheet": "Vendas", "passos": ["Na aba <b>Vendas<\/b>, em células livres (a partir de <b>R2<\/b>), calcule o total vendido na região <b>Sul<\/b> na categoria <b>Periféricos<\/b> (SOMASES).", "Conte os pedidos da região <b>Nordeste<\/b> com Total acima de 2.000 (CONT.SES).", "Calcule o ticket médio dos pedidos de <b>Ana Souza<\/b> (MÉDIASE) e o total de unidades de <b>Notebook<\/b> vendidas (SOMASE)."], "solucao": "Atenção à ordem dos argumentos: em SOMASES e MÉDIASES o intervalo de soma/média vem <b>primeiro<\/b>; em SOMASE e MÉDIASE ele vem <b>por último<\/b>.", "checks": [{"label": "Total Sul × Periféricos", "f": "=SOMASES(J2:J61;D2:D61;\"Sul\";F2:F61;\"Periféricos\")", "exp": "R$ 5.572,00"}, {"label": "Pedidos do Nordeste acima de 2.000", "f": "=CONT.SES(D2:D61;\"Nordeste\";J2:J61;\">2000\")", "exp": "12"}, {"label": "Ticket médio de Ana Souza", "f": "=MÉDIASE(C2:C61;\"Ana Souza\";J2:J61)", "exp": "R$ 2.827,50"}, {"label": "Unidades de Notebook", "f": "=SOMASE(E2:E61;\"Notebook\";G2:G61)", "exp": "26"}], "fills": []}}, {"id": "m07", "n": 7, "titulo": "Funções de texto", "icone": "🔤", "resumo": "Extraem, limpam e combinam textos. <code>ESQUERDA<\/code>, <code>DIREITA<\/code> e <code>EXT.TEXTO<\/code> cortam trechos; <code>ARRUMAR<\/code> remove espaços extras (início, fim e duplicados no meio); <code>MAIÚSCULA<\/code>, <code>MINÚSCULA<\/code> e <code>PRI.MAIÚSCULA<\/code> padronizam a caixa; <code>CONCAT<\/code> ou <code>&amp;<\/code> juntam; <code>TEXTO(valor; formato)<\/code> converte para texto com formatação (<code>\"0000\"<\/code>, <code>\"dd/mm/aaaa\"<\/code>).", "sintaxe": ["=ESQUERDA(texto; n)   =DIREITA(texto; n)   =EXT.TEXTO(texto; início; n)   =NÚM.CARACT(texto)", "=ARRUMAR(texto)   =MAIÚSCULA(texto)   =PRI.MAIÚSCULA(texto)", "=CONCAT(a; b; ...)  ou  =a&b      =TEXTO(valor; \"formato\")"], "ex": {"titulo": "Limpando e extraindo", "nota": "Funções podem ser combinadas: o resultado de ARRUMAR entra como argumento de PRI.MAIÚSCULA.", "tbl": "<div class=\"tw\"><table class=\"xl\"><thead><tr><th><\/th><th>A<\/th><th>B<\/th><\/tr><\/thead><tbody><tr class=\"h\"><th>1<\/th><td>Nome<\/td><td>Telefone<\/td><\/tr><tr><th>2<\/th><td>  ana LUIZA  <\/td><td>(51) 99999-0000<\/td><\/tr><\/tbody><\/table><\/div>", "calc": [["=ARRUMAR(A2)", "ana LUIZA"], ["=PRI.MAIÚSCULA(ARRUMAR(A2))", "Ana Luiza"], ["=ESQUERDA(B2;4)", "(51)"], ["=EXT.TEXTO(B2;2;2)", "51"], ["=DIREITA(B2;4)", "0000"], ["=NÚM.CARACT(B2)", "15"], ["=TEXTO(7;\"000\")", "007"]], "linhas": []}, "q": [{"t": "fx", "q": "Com <b>A2 = \"Carlos Eduardo\"<\/b>, qual fórmula retorna as 3 primeiras letras em maiúsculas: <b>CAR<\/b>?", "e": "A 2ª opção passa 2 argumentos à MAIÚSCULA (erro); a 3ª pega as 3 últimas letras (“RDO”) e a 4ª devolveria “Car”.", "code": true, "tbl": "<div class=\"tw\"><table class=\"xl\"><thead><tr><th><\/th><th>A<\/th><\/tr><\/thead><tbody><tr class=\"h\"><th>1<\/th><td>Nome<\/td><\/tr><tr><th>2<\/th><td>Carlos Eduardo<\/td><\/tr><\/tbody><\/table><\/div>", "opts": ["=MAIÚSCULA(ESQUERDA(A2;3))", "=ESQUERDA(MAIÚSCULA(A2;3))", "=MAIÚSCULA(DIREITA(A2;3))", "=PRI.MAIÚSCULA(ESQUERDA(A2;3))"], "a": 0}, {"t": "fx", "q": "Com <b>A2 = 42<\/b>, qual fórmula gera o código <b>PED-0042<\/b>?", "e": "O formato <code>\"0000\"<\/code> completa com zeros à esquerda. <code>\"####\"<\/code> não preenche zeros (PED-42); a 2ª dá PED-42 e a 4ª, PED-420000.", "code": true, "tbl": "<div class=\"tw\"><table class=\"xl\"><thead><tr><th><\/th><th>A<\/th><\/tr><\/thead><tbody><tr class=\"h\"><th>1<\/th><td>Nº<\/td><\/tr><tr><th>2<\/th><td class=\"num\">42<\/td><\/tr><\/tbody><\/table><\/div>", "opts": ["=\"PED-\"&TEXTO(A2;\"0000\")", "=\"PED-\"&A2", "=\"PED-\"&TEXTO(A2;\"####\")", "=CONCAT(\"PED-\";A2*10000)"], "a": 0}, {"t": "fill", "q": "Para extrair o DDD “51” de <b>A2 = \"(51) 99999-0000\"<\/b>, complete a posição inicial:", "e": "O texto começa com “(” na posição 1; o DDD começa na posição 2 e tem 2 caracteres.", "code": false, "pre": "=EXT.TEXTO(A2; ", "post": "; 2)", "ans": ["2"]}, {"t": "tf", "q": "A função <b>ARRUMAR<\/b> remove <u>todos<\/u> os espaços do texto, inclusive os que ficam entre as palavras.", "e": "Falso. ARRUMAR remove espaços no início e no fim e reduz os espaços repetidos entre palavras a um só. Para tirar todos, use <code>SUBSTITUIR(A2;\" \";\"\")<\/code>.", "code": false, "a": false}], "des": {"titulo": "Limpeza de nomes e códigos", "sheet": "Textos", "passos": ["Na aba <b>Textos<\/b>, a coluna A tem nomes “sujos” (espaços extras, maiúsculas e minúsculas misturadas). Em <b>C2<\/b>, deixe o nome limpo e com iniciais maiúsculas.", "O código da coluna B tem o formato <code>REG-NNNN-UF<\/code>. Extraia a região (<b>D<\/b>, 3 primeiras letras), o número (<b>E<\/b>, 4 dígitos do meio) e a UF (<b>F<\/b>, 2 últimas letras).", "Arraste as fórmulas até a linha 9."], "solucao": "<code>=PRI.MAIÚSCULA(ARRUMAR(A2))<\/code>, <code>=ESQUERDA(B2;3)<\/code>, <code>=EXT.TEXTO(B2;5;4)<\/code>, <code>=DIREITA(B2;2)<\/code>.", "checks": [{"label": "C2 – nome limpo", "f": "=C2", "exp": "João Da Silva"}, {"label": "C3 – nome limpo", "f": "=C3", "exp": "Maria Oliveira"}, {"label": "E2 – número do código", "f": "=E2", "exp": "0042"}, {"label": "Região-UF da linha 2", "f": "=D2&\"-\"&F2", "exp": "SUL-RS"}], "fills": [{"col": "C", "f": "=PRI.MAIÚSCULA(ARRUMAR(A2))", "r0": 2, "r1": 9}, {"col": "D", "f": "=ESQUERDA(B2;3)", "r0": 2, "r1": 9}, {"col": "E", "f": "=EXT.TEXTO(B2;5;4)", "r0": 2, "r1": 9}, {"col": "F", "f": "=DIREITA(B2;2)", "r0": 2, "r1": 9}]}}, {"id": "m08", "n": 8, "titulo": "Funções de data", "icone": "📅", "resumo": "O Excel guarda datas como <b>números seriais<\/b> (dias desde 1900) — por isso é possível somar e subtrair datas. <code>HOJE()<\/code> e <code>AGORA()<\/code> são voláteis. <code>DATA(ano; mês; dia)<\/code> monta uma data; <code>ANO<\/code>, <code>MÊS<\/code> e <code>DIA<\/code> extraem partes; <code>DATADIF(início; fim; unidade)<\/code> calcula intervalos completos (\"Y\" anos, \"M\" meses, \"D\" dias); <code>FIMMÊS<\/code> devolve o último dia do mês; <code>DIA.DA.SEMANA(data; 2)<\/code>, com tipo 2, numera de segunda (1) a domingo (7).", "sintaxe": ["=HOJE()   =DATA(ano; mês; dia)   =ANO(data)   =MÊS(data)   =DIA(data)", "=DATADIF(início; fim; \"Y\" | \"M\" | \"D\" | \"YM\")", "=FIMMÊS(data; meses)   =DIA.DA.SEMANA(data; 2)   =DIATRABALHOTOTAL(início; fim)"], "ex": {"titulo": "Trabalhando com uma data", "nota": "15/03/2026 é um domingo (tipo 2 → 7). DATADIF conta apenas meses <u>completos<\/u>: de 15/03 a 01/12 são 8 meses.", "tbl": "<div class=\"tw\"><table class=\"xl\"><thead><tr><th><\/th><th>A<\/th><\/tr><\/thead><tbody><tr class=\"h\"><th>1<\/th><td>Data<\/td><\/tr><tr><th>2<\/th><td class=\"num\">15/03/2026<\/td><\/tr><\/tbody><\/table><\/div>", "calc": [["=ANO(A2)", "2026"], ["=MÊS(A2)", "3"], ["=DIA(A2)", "15"], ["=A2+30", "14/04/2026"], ["=DATADIF(A2;DATA(2026;12;1);\"M\")", "8"], ["=FIMMÊS(A2;0)", "31/03/2026"], ["=DIA.DA.SEMANA(A2;2)", "7"]], "linhas": []}, "q": [{"t": "fx", "q": "<b>A2 = 15/12/2020<\/b> (admissão) e <b>B2 = 01/12/2026<\/b> (referência). Qual fórmula retorna os <b>anos completos<\/b> de casa?", "e": "Faltam 14 dias para completar 6 anos: o resultado correto é 5. A subtração dos anos dá 6 (ignora dia e mês); <code>B2-A2<\/code> dá dias; e a ordem invertida causa #NÚM!.", "code": true, "tbl": "<div class=\"tw\"><table class=\"xl\"><thead><tr><th><\/th><th>A<\/th><th>B<\/th><\/tr><\/thead><tbody><tr class=\"h\"><th>1<\/th><td>Admissão<\/td><td>Referência<\/td><\/tr><tr><th>2<\/th><td class=\"num\">15/12/2020<\/td><td class=\"num\">01/12/2026<\/td><\/tr><\/tbody><\/table><\/div>", "opts": ["=DATADIF(A2;B2;\"Y\")", "=ANO(B2)-ANO(A2)", "=B2-A2", "=DATADIF(B2;A2;\"Y\")"], "a": 0}, {"t": "fx", "q": "Com <b>A2 = 10/02/2026<\/b>, qual fórmula retorna o <b>último dia do mês<\/b> (28/02/2026)?", "e": "FIMMÊS(data; 0) fica no mesmo mês. Com 1 vai para março (31/03); DATA(...;31) em fevereiro “transborda” para 03/03; e A2+30 resulta em 12/03.", "code": true, "tbl": "<div class=\"tw\"><table class=\"xl\"><thead><tr><th><\/th><th>A<\/th><\/tr><\/thead><tbody><tr class=\"h\"><th>1<\/th><td>Data<\/td><\/tr><tr><th>2<\/th><td class=\"num\">10/02/2026<\/td><\/tr><\/tbody><\/table><\/div>", "opts": ["=FIMMÊS(A2;0)", "=FIMMÊS(A2;1)", "=DATA(ANO(A2);MÊS(A2);31)", "=A2+30"], "a": 0}, {"t": "fill", "q": "Para montar a data 25/12/2026 a partir de ano em A1, mês em B1 e dia em C1, complete:", "e": "<code>DATA(ano; mês; dia)<\/code> cria uma data válida. Funciona também com somas: DATA(2026; 12+2; 1) devolve 01/02/2027.", "code": false, "pre": "=", "post": "(A1; B1; C1)", "ans": ["DATA"]}, {"t": "tf", "q": "A função <code>=HOJE()<\/code> só é atualizada se o usuário pressionar F9.", "e": "Falso. HOJE() é volátil: recalcula ao abrir o arquivo e a cada recálculo da planilha, sem precisar de F9 (a menos que o cálculo esteja em modo manual).", "code": false, "a": false}], "des": {"titulo": "Tempo de casa dos funcionários", "sheet": "Funcionários", "passos": ["Na aba <b>Funcionários<\/b>, a data de referência está em <b>K1<\/b> (01/12/2026). Em <b>H2<\/b>, calcule os <b>anos completos<\/b> de casa com DATADIF e arraste até a linha 25.", "Conte quantos funcionários têm 5 anos ou mais de casa.", "Em uma célula livre, descubra o último dia do mês de admissão do 1º funcionário (FIMMÊS) e em que dia da semana ele foi admitido (DIA.DA.SEMANA com tipo 2: segunda = 1)."], "solucao": "<code>=DATADIF(E2;$K$1;\"Y\")<\/code>. Em uso real, troque <code>$K$1<\/code> por <code>HOJE()<\/code> para o cálculo acompanhar a data atual.", "checks": [{"label": "Funcionários com 5+ anos de casa", "f": "=CONT.SE(H2:H25;\">=5\")", "exp": "17"}, {"label": "Último dia do mês de admissão (E2)", "f": "=FIMMÊS(E2;0)", "exp": "30/09/2014"}, {"label": "Dia da semana da admissão (1 = segunda)", "f": "=DIA.DA.SEMANA(E2;2)", "exp": "1"}, {"label": "Data de admissão formatada como texto", "f": "=TEXTO(E2;\"dd/mm/aaaa\")", "exp": "01/09/2014"}], "fills": [{"col": "H", "f": "=DATADIF(E2;$K$1;\"Y\")", "r0": 2, "r1": 25}]}}, {"id": "m09", "n": 9, "titulo": "Tratamento de erros", "icone": "🛠️", "resumo": "Erros comuns: <code>#DIV/0!<\/code> (divisão por zero), <code>#N/D<\/code> (valor não encontrado), <code>#VALOR!<\/code> (tipo de dado incompatível), <code>#REF!<\/code> (referência apagada), <code>#NOME?<\/code> (função/nome inexistente ou texto sem aspas) e <code>#NÚM!<\/code> (número inválido). <code>SEERRO(valor; se_erro)<\/code> substitui qualquer erro por um resultado alternativo. Use com critério: ele pode <b>esconder<\/b> erros reais de lógica.", "sintaxe": ["=SEERRO(fórmula; valor_se_erro)", "=SEND(fórmula; valor_se_#N/D)   =ÉERRO(valor)"], "ex": {"titulo": "Dividindo por zero", "nota": "O SEERRO deixa a planilha limpa; mas se o erro for sinal de dado faltante, considere tratá-lo em vez de escondê-lo.", "tbl": "<div class=\"tw\"><table class=\"xl\"><thead><tr><th><\/th><th>A<\/th><th>B<\/th><\/tr><\/thead><tbody><tr class=\"h\"><th>1<\/th><td>Valor<\/td><td>Divisor<\/td><\/tr><tr><th>2<\/th><td class=\"num\">10<\/td><td class=\"num\">0<\/td><\/tr><\/tbody><\/table><\/div>", "calc": [["=A2/B2", "#DIV/0!"], ["=SEERRO(A2/B2;\"—\")", "—"], ["=SEERRO(PROCV(5;A2:B2;2;0);\"não achou\")", "não achou"]], "linhas": []}, "q": [{"t": "mc", "q": "Em uma fórmula com PROCV, o erro <b>#N/D<\/b> normalmente indica que:", "e": "#N/D = “não disponível”: o valor procurado não existe na 1ª coluna da tabela (ou há diferença de espaços/tipos de dado).", "code": false, "opts": ["o valor procurado não foi encontrado na tabela", "houve divisão por zero", "a fórmula está sem o sinal de igual", "a planilha está protegida"], "a": 0}, {"t": "fx", "q": "Com <b>A2 = 0<\/b> e <b>B2 = 150<\/b>, a fórmula <code>=B2/A2<\/code> gera <code>#DIV/0!<\/code>. Qual fórmula exibe <b>0<\/b> no lugar do erro?", "e": "A 2ª fórmula inverte os resultados (devolve o próprio erro); a 3ª avalia B2/A2 antes de tratar o erro; e a 4ª está sem o 2º argumento obrigatório.", "code": true, "tbl": "<div class=\"tw\"><table class=\"xl\"><thead><tr><th><\/th><th>A<\/th><th>B<\/th><\/tr><\/thead><tbody><tr class=\"h\"><th>1<\/th><td>Qtd<\/td><td>Valor<\/td><\/tr><tr><th>2<\/th><td class=\"num\">0<\/td><td class=\"num\">150<\/td><\/tr><\/tbody><\/table><\/div>", "opts": ["=SEERRO(B2/A2;0)", "=SE(ÉERRO(B2/A2);B2/A2;0)", "=SE(B2/A2=0;0;B2/A2)", "=SEERRO(B2/A2)"], "a": 0}, {"t": "tf", "q": "<b>SEERRO<\/b> é sempre a melhor solução, pois resolve qualquer erro e garante que o resultado esteja correto.", "e": "Falso. SEERRO apenas troca o erro por outro valor: ele pode mascarar problemas reais (referência quebrada, dado ausente). Use quando o erro é esperado e trate a causa quando não for.", "code": false, "a": false}], "des": {"titulo": "Erros sob controle", "sheet": "Estoque", "passos": ["Na aba <b>Estoque<\/b>, em <b>I2<\/b>, calcule a razão <b>Mínimo ÷ Qtde<\/b> (E/D). Alguns produtos têm Qtde = 0 e geram <code>#DIV/0!<\/code>.", "Envolva a conta com SEERRO para exibir “Sem estoque” nesses casos e arraste até a linha 21.", "Em uma célula livre, tente buscar o código 9999 com PROCV e use SEERRO para mostrar “Não cadastrado”."], "solucao": "<code>=SEERRO(E2/D2;\"Sem estoque\")<\/code> e <code>=SEERRO(PROCV(9999;A2:H21;2;0);\"Não cadastrado\")<\/code>.", "checks": [{"label": "Produtos “Sem estoque”", "f": "=CONT.SE(I2:I21;\"Sem estoque\")", "exp": "2"}, {"label": "Código 9999 com PROCV + SEERRO", "f": "=SEERRO(PROCV(9999;A2:H21;2;0);\"Não cadastrado\")", "exp": "Não cadastrado"}], "fills": [{"col": "I", "f": "=SEERRO(E2/D2;\"Sem estoque\")", "r0": 2, "r1": 21}]}}, {"id": "m10", "n": 10, "titulo": "Formatação condicional", "icone": "🎨", "resumo": "Altera a <b>aparência<\/b> das células conforme regras, sem mudar seus valores. Fica em <i>Página Inicial › Formatação Condicional<\/i>: Realçar Regras, Regras Superiores/Inferiores, <b>Barras de Dados<\/b>, <b>Escalas de Cor<\/b> e <b>Conjuntos de Ícones<\/b>. Para regras personalizadas, use <i>Nova Regra › Usar uma fórmula para determinar quais células formatar<\/i>: escreva a fórmula como se fosse para a <b>primeira célula<\/b> do intervalo e trave a coluna com <code>$<\/code> para pintar a linha toda.", "sintaxe": ["Página Inicial › Formatação Condicional › Nova Regra › Usar uma fórmula…", "Linha inteira se Qtde < Mínimo (A2:C5):  =$B2<$C2"], "ex": {"titulo": "Realce da linha inteira", "nota": "Regra aplicada a <code>A2:C5<\/code> com a fórmula <code>=$B2&lt;$C2<\/code>: as linhas 3 e 5 (Qtde abaixo do mínimo) ficam destacadas.", "tbl": "<div class=\"tw\"><table class=\"xl\"><thead><tr><th><\/th><th>A<\/th><th>B<\/th><th>C<\/th><\/tr><\/thead><tbody><tr class=\"h\"><th>1<\/th><td>Produto<\/td><td>Qtde<\/td><td>Mínimo<\/td><\/tr><tr><th>2<\/th><td>Caneta<\/td><td class=\"num\">50<\/td><td class=\"num\">20<\/td><\/tr><tr class=\"hl\"><th>3<\/th><td>Lápis<\/td><td class=\"num\">8<\/td><td class=\"num\">15<\/td><\/tr><tr><th>4<\/th><td>Caderno<\/td><td class=\"num\">12<\/td><td class=\"num\">10<\/td><\/tr><tr class=\"hl\"><th>5<\/th><td>Borracha<\/td><td class=\"num\">3<\/td><td class=\"num\">10<\/td><\/tr><\/tbody><\/table><\/div>", "calc": [], "linhas": []}, "q": [{"t": "mc", "q": "Para destacar a <b>linha inteira<\/b> de <code>A2:H21<\/code> quando a Qtde (coluna D) for menor que o Mínimo (coluna E), a fórmula da regra é:", "e": "Com <code>$D2<\/code> e <code>$E2<\/code>, a coluna fica travada e cada linha usa os seus próprios valores. Sem o $ (opção B), a regra “anda” de coluna em coluna; com $D$2 (opção C) ou D$2 (opção D), todas as linhas usariam os valores da linha 2.", "code": true, "opts": ["=$D2<$E2", "=D2<E2", "=$D$2<$E$2", "=D$2<E$2"], "a": 0}, {"t": "tf", "q": "A formatação condicional altera o valor armazenado nas células que atendem à regra.", "e": "Falso. Ela muda apenas a aparência (cor, ícone, barra); o valor e as fórmulas permanecem os mesmos.", "code": false, "a": false}, {"t": "mc", "q": "Qual recurso desenha barras proporcionais ao valor <b>dentro da própria célula<\/b>?", "e": "Barras de Dados (em Formatação Condicional) mostram o tamanho relativo de cada valor. Escalas de Cor e Conjuntos de Ícones são outros recursos visuais do mesmo menu.", "code": false, "opts": ["Barras de Dados", "Validação de Dados", "Segmentação de Dados", "Tabela Dinâmica"], "a": 0}], "des": {"titulo": "Alerta visual de reposição", "sheet": "Estoque", "passos": ["Na aba <b>Estoque<\/b>, selecione <b>A2:H21<\/b>. Crie uma regra de <i>Formatação Condicional › Nova Regra › Usar uma fórmula…<\/i>", "A regra deve pintar de vermelho-claro a <u>linha inteira<\/u> quando a Qtde (coluna D) for menor que o Estoque mínimo (coluna E).", "Confira, com uma fórmula, quantas linhas deveriam ficar pintadas."], "solucao": "Fórmula da regra: <code>=$D2&lt;$E2<\/code> aplicada em <code>A2:H21<\/code>. O <code>$<\/code> trava a coluna e deixa a linha variar.", "checks": [{"label": "Produtos abaixo do mínimo (linhas pintadas)", "f": "=SOMARPRODUTO(--(D2:D21<E2:E21))", "exp": "5"}], "fills": []}}, {"id": "m11", "n": 11, "titulo": "Validação de dados", "icone": "✅", "resumo": "Em <i>Dados › Validação de Dados<\/i> você define o que pode ser digitado: Número inteiro, Decimal, <b>Lista<\/b>, Data, Hora, Comprimento do texto ou Personalizado (fórmula). Configure também a <b>Mensagem de entrada<\/b> (orientação) e o <b>Alerta de erro<\/b> (Parar, Aviso ou Informações). <i>Circular Dados Inválidos<\/i> audita valores que já violam a regra. Atenção: <b>colar<\/b> valores sobrescreve a validação.", "sintaxe": ["Dados › Validação de Dados › Permitir: Lista › Fonte: =$F$2:$F$5  (ou  Sul;Sudeste;Nordeste)", "Personalizado, valores únicos:  =CONT.SE($A$2:$A$100;A2)=1"], "ex": {"titulo": "Lista suspensa de regiões", "nota": "Com a lista como fonte, a coluna Região passa a oferecer uma seta de seleção e rejeita valores digitados fora das opções.", "tbl": "<div class=\"tw\"><table class=\"xl\"><thead><tr><th><\/th><th>A<\/th><\/tr><\/thead><tbody><tr class=\"h\"><th>1<\/th><td>Região<\/td><\/tr><tr><th>2<\/th><td>Sul<\/td><\/tr><tr><th>3<\/th><td>Sudeste<\/td><\/tr><tr><th>4<\/th><td>Nordeste<\/td><\/tr><tr><th>5<\/th><td>Centro-Oeste<\/td><\/tr><\/tbody><\/table><\/div>", "calc": [], "linhas": []}, "q": [{"t": "mc", "q": "Qual tipo de validação cria uma <b>lista suspensa<\/b> com as regiões Sul, Sudeste, Nordeste e Centro-Oeste?", "e": "O tipo <b>Lista<\/b> aceita itens digitados (separados por ;) ou um intervalo da planilha.", "code": false, "opts": ["Lista", "Número inteiro", "Comprimento do texto", "Data"], "a": 0}, {"t": "tf", "q": "A validação de dados também impede que o usuário <b>cole<\/b> (Ctrl+V) valores que violem a regra.", "e": "Falso. Ao colar, o Excel substitui o conteúdo e a validação da célula de destino. Proteja a planilha ou use “Circular Dados Inválidos” para auditar.", "code": false, "a": false}, {"t": "fill", "q": "Para aceitar apenas valores <b>únicos<\/b> em A2:A100 (validação Personalizada), complete a fórmula aplicada em A2:", "e": "Se o valor digitado já existir, CONT.SE retorna 2 ou mais e a fórmula fica FALSA, bloqueando a entrada.", "code": false, "pre": "=CONT.SE($A$2:$A$100; A2)=", "post": "", "ans": ["1"]}], "des": {"titulo": "Descontos dentro do limite", "sheet": "Vendas", "passos": ["Na aba <b>Vendas<\/b>, selecione a coluna <b>I (Desconto)<\/b> e aplique <i>Dados › Validação de Dados<\/i>: tipo <b>Decimal<\/b>, entre 0 e 0,2, com mensagem de erro personalizada.", "Use <i>Validação de Dados › Circular Dados Inválidos<\/i> para ver os descontos que já violam a regra.", "Crie também uma lista suspensa na coluna <b>D (Região)<\/b> com as quatro regiões."], "solucao": "A validação não altera dados já digitados: ela só bloqueia novas entradas. Por isso o recurso “Circular Dados Inválidos” é útil para auditar a base existente.", "checks": [{"label": "Descontos acima de 20% (círculos vermelhos)", "f": "=CONT.SE(I2:I61;\">0,2\")", "exp": "9"}], "fills": []}}, {"id": "m12", "n": 12, "titulo": "Classificação, filtro e Tabelas", "icone": "🗂️", "resumo": "<b>Classificar<\/b> reordena (A a Z, menor a maior, por cor, vários níveis); <b>Filtrar<\/b> (<code>Ctrl+Shift+L<\/code>) oculta linhas que não atendem ao critério. Sempre selecione uma célula da base (e não só uma coluna) ao classificar. Converter em <b>Tabela<\/b> (<code>Ctrl+T<\/code>) dá filtros, estilos, <b>expansão automática<\/b>, linha de totais, colunas calculadas e referências estruturadas como <code>[@Qtd]<\/code>. <code>SUBTOTAL(109; …)<\/code> soma só as linhas visíveis.", "sintaxe": ["Ctrl+T → Tabela     Ctrl+Shift+L → Filtro", "Coluna calculada na Tabela:  =[@Qtd]*[@Preço]", "Soma das linhas visíveis:  =SUBTOTAL(109; D2:D21)"], "ex": {"titulo": "Tabela com coluna calculada", "nota": "Ao digitar uma nova linha logo abaixo, a Tabela se expande e a fórmula é copiada automaticamente.", "tbl": "<div class=\"tw\"><table class=\"xl\"><thead><tr><th><\/th><th>A<\/th><th>B<\/th><th>C<\/th><th>D<\/th><\/tr><\/thead><tbody><tr class=\"h\"><th>1<\/th><td>Item<\/td><td>Qtd<\/td><td>Preço<\/td><td>Total<\/td><\/tr><tr><th>2<\/th><td>Caneta<\/td><td class=\"num\">10<\/td><td class=\"num\">2,5<\/td><td class=\"num\">25<\/td><\/tr><tr><th>3<\/th><td>Caderno<\/td><td class=\"num\">3<\/td><td class=\"num\">18<\/td><td class=\"num\">54<\/td><\/tr><\/tbody><\/table><\/div>", "calc": [], "linhas": [["=[@Qtd]*[@Preço]", "em D2 e D3: preenche a coluna inteira e continua valendo para novas linhas"], ["=SUBTOTAL(109;Tabela1[Total])", "soma só as linhas visíveis após um filtro"]]}, "q": [{"t": "mc", "q": "Qual é uma vantagem de converter um intervalo em <b>Tabela<\/b> (Ctrl+T)?", "e": "A Tabela cresce com os dados, mantém fórmulas por coluna e tem linha de totais e filtros embutidos. Ela não protege nem remove duplicatas por conta própria.", "code": false, "opts": ["Expansão automática e fórmulas com colunas calculadas e nomes estruturados", "Impede qualquer alteração nos dados", "Converte fórmulas em valores fixos", "Remove duplicatas automaticamente a cada digitação"], "a": 0}, {"t": "mc", "q": "Qual fórmula soma <b>apenas as linhas visíveis<\/b> de D2:D21 depois de aplicar um filtro?", "e": "SUBTOTAL com 109 ignora linhas ocultas por filtro. SOMA e SOMASE continuam somando também as linhas ocultas.", "code": true, "opts": ["=SUBTOTAL(109;D2:D21)", "=SOMA(D2:D21)", "=SOMASE(D2:D21;\">0\")", "=CONT.NÚM(D2:D21)"], "a": 0}, {"t": "tf", "q": "Ao classificar selecionando <u>apenas uma coluna<\/u> e recusando “Expandir a seleção”, os dados das outras colunas ficam desalinhados em relação a ela.", "e": "Verdadeiro. Só a coluna selecionada é reordenada e cada valor “perde” seu registro original. Clique em uma única célula da base ou use Tabela para classificar com segurança.", "code": false, "a": true}], "des": {"titulo": "Tabela, classificação e filtro", "sheet": "Vendas", "passos": ["Na aba <b>Vendas<\/b>, clique em qualquer célula da base e converta em Tabela (<b>Ctrl+T<\/b>). Nomeie-a <code>tbVendas<\/code> em <i>Design da Tabela<\/i>.", "Classifique por <b>Região<\/b> (A a Z) e, dentro dela, por <b>Total<\/b> (maior para menor). Depois filtre somente a região <b>Sul<\/b>.", "Ative a <b>Linha de Totais<\/b> e compare o total exibido (SUBTOTAL) com o resultado de SOMASE."], "solucao": "Com o filtro em Sul, a linha de totais da Tabela mostra <code>SUBTOTAL(109;[Total])<\/code>, que soma apenas as linhas visíveis — o mesmo valor do SOMASE acima.", "checks": [{"label": "Total da região Sul", "f": "=SOMASE(D2:D61;\"Sul\";J2:J61)", "exp": "R$ 52.266,50"}, {"label": "Pedidos da região Sul", "f": "=CONT.SE(D2:D61;\"Sul\")", "exp": "14"}], "fills": []}}, {"id": "m13", "n": 13, "titulo": "Gráficos", "icone": "📊", "resumo": "Selecione os dados <b>com os cabeçalhos<\/b> e use <i>Inserir › Gráficos Recomendados<\/i>. <b>Colunas/Barras<\/b> comparam categorias; <b>Linhas<\/b> mostram tendência no tempo; <b>Pizza/Rosca<\/b> mostram partes de um todo (poucas categorias); <b>Dispersão<\/b> relaciona duas variáveis numéricas; <b>Combinado<\/b> junta tipos (e eixo secundário) quando as escalas são diferentes. Boas práticas: título claro, rótulos legíveis, poucas cores, nada de 3D.", "sintaxe": ["Inserir › Gráficos Recomendados › Todos os Gráficos", "Design do Gráfico › Alterar Tipo de Gráfico › Combinação (eixo secundário)"], "ex": {"titulo": "Receita mensal", "nota": "Série temporal → gráfico de <b>linhas<\/b>. Para comparar a receita de três filiais num mesmo mês, seriam colunas agrupadas.", "tbl": "<div class=\"tw\"><table class=\"xl\"><thead><tr><th><\/th><th>A<\/th><th>B<\/th><\/tr><\/thead><tbody><tr class=\"h\"><th>1<\/th><td>Mês<\/td><td>Receita<\/td><\/tr><tr><th>2<\/th><td>Jan<\/td><td class=\"num\">80<\/td><\/tr><tr><th>3<\/th><td>Fev<\/td><td class=\"num\">95<\/td><\/tr><tr><th>4<\/th><td>Mar<\/td><td class=\"num\">90<\/td><\/tr><tr><th>5<\/th><td>Abr<\/td><td class=\"num\">120<\/td><\/tr><\/tbody><\/table><\/div>", "chart": "<svg class=\"ch\" viewBox=\"0 0 300 170\" width=\"300\" role=\"img\" aria-label=\"Gráfico de line\"><line x1=\"36\" x2=\"290\" y1=\"144.0\" y2=\"144.0\" stroke=\"#E3EAF4\"/><text x=\"31\" y=\"147.0\" font-size=\"9\" text-anchor=\"end\" fill=\"#5B6B7D\">0<\/text><line x1=\"36\" x2=\"290\" y1=\"111.5\" y2=\"111.5\" stroke=\"#E3EAF4\"/><text x=\"31\" y=\"114.5\" font-size=\"9\" text-anchor=\"end\" fill=\"#5B6B7D\">34<\/text><line x1=\"36\" x2=\"290\" y1=\"79.0\" y2=\"79.0\" stroke=\"#E3EAF4\"/><text x=\"31\" y=\"82.0\" font-size=\"9\" text-anchor=\"end\" fill=\"#5B6B7D\">69<\/text><line x1=\"36\" x2=\"290\" y1=\"46.5\" y2=\"46.5\" stroke=\"#E3EAF4\"/><text x=\"31\" y=\"49.5\" font-size=\"9\" text-anchor=\"end\" fill=\"#5B6B7D\">103<\/text><line x1=\"36\" x2=\"290\" y1=\"14.0\" y2=\"14.0\" stroke=\"#E3EAF4\"/><text x=\"31\" y=\"17.0\" font-size=\"9\" text-anchor=\"end\" fill=\"#5B6B7D\">138<\/text><polyline points=\"67.8,68.6 131.2,54.5 194.8,59.2 258.2,31.0\" fill=\"none\" stroke=\"#004A8D\" stroke-width=\"2.5\"/><circle cx=\"67.8\" cy=\"68.6\" r=\"4\" fill=\"#F7941D\"/><text x=\"67.8\" y=\"162\" font-size=\"10\" text-anchor=\"middle\" fill=\"#5B6B7D\">Jan<\/text><circle cx=\"131.2\" cy=\"54.5\" r=\"4\" fill=\"#F7941D\"/><text x=\"131.2\" y=\"162\" font-size=\"10\" text-anchor=\"middle\" fill=\"#5B6B7D\">Fev<\/text><circle cx=\"194.8\" cy=\"59.2\" r=\"4\" fill=\"#F7941D\"/><text x=\"194.8\" y=\"162\" font-size=\"10\" text-anchor=\"middle\" fill=\"#5B6B7D\">Mar<\/text><circle cx=\"258.2\" cy=\"31.0\" r=\"4\" fill=\"#F7941D\"/><text x=\"258.2\" y=\"162\" font-size=\"10\" text-anchor=\"middle\" fill=\"#5B6B7D\">Abr<\/text><\/svg>", "calc": [], "linhas": []}, "q": [{"t": "mc", "q": "Qual é o tipo de gráfico mais indicado para mostrar a <b>evolução da receita mês a mês<\/b> ao longo de um ano?", "e": "Linhas destacam a tendência ao longo do tempo. Pizza e rosca servem para partes de um todo em um único momento.", "code": false, "opts": ["Linhas", "Pizza", "Rosca com 12 fatias", "Dispersão sem eixo de tempo"], "a": 0}, {"t": "tf", "q": "Um gráfico de <b>pizza<\/b> com 12 fatias é a melhor opção para comparar a receita dos 12 meses do ano.", "e": "Falso. Com muitas categorias, as fatias ficam pequenas e difíceis de comparar. Colunas ou linhas são mais legíveis.", "code": false, "a": false}, {"t": "mc", "q": "Para exibir <b>Receita (R$)<\/b> e <b>Margem (%)<\/b> no mesmo gráfico, com escalas muito diferentes, o recurso adequado é:", "e": "No gráfico combinado, uma das séries pode usar o eixo secundário (por exemplo, a Margem em linha), mantendo as duas legíveis.", "code": false, "opts": ["Gráfico combinado com eixo secundário", "Gráfico de pizza", "Duas tabelas dinâmicas sobrepostas", "Aumentar a fonte dos rótulos"], "a": 0}], "des": {"titulo": "Receita × Despesa × Meta", "sheet": "Mensal", "passos": ["Na aba <b>Mensal<\/b>, selecione <b>A1:D13<\/b> e crie um <b>gráfico de colunas agrupadas<\/b> para Receita e Despesa.", "Altere a série <b>Meta<\/b> para <b>linha<\/b> (gráfico combinado). Acrescente título, rótulos de dados na linha e remova linhas de grade desnecessárias.", "Responda com fórmulas: qual foi o mês de maior receita, o lucro anual (Receita − Despesa) e em quantos meses a receita superou a meta."], "solucao": "Gráfico combinado: <i>Inserir › Gráfico Combinado<\/i>, com Receita e Despesa em colunas e Meta em linha.", "checks": [{"label": "Mês de maior receita", "f": "=ÍNDICE(A2:A13;CORRESP(MÁXIMO(B2:B13);B2:B13;0))", "exp": "Dez"}, {"label": "Lucro anual (Receita − Despesa)", "f": "=SOMA(B2:B13)-SOMA(C2:C13)", "exp": "R$ 349.700,00"}, {"label": "Meses com receita acima da meta", "f": "=SOMARPRODUTO(--(B2:B13>D2:D13))", "exp": "5"}], "fills": []}}, {"id": "m14", "n": 14, "titulo": "Tabela Dinâmica e Gráfico Dinâmico", "icone": "🧮", "resumo": "A <b>Tabela Dinâmica<\/b> resume bases grandes sem fórmulas. Em <i>Inserir › Tabela Dinâmica<\/i>, arraste os campos para quatro áreas: <b>Filtros<\/b>, <b>Colunas<\/b>, <b>Linhas<\/b> e <b>Valores<\/b> (Soma, Contagem, Média, % do total…). Datas podem ser agrupadas por mês/trimestre/ano; <b>Segmentação de Dados<\/b> e <b>Linha do Tempo<\/b> filtram com botões. A tabela <b>não se atualiza sozinha<\/b>: use <i>Atualizar Tudo<\/i> (Alt+F5). O <b>Gráfico Dinâmico<\/b> é sempre vinculado a uma Tabela Dinâmica.", "sintaxe": ["Inserir › Tabela Dinâmica   |   Análise › Inserir Segmentação de Dados", "Dados › Atualizar Tudo (Alt+F5)   |   Valor › Configurações do Campo › Mostrar valores como…"], "ex": {"titulo": "Base e resultado da Tabela Dinâmica", "nota": "Cada célula do resultado é uma soma calculada pelo Excel a partir da base; nenhuma fórmula é digitada.", "tbl": "<div class=\"tw\"><table class=\"xl\"><thead><tr><th><\/th><th>A<\/th><th>B<\/th><th>C<\/th><\/tr><\/thead><tbody><tr class=\"h\"><th>1<\/th><td>Região<\/td><td>Categoria<\/td><td>Valor<\/td><\/tr><tr><th>2<\/th><td>Sul<\/td><td>Periféricos<\/td><td class=\"num\">100<\/td><\/tr><tr><th>3<\/th><td>Sul<\/td><td>Mobiliário<\/td><td class=\"num\">300<\/td><\/tr><tr><th>4<\/th><td>Norte<\/td><td>Periféricos<\/td><td class=\"num\">200<\/td><\/tr><tr><th>5<\/th><td>Norte<\/td><td>Periféricos<\/td><td class=\"num\">50<\/td><\/tr><\/tbody><\/table><\/div>", "tbl2": "<div class=\"tw\"><p class=\"cap\">Tabela Dinâmica: Região em Linhas, Categoria em Colunas, Soma de Valor<\/p><table class=\"xl\"><thead><tr><th><\/th><th>A<\/th><th>B<\/th><th>C<\/th><th>D<\/th><\/tr><\/thead><tbody><tr class=\"h\"><th>1<\/th><td>Região<\/td><td>Mobiliário<\/td><td>Periféricos<\/td><td>Total<\/td><\/tr><tr><th>2<\/th><td>Norte<\/td><td class=\"e\"><\/td><td class=\"num\">250<\/td><td class=\"num\">250<\/td><\/tr><tr><th>3<\/th><td>Sul<\/td><td class=\"num\">300<\/td><td class=\"num\">100<\/td><td class=\"num\">400<\/td><\/tr><tr><th>4<\/th><td>Total geral<\/td><td class=\"num\">300<\/td><td class=\"num\">350<\/td><td class=\"num\">650<\/td><\/tr><\/tbody><\/table><\/div>", "calc": [], "linhas": []}, "q": [{"t": "mc", "q": "Depois de alterar valores na base de dados, a Tabela Dinâmica já existente:", "e": "A Tabela Dinâmica guarda uma cópia (cache) dos dados; é preciso atualizar para que ela leia as mudanças.", "code": false, "opts": ["precisa ser atualizada (Dados › Atualizar Tudo ou Alt+F5)", "atualiza sozinha, instantaneamente", "só atualiza se for recriada do zero", "nunca reflete mudanças na base"], "a": 0}, {"t": "mc", "q": "Para listar as <b>regiões como linhas<\/b> da Tabela Dinâmica, o campo Região deve ser arrastado para a área:", "e": "Linhas = rótulos na vertical; Colunas = rótulos na horizontal; Valores = o que será resumido; Filtros = filtro geral do relatório.", "code": false, "opts": ["Linhas", "Valores", "Filtros", "Colunas"], "a": 0}, {"t": "tf", "q": "Um <b>Gráfico Dinâmico<\/b> pode existir sem ter uma Tabela Dinâmica associada.", "e": "Falso. O Gráfico Dinâmico é sempre uma visão de uma Tabela Dinâmica; ao criá-lo, a tabela é criada junto.", "code": false, "a": false}, {"t": "mc", "q": "Qual recurso adiciona <b>botões clicáveis<\/b> para filtrar uma Tabela Dinâmica de forma visual?", "e": "A Segmentação de Dados (e, para datas, a Linha do Tempo) cria botões de filtro e pode controlar várias tabelas dinâmicas ao mesmo tempo.", "code": false, "opts": ["Segmentação de Dados", "Validação de Dados", "Formatação Condicional", "Congelar Painéis"], "a": 0}], "des": {"titulo": "Painel dinâmico de vendas", "sheet": "Vendas", "passos": ["Na aba <b>Vendas<\/b>, insira uma <b>Tabela Dinâmica<\/b> em uma nova planilha: <b>Região<\/b> em Linhas, <b>Categoria<\/b> em Colunas e <b>Soma de Total<\/b> em Valores.", "Insira um <b>Gráfico Dinâmico<\/b> de colunas empilhadas e uma <b>Segmentação de Dados<\/b> por Vendedor.", "Mude a exibição do valor para <i>% do Total Geral<\/i> e confira os totais com as fórmulas abaixo."], "solucao": "Os totais da Tabela Dinâmica devem coincidir com as fórmulas. Se alterar a base, use <b>Dados › Atualizar Tudo<\/b> (Alt+F5).", "checks": [{"label": "Total geral", "f": "=SOMA(J2:J61)", "exp": "R$ 218.252,00"}, {"label": "Total da região Sul", "f": "=SOMASE(D2:D61;\"Sul\";J2:J61)", "exp": "R$ 52.266,50"}, {"label": "Nordeste × Periféricos", "f": "=SOMASES(J2:J61;D2:D61;\"Nordeste\";F2:F61;\"Periféricos\")", "exp": "R$ 9.460,50"}], "fills": []}}, {"id": "m15", "n": 15, "titulo": "Proteção de planilha e impressão", "icone": "🖨️", "resumo": "Por padrão todas as células são <b>bloqueadas<\/b>, mas o bloqueio só vale depois de <i>Revisão › Proteger Planilha<\/i>. Para liberar células de entrada: desbloqueie-as (<i>Formatar Células › Proteção<\/i>) <u>antes<\/u> de proteger. A senha da planilha é fraca; para sigilo real use <i>Arquivo › Informações › Proteger Pasta › Criptografar com Senha<\/i>. Na impressão: <b>Área de Impressão<\/b>, orientação, <b>Dimensionar para Caber<\/b> (1 página de largura), <b>Imprimir Títulos<\/b> (repetir o cabeçalho) e quebras de página.", "sintaxe": ["Formatar Células › Proteção › desmarcar “Bloqueada”  →  Revisão › Proteger Planilha", "Layout da Página › Imprimir Títulos › Linhas a repetir na parte superior: $1:$1", "Layout da Página › Dimensionar › Largura: 1 página"], "ex": {"titulo": "Ficha com células de entrada", "nota": "Para o usuário editar só a coluna <b>Qtd<\/b>: desbloqueie B2:B3, mantenha as demais bloqueadas e proteja a planilha.", "tbl": "<div class=\"tw\"><table class=\"xl\"><thead><tr><th><\/th><th>A<\/th><th>B<\/th><th>C<\/th><th>D<\/th><\/tr><\/thead><tbody><tr class=\"h\"><th>1<\/th><td>Item<\/td><td>Qtd (entrada)<\/td><td>Preço<\/td><td>Total (fórmula)<\/td><\/tr><tr><th>2<\/th><td>Caneta<\/td><td class=\"num\">10<\/td><td class=\"num\">2,5<\/td><td class=\"num\">25<\/td><\/tr><tr><th>3<\/th><td>Caderno<\/td><td class=\"num\">3<\/td><td class=\"num\">18<\/td><td class=\"num\">54<\/td><\/tr><\/tbody><\/table><\/div>", "calc": [], "linhas": []}, "q": [{"t": "mc", "q": "Como permitir que o usuário edite <b>somente<\/b> a coluna Qtd de uma planilha protegida?", "e": "Células bloqueadas só passam a valer quando a planilha é protegida; por isso, desbloqueie as de entrada antes.", "code": false, "opts": ["Desbloquear as células de Qtd antes de proteger a planilha", "Proteger a planilha e depois digitar nas células de Qtd", "Ocultar as demais colunas", "Salvar o arquivo como somente leitura"], "a": 0}, {"t": "mc", "q": "Como repetir a linha de cabeçalho (linha 1) no topo de <b>todas as páginas<\/b> impressas?", "e": "Congelar Painéis afeta somente a tela. Para o papel, use Imprimir Títulos.", "code": false, "opts": ["Layout da Página › Imprimir Títulos › Linhas a repetir na parte superior: $1:$1", "Inserir › Cabeçalho e Rodapé › Número da página", "Exibir › Congelar Painéis", "Formatação Condicional › Nova Regra"], "a": 0}, {"t": "tf", "q": "Proteger a planilha com senha é um método seguro de criptografia para dados confidenciais.", "e": "Falso. A proteção de planilha serve para evitar edições acidentais e pode ser removida com facilidade. Para sigilo, criptografe o arquivo (Arquivo › Informações › Proteger Pasta de Trabalho).", "code": false, "a": false}], "des": {"titulo": "Proteger e imprimir", "sheet": "Vendas", "passos": ["Na aba <b>Estoque<\/b>, desbloqueie apenas a coluna <b>D (Qtde)<\/b> (<i>Formatar Células › Proteção › desmarcar Bloqueada<\/i>) e proteja a planilha (<i>Revisão › Proteger Planilha<\/i>). Teste: só a Qtde deve aceitar edição.", "Na aba <b>Vendas<\/b>, configure a impressão: orientação <b>Paisagem<\/b>, <i>Dimensionar: 1 página de largura<\/i> e <i>Imprimir Títulos › Linhas a repetir na parte superior: $1:$1<\/i>.", "Abra a Visualização de Impressão e confira o número de páginas."], "solucao": "Em A4 paisagem, a base de Vendas (61 linhas × 13 colunas) ocupa <b>2 páginas<\/b>, ambas com o cabeçalho da linha 1 repetido.", "checks": [], "fills": []}}];
+const $ = (s, r=document) => r.querySelector(s);
+const h = (tag, cls, html) => { const e = document.createElement(tag); if (cls) e.className = cls; if (html != null) e.innerHTML = html; return e; };
+const esc = s => String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+const LET = 'ABCDEFGH';
+const S = {};            // 'm01:0' -> {ok:bool}
+const DONE = {};         // desafio concluído
+const total = MODS.reduce((a,m)=>a+m.q.length,0);
+let cur = 'home';
+
+function norm(s){ return String(s).toUpperCase().replace(/\s+/g,'').replace(/^=/,'').replace(/[“”]/g,'"'); }
+function modStat(m){ let a=0,k=0; m.q.forEach((q,i)=>{ const s=S[m.id+':'+i]; if(s){a++; if(s.ok)k++;} }); return {a,k,n:m.q.length}; }
+
+function buildQuestion(m, i){
+  const q = m.q[i], key = m.id+':'+i;
+  const card = h('div','q');
+  const tagTxt = {mc:'Múltipla escolha', fx:'Qual fórmula?', fill:'Complete a fórmula', tf:'Verdadeiro ou falso'}[q.t];
+  card.innerHTML = `<div class="qh"><span class="qn">Questão ${m.n}.${i+1}</span><span class="tag">${tagTxt}</span></div><div class="qt">${q.q}</div>` + (q.tbl||'');
+  const box = h('div'); card.appendChild(box);
+  const finish = (ok, extra) => {
+    S[key] = {ok}; card.classList.add(ok?'ok':'er');
+    const ex = h('div','exp', `<b class="v">${ok?'✔ Correto!':'✘ Não foi dessa vez.'}${extra||''}</b>${q.e}`);
+    card.appendChild(ex); refresh();
+  };
+  if (q.t==='mc' || q.t==='fx'){
+    box.className = 'opts';
+    q.opts.forEach((o,k)=>{
+      const b = h('button','opt'+(q.code?' code':''),`<span class="l">${LET[k]}</span><span class="tx"></span>`);
+      b.querySelector('.tx').textContent = o; b.type='button';
+      b.onclick = () => {
+        box.querySelectorAll('.opt').forEach((x,j)=>{ x.disabled = true; if (j===q.a) x.classList.add('right'); });
+        if (k!==q.a) b.classList.add('wrong');
+        finish(k===q.a);
+      };
+      box.appendChild(b);
+    });
+  } else if (q.t==='tf'){
+    box.className = 'tfrow';
+    [[true,'Verdadeiro'],[false,'Falso']].forEach(([v,lab])=>{
+      const b = h('button','opt',`<span class="tx">${lab}</span>`); b.type='button';
+      b.onclick = () => {
+        box.querySelectorAll('.opt').forEach(x=>x.disabled=true);
+        b.classList.add(v===q.a?'right':'wrong');
+        if (v!==q.a) [...box.children].find(x=>x!==b).classList.add('right');
+        finish(v===q.a);
+      };
+      box.appendChild(b);
+    });
+  } else {
+    const f = h('div','fill'); f.append(document.createTextNode(q.pre));
+    const inp = h('input'); inp.type='text'; inp.setAttribute('aria-label','Complete a fórmula'); inp.autocomplete='off'; inp.spellcheck=false; inp.placeholder='sua resposta';
+    f.appendChild(inp); f.append(document.createTextNode(q.post)); box.appendChild(f);
+    const b = h('button','btn small','Verificar'); b.type='button';
+    const go = () => {
+      if (!inp.value.trim()) { inp.focus(); return; }
+      const ok = q.ans.some(a => norm(a)===norm(inp.value));
+      inp.disabled = true; b.disabled = true;
+      let extra = '';
+      if (!ok) { extra = ` — resposta esperada: <code>${esc(q.ans[0])}</code>`; inp.style.borderColor='#FF9D96'; } else inp.style.borderColor='#7BE0A6';
+      finish(ok, extra);
     };
-    const esc = s => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
-    const LET = 'ABCDEFGH';
-    const S = {}; // 'm01:0' -> {ok:bool}
-    const DONE = {}; // desafio concluído
-    const total = MODS.reduce((a, m) => a + m.q.length, 0);
-    let cur = 'home';
+    b.onclick = go; inp.addEventListener('keydown', e=>{ if(e.key==='Enter') go(); });
+    box.appendChild(b);
+  }
+  return card;
+}
 
-    function norm(s) {
-      return String(s).toUpperCase().replace(/\s+/g, '').replace(/^=/, '').replace(/[“”]/g, '"');
-    }
+function buildChallenge(m){
+  const d = m.des, card = h('div','card desafio');
+  let html = `<h3>🛠️ Desafio prático — ${esc(d.titulo)}</h3><p class="note" style="margin:0 0 6px">Planilha: <b>revisao_pratica.xlsx</b> › aba <b>${esc(d.sheet)}</b></p><ol>${d.passos.map(p=>`<li>${p}</li>`).join('')}</ol>`;
+  let sol = `<p style="margin:.3rem 0">${d.solucao}</p>`;
+  if (d.fills.length) sol += `<table class="res"><tr><th>Preencher</th><th>Fórmula (primeira linha)</th></tr>${d.fills.map(f=>`<tr><td>${f.col}${f.r0}:${f.col}${f.r1}</td><td>${esc(f.f)}</td></tr>`).join('')}</table>`;
+  if (d.checks.length) sol += `<p style="margin:.6rem 0 .2rem"><b>Valores de conferência</b></p><table class="res"><tr><th>Fórmula</th><th>Pergunta</th><th>Resultado esperado</th></tr>${d.checks.map(c=>`<tr><td>${esc(c.f)}</td><td>${esc(c.label)}</td><td><b>${esc(c.exp)}</b></td></tr>`).join('')}</table>`;
+  html += `<details><summary>Ver solução e conferir resultados</summary>${sol}</details>`;
+  card.innerHTML = html;
+  const lab = h('label','done'); const cb = h('input'); cb.type='checkbox'; cb.checked = !!DONE[m.id];
+  cb.onchange = () => { DONE[m.id] = cb.checked; refresh(); };
+  lab.appendChild(cb); lab.append('Concluí este desafio no Excel'); card.appendChild(lab);
+  return card;
+}
 
-    function modStat(m) {
-      let a = 0,
-        k = 0;
-      m.q.forEach((q, i) => {
-        const s = S[m.id + ':' + i];
-        if (s) {
-          a++;
-          if (s.ok) k++;
-        }
-      });
-      return {
-        a,
-        k,
-        n: m.q.length
-      };
-    }
+function buildQuestions(m, host){
+  host.innerHTML = '';
+  m.q.forEach((_,i)=> host.appendChild(buildQuestion(m,i)));
+}
 
-    function buildQuestion(m, i) {
-      const q = m.q[i],
-        key = m.id + ':' + i;
-      const card = h('div', 'q');
-      const tagTxt = {
-        mc: 'Múltipla escolha',
-        fx: 'Qual fórmula?',
-        fill: 'Complete a fórmula',
-        tf: 'Verdadeiro ou falso'
-      } [q.t];
-      card.innerHTML =
-        `<div class="qh"><span class="qn">Questão ${m.n}.${i+1}</span><span class="tag">${tagTxt}</span></div><div class="qt">${q.q}</div>` +
-        (q.tbl || '');
-      const box = h('div');
-      card.appendChild(box);
-      const finish = (ok, extra) => {
-        S[key] = {
-          ok
-        };
-        card.classList.add(ok ? 'ok' : 'er');
-        const ex = h('div', 'exp', `<b class="v">${ok?'✔ Correto!':'✘ Não foi dessa vez.'}${extra||''}</b>${q.e}`);
-        card.appendChild(ex);
-        refresh();
-      };
-      if (q.t === 'mc' || q.t === 'fx') {
-        box.className = 'opts';
-        q.opts.forEach((o, k) => {
-          const b = h('button', 'opt' + (q.code ? ' code' : ''),
-            `<span class="l">${LET[k]}</span><span class="tx"></span>`);
-          b.querySelector('.tx').textContent = o;
-          b.type = 'button';
-          b.onclick = () => {
-            box.querySelectorAll('.opt').forEach((x, j) => {
-              x.disabled = true;
-              if (j === q.a) x.classList.add('right');
-            });
-            if (k !== q.a) b.classList.add('wrong');
-            finish(k === q.a);
-          };
-          box.appendChild(b);
-        });
-      } else if (q.t === 'tf') {
-        box.className = 'tfrow';
-        [
-          [true, 'Verdadeiro'],
-          [false, 'Falso']
-        ].forEach(([v, lab]) => {
-          const b = h('button', 'opt', `<span class="tx">${lab}</span>`);
-          b.type = 'button';
-          b.onclick = () => {
-            box.querySelectorAll('.opt').forEach(x => x.disabled = true);
-            b.classList.add(v === q.a ? 'right' : 'wrong');
-            if (v !== q.a)[...box.children].find(x => x !== b).classList.add('right');
-            finish(v === q.a);
-          };
-          box.appendChild(b);
-        });
-      } else {
-        const f = h('div', 'fill');
-        f.append(document.createTextNode(q.pre));
-        const inp = h('input');
-        inp.type = 'text';
-        inp.setAttribute('aria-label', 'Complete a fórmula');
-        inp.autocomplete = 'off';
-        inp.spellcheck = false;
-        inp.placeholder = 'sua resposta';
-        f.appendChild(inp);
-        f.append(document.createTextNode(q.post));
-        box.appendChild(f);
-        const b = h('button', 'btn small', 'Verificar');
-        b.type = 'button';
-        const go = () => {
-          if (!inp.value.trim()) {
-            inp.focus();
-            return;
-          }
-          const ok = q.ans.some(a => norm(a) === norm(inp.value));
-          inp.disabled = true;
-          b.disabled = true;
-          let extra = '';
-          if (!ok) {
-            extra = ` — resposta esperada: <code>${esc(q.ans[0])}</code>`;
-            inp.style.borderColor = '#FF9D96';
-          } else inp.style.borderColor = '#7BE0A6';
-          finish(ok, extra);
-        };
-        b.onclick = go;
-        inp.addEventListener('keydown', e => {
-          if (e.key === 'Enter') go();
-        });
-        box.appendChild(b);
-      }
-      return card;
-    }
-
-    function buildChallenge(m) {
-      const d = m.des,
-        card = h('div', 'card desafio');
-      let html =
-        `<h3>🛠️ Desafio prático — ${esc(d.titulo)}</h3><p class="note" style="margin:0 0 6px">Planilha: <b>revisao_pratica.xlsx</b> › aba <b>${esc(d.sheet)}</b></p><ol>${d.passos.map(p=>`<li>${p}</li>`).join('')}</ol>`;
-      let sol = `<p style="margin:.3rem 0">${d.solucao}</p>`;
-      if (d.fills.length) sol +=
-        `<table class="res"><tr><th>Preencher</th><th>Fórmula (primeira linha)</th></tr>${d.fills.map(f=>`<tr><td>${f.col}${f.r0}:${f.col}${f.r1}</td><td>${esc(f.f)}</td></tr>`).join('')}</table>`;
-      if (d.checks.length) sol +=
-        `<p style="margin:.6rem 0 .2rem"><b>Valores de conferência</b></p><table class="res"><tr><th>Fórmula</th><th>Pergunta</th><th>Resultado esperado</th></tr>${d.checks.map(c=>`<tr><td>${esc(c.f)}</td><td>${esc(c.label)}</td><td><b>${esc(c.exp)}</b></td></tr>`).join('')}</table>`;
-      html += `<details><summary>Ver solução e conferir resultados</summary>${sol}</details>`;
-      card.innerHTML = html;
-      const lab = h('label', 'done');
-      const cb = h('input');
-      cb.type = 'checkbox';
-      cb.checked = !!DONE[m.id];
-      cb.onchange = () => {
-        DONE[m.id] = cb.checked;
-        refresh();
-      };
-      lab.appendChild(cb);
-      lab.append('Concluí este desafio no Excel');
-      card.appendChild(lab);
-      return card;
-    }
-
-    function buildQuestions(m, host) {
-      host.innerHTML = '';
-      m.q.forEach((_, i) => host.appendChild(buildQuestion(m, i)));
-    }
-
-    function buildModule(m) {
-      const v = h('section', 'view');
-      v.id = 'v-' + m.id;
-      v.hidden = true;
-      const ex = m.ex;
-      let exh = `<div class="ex"><div>${ex.tbl}</div><div>`;
-      if (ex.chart) exh += ex.chart;
-      if (ex.tbl2) exh += ex.tbl2;
-      if (ex.calc.length) exh +=
-        `<table class="res"><tr><th>Fórmula</th><th>Resultado</th></tr>${ex.calc.map(c=>`<tr><td>${esc(c[0])}</td><td>${esc(c[1])}</td></tr>`).join('')}</table>`;
-      if (ex.linhas.length) exh +=
-        `<table class="res"><tr><th>Fórmula</th><th>O que faz</th></tr>${ex.linhas.map(c=>`<tr><td>${esc(c[0])}</td><td>${esc(c[1])}</td></tr>`).join('')}</table>`;
-      exh += `</div></div><p class="note">${ex.nota}</p>`;
-      v.innerHTML = `<div class="mh"><div class="num">${m.n}</div><h2>${m.icone} ${esc(m.titulo)}</h2><span class="pill" data-pill="${m.id}"></span><button class="btn ghost small" type="button" data-redo="${m.id}">↻ Refazer módulo</button></div>
+function buildModule(m){
+  const v = h('section','view'); v.id = 'v-'+m.id; v.hidden = true;
+  const ex = m.ex;
+  let exh = `<div class="ex"><div>${ex.tbl}</div><div>`;
+  if (ex.chart) exh += ex.chart;
+  if (ex.tbl2) exh += ex.tbl2;
+  if (ex.calc.length) exh += `<table class="res"><tr><th>Fórmula</th><th>Resultado</th></tr>${ex.calc.map(c=>`<tr><td>${esc(c[0])}</td><td>${esc(c[1])}</td></tr>`).join('')}</table>`;
+  if (ex.linhas.length) exh += `<table class="res"><tr><th>Fórmula</th><th>O que faz</th></tr>${ex.linhas.map(c=>`<tr><td>${esc(c[0])}</td><td>${esc(c[1])}</td></tr>`).join('')}</table>`;
+  exh += `</div></div><p class="note">${ex.nota}</p>`;
+  v.innerHTML = `<div class="mh"><div class="num">${m.n}</div><h2>${m.icone} ${esc(m.titulo)}</h2><span class="pill" data-pill="${m.id}"></span><button class="btn ghost small" type="button" data-redo="${m.id}">↻ Refazer módulo</button></div>
   <div class="card"><h3>Resumo do conceito</h3><div>${m.resumo}</div><div class="syn">${m.sintaxe.map(s=>`<div>${esc(s)}</div>`).join('')}</div></div>
   <div class="card"><h3>Exemplo: ${esc(ex.titulo)}</h3>${exh}</div>
   <h3 style="margin:22px 2px 10px;color:var(--azul2)">Exercícios (${m.q.length})</h3><div data-qs="${m.id}"></div>`;
-      buildQuestions(m, $('[data-qs]', v));
-      v.appendChild(buildChallenge(m));
-      const idx = MODS.indexOf(m);
-      const pg = h('div', 'pager');
-      const prev = h('button', 'btn ghost', '← ' + (idx ? esc(MODS[idx - 1].titulo) : 'Visão geral'));
-      prev.type = 'button';
-      prev.onclick = () => show(idx ? MODS[idx - 1].id : 'home');
-      const next = h('button', 'btn', idx < MODS.length - 1 ? esc(MODS[idx + 1].titulo) + ' →' :
-        'Ver resultado final →');
-      next.type = 'button';
-      next.onclick = () => show(idx < MODS.length - 1 ? MODS[idx + 1].id : 'home');
-      pg.append(prev, next);
-      v.appendChild(pg);
-      v.querySelector('[data-redo]').onclick = () => {
-        m.q.forEach((_, i) => delete S[m.id + ':' + i]);
-        buildQuestions(m, $('[data-qs]', v));
-        refresh();
-      };
-      return v;
-    }
+  buildQuestions(m, $('[data-qs]', v));
+  v.appendChild(buildChallenge(m));
+  const idx = MODS.indexOf(m); const pg = h('div','pager');
+  const prev = h('button','btn ghost','← '+(idx? esc(MODS[idx-1].titulo):'Visão geral')); prev.type='button'; prev.onclick=()=>show(idx?MODS[idx-1].id:'home');
+  const next = h('button','btn', idx<MODS.length-1? esc(MODS[idx+1].titulo)+' →':'Ver resultado final →'); next.type='button'; next.onclick=()=>show(idx<MODS.length-1?MODS[idx+1].id:'home');
+  pg.append(prev,next); v.appendChild(pg);
+  v.querySelector('[data-redo]').onclick = () => { m.q.forEach((_,i)=>delete S[m.id+':'+i]); buildQuestions(m, $('[data-qs]', v)); refresh(); };
+  return v;
+}
 
-    function buildHome() {
-      const v = h('section', 'view');
-      v.id = 'v-home';
-      v.innerHTML = `<div class="card"><h3>Bem-vindo(a) à revisão final</h3>
+function buildHome(){
+  const v = h('section','view'); v.id='v-home';
+  v.innerHTML = `<div class="card"><h3>Bem-vindo(a) à revisão final</h3>
   <p style="margin:.2rem 0 .6rem">Esta página reúne os principais conteúdos do curso <b>Excel Profissional (24 h)</b> em ${MODS.length} módulos. Cada módulo tem um <b>resumo</b>, um <b>exemplo</b>, <b>exercícios com correção imediata</b> e um <b>desafio prático</b> para fazer no Excel.</p>
   <ul style="margin:0 0 .6rem;padding-left:1.2rem"><li>Escolha um módulo no menu e responda às questões: o resultado e a explicação aparecem logo após cada resposta.</li>
   <li>Baixe a planilha de apoio e resolva os desafios práticos. As soluções e os valores de conferência ficam em “Ver solução”.</li>
@@ -2265,99 +238,53 @@
   <p class="note">A correção é feita no seu navegador: nada é enviado nem guardado. Ao fechar a página, o progresso é perdido.</p></div>
   <div class="card"><h3>Placar por módulo</h3><div class="tw"><table class="res" id="score"></table></div><p id="final" class="note" style="font-weight:600"></p></div>
   <div class="pager"><span></span><button class="btn" type="button" id="go1">Começar pelo módulo 1 →</button></div>`;
-      $('#go1', v).onclick = () => show(MODS[0].id);
-      return v;
-    }
+  $('#go1', v).onclick = () => show(MODS[0].id);
+  return v;
+}
 
-    function refresh() {
-      let a = 0,
-        k = 0,
-        dn = 0;
-      MODS.forEach(m => {
-        const s = modStat(m);
-        a += s.a;
-        k += s.k;
-        if (DONE[m.id]) dn++;
-        const pill = $(`[data-pill="${m.id}"]`);
-        pill.textContent = `${s.k}/${s.n} acertos`;
-        pill.className = 'pill' + (s.a === s.n && s.k === s.n ? ' full' : '');
-        const sc = $(`[data-sc="${m.id}"]`);
-        sc.textContent = s.a ? `${s.k}/${s.n}` : `0/${s.n}`;
-        sc.className = 'sc' + (s.a === s.n && s.k === s.n ? ' full' : '');
-      });
-      $('#bar').style.width = (100 * a / total) + '%';
-      $('#st').innerHTML = `Respondidas <b>${a}/${total}</b> · Acertos <b>${k}</b>`;
-      const t = $('#score');
-      t.innerHTML = `<tr><th>Módulo</th><th>Questões</th><th>Acertos</th><th>Desafio</th></tr>` + MODS.map(m => {
-          const s = modStat(m);
-          return `<tr><td style="font-family:inherit;font-size:.92rem;color:inherit">${m.n}. ${esc(m.titulo)}</td><td>${s.a}/${s.n}</td><td>${s.a?s.k+'/'+s.n:'—'}</td><td>${DONE[m.id]?'✔':'—'}</td></tr>`;
-        }).join('') +
-        `<tr><td style="font-family:inherit;font-size:.92rem;color:inherit"><b>Total</b></td><td><b>${a}/${total}</b></td><td><b>${a?k+'/'+total:'—'}</b></td><td><b>${dn}/${MODS.length}</b></td></tr>`;
-      const f = $('#final');
-      if (a === total) {
-        const p = Math.round(100 * k / total);
-        f.textContent = `Revisão concluída: ${k} de ${total} (${p}%). ` + (p >= 90 ?
-          'Excelente! Você está pronto(a) para a prova.' : p >= 70 ?
-          'Muito bom! Revise os módulos com menos acertos.' : p >= 40 ?
-          'Bom começo. Refaça os módulos com menos acertos e resolva os desafios práticos.' :
-          'Vale estudar os resumos e refazer os módulos com calma.');
-      } else f.textContent = a ? `Faltam ${total-a} questões para concluir a revisão.` :
-        'Você ainda não respondeu nenhuma questão.';
-    }
+function refresh(){
+  let a=0,k=0,dn=0;
+  MODS.forEach(m=>{
+    const s = modStat(m); a+=s.a; k+=s.k; if (DONE[m.id]) dn++;
+    const pill = $(`[data-pill="${m.id}"]`); pill.textContent = `${s.k}/${s.n} acertos`; pill.className = 'pill'+(s.a===s.n&&s.k===s.n?' full':'');
+    const sc = $(`[data-sc="${m.id}"]`); sc.textContent = s.a? `${s.k}/${s.n}` : `0/${s.n}`; sc.className = 'sc'+(s.a===s.n&&s.k===s.n?' full':'');
+  });
+  $('#bar').style.width = (100*a/total)+'%'; $('#st').innerHTML = `Respondidas <b>${a}/${total}</b> · Acertos <b>${k}</b>`;
+  const t = $('#score');
+  t.innerHTML = `<tr><th>Módulo</th><th>Questões</th><th>Acertos</th><th>Desafio</th></tr>` + MODS.map(m=>{ const s=modStat(m);
+    return `<tr><td style="font-family:inherit;font-size:.92rem;color:inherit">${m.n}. ${esc(m.titulo)}</td><td>${s.a}/${s.n}</td><td>${s.a?s.k+'/'+s.n:'—'}</td><td>${DONE[m.id]?'✔':'—'}</td></tr>`; }).join('') +
+    `<tr><td style="font-family:inherit;font-size:.92rem;color:inherit"><b>Total</b></td><td><b>${a}/${total}</b></td><td><b>${a?k+'/'+total:'—'}</b></td><td><b>${dn}/${MODS.length}</b></td></tr>`;
+  const f = $('#final');
+  if (a===total){ const p = Math.round(100*k/total); f.textContent = `Revisão concluída: ${k} de ${total} (${p}%). ` + (p>=90?'Excelente! Você está pronto(a) para a prova.':p>=70?'Muito bom! Revise os módulos com menos acertos.':p>=40?'Bom começo. Refaça os módulos com menos acertos e resolva os desafios práticos.':'Vale estudar os resumos e refazer os módulos com calma.'); }
+  else f.textContent = a? `Faltam ${total-a} questões para concluir a revisão.` : 'Você ainda não respondeu nenhuma questão.';
+}
 
-    function show(id, scroll = true) {
-      cur = id;
-      document.querySelectorAll('.view').forEach(v => v.hidden = v.id !== 'v-' + id);
-      document.querySelectorAll('.nav button').forEach(b => b.classList.toggle('on', b.dataset.go === id));
-      const on = $('.nav button.on');
-      if (on && on.scrollIntoView) on.scrollIntoView({
-        block: 'nearest',
-        inline: 'nearest'
-      });
-      if (scroll) window.scrollTo({
-        top: Math.max(0, $('#main').offsetTop - 70),
-        behavior: 'auto'
-      });
-      if (history.replaceState) history.replaceState(null, '', '#' + id);
-    }
+function show(id, scroll=true){
+  cur = id;
+  document.querySelectorAll('.view').forEach(v=>v.hidden = v.id!=='v-'+id);
+  document.querySelectorAll('.nav button').forEach(b=>b.classList.toggle('on', b.dataset.go===id));
+  const on = $('.nav button.on'); if (on && on.scrollIntoView) on.scrollIntoView({block:'nearest', inline:'nearest'});
+  if (scroll) window.scrollTo({top: Math.max(0, $('#main').offsetTop - 70), behavior:'auto'});
+  if (history.replaceState) history.replaceState(null,'', '#'+id);
+}
 
-    function init() {
-      const nav = $('#nav'),
-        main = $('#content');
-      const nb = h('button', null, '<span class="n">★</span><span class="t">Visão geral</span>');
-      nb.dataset.go = 'home';
-      nb.type = 'button';
-      nb.onclick = () => show('home');
-      nav.appendChild(nb);
-      main.appendChild(buildHome());
-      MODS.forEach(m => {
-        const b = h('button', null,
-          `<span class="n">${m.n}</span><span class="t">${esc(m.titulo)}</span><span class="sc" data-sc="${m.id}"></span>`
-          );
-        b.dataset.go = m.id;
-        b.type = 'button';
-        b.onclick = () => show(m.id);
-        nav.appendChild(b);
-        main.appendChild(buildModule(m));
-      });
-      $('#redoAll').onclick = () => {
-        if (!confirm('Refazer todas as questões? O placar será zerado.')) return;
-        Object.keys(S).forEach(k => delete S[k]);
-        Object.keys(DONE).forEach(k => delete DONE[k]);
-        MODS.forEach(m => {
-          const v = $('#v-' + m.id);
-          buildQuestions(m, $('[data-qs]', v));
-          v.querySelector('.done input').checked = false;
-        });
-        refresh();
-        show('home');
-      };
-      refresh();
-      const hid = (location.hash || '').slice(1);
-      show(MODS.some(m => m.id === hid) ? hid : 'home', false);
-    }
-    init();
-  </script>
+function init(){
+  const nav = $('#nav'), main = $('#content');
+  const nb = h('button',null,'<span class="n">★</span><span class="t">Visão geral</span>'); nb.dataset.go='home'; nb.type='button'; nb.onclick=()=>show('home'); nav.appendChild(nb);
+  main.appendChild(buildHome());
+  MODS.forEach(m=>{
+    const b = h('button',null,`<span class="n">${m.n}</span><span class="t">${esc(m.titulo)}</span><span class="sc" data-sc="${m.id}"></span>`);
+    b.dataset.go = m.id; b.type='button'; b.onclick=()=>show(m.id); nav.appendChild(b);
+    main.appendChild(buildModule(m));
+  });
+  $('#redoAll').onclick = () => { if (!confirm('Refazer todas as questões? O placar será zerado.')) return;
+    Object.keys(S).forEach(k=>delete S[k]); Object.keys(DONE).forEach(k=>delete DONE[k]);
+    MODS.forEach(m=>{ const v=$('#v-'+m.id); buildQuestions(m, $('[data-qs]', v)); v.querySelector('.done input').checked=false; }); refresh(); show('home'); };
+  refresh();
+  const hid = (location.hash||'').slice(1); show(MODS.some(m=>m.id===hid)? hid : 'home', false);
+}
+init();
+
+</script>
 </body>
-
 </html>
